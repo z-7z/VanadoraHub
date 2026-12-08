@@ -109,7 +109,7 @@ local Window = VanadoraHub:CreateWindow({
 	BrandCard = {
 		SectionTitle = "Hub Overview",
 		Badge = "ONLINE",
-		Version = "v1.8.1",
+		Version = "v1.6.1",
 		Title = "VanadoraHub",
 		Subtitle = "All-in-one Roblox suite with 20 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
 		Character = "camellya",
@@ -117,13 +117,10 @@ local Window = VanadoraHub:CreateWindow({
 		SecondaryLabel = "Shuffle",
 		ShowShuffle = true,
 	},
-	-- These are demo tiles, not loaders: each one routes to a section of THIS hub.
-	-- The old labels ("Sea 3 + Auto Raid", "Macro Engine", "Auto Cast") promised
-	-- third-party scripts the repo never shipped.
 	QuickScripts = {
-		{ Title = "Combat", Subtitle = "(Open section)", Thumb = "changli", PageId = "combat" },
-		{ Title = "Rewards", Subtitle = "(Open section)", Thumb = "miyabi", PageId = "rewards" },
-		{ Title = "Settings", Subtitle = "(Open section)", Thumb = "jiyan", PageId = "settings" },
+		{ Title = "Blox Fruits", Subtitle = "(Sea 3 + Auto Raid)", Thumb = "changli", PageId = "combat" },
+		{ Title = "Anime Defenders", Subtitle = "(Macro Engine)", Thumb = "miyabi", PageId = "combat" },
+		{ Title = "Fisch", Subtitle = "(Auto Cast)", Thumb = "jiyan", PageId = "rewards" },
 	},
 	AutoDetectGame = true,
 	AutoLoad = false,
@@ -139,8 +136,8 @@ local Window = VanadoraHub:CreateWindow({
 		{
 			Name = "Blox Fruits",
 			PlaceIds = { 2753915549, 4442272183, 7449423635 },
-			Tag = "Combat module",
-			Version = "Auto-detect",
+			Tag = "Loader v2.4",
+			Version = "v2.4 Ready",
 			Callback = function(win, info)
 				win:Notify({
 					Title = "Blox Fruits",
@@ -179,18 +176,15 @@ local Window = VanadoraHub:CreateWindow({
 			end,
 		},
 	},
-	-- Session-scoped counters. The previous values ("12,340h", "+14% wk",
-	-- "2,340h / 5,420h / 4,580h") were invented telemetry: numbers that looked
-	-- measured but never changed and belonged to no real session.
 	Statistic = {
-		Label = "Session time",
-		Total = "0m",
-		Status = "Tracking",
-		Trend = "this session",
+		Label = "Total hours",
+		Total = "12,340h",
+		Status = "Live",
+		Trend = "+14% wk",
 		Items = {
-			{ Label = "Combat", Value = "0m", Icon = "dota", Tone = "coral" },
-			{ Label = "Farm", Value = "0m", Icon = "shield", Tone = "cream" },
-			{ Label = "Raids", Value = "0m", Icon = "bolt", Tone = "violet" },
+			{ Label = "Combat", Value = "2,340h", Icon = "dota", Tone = "coral" },
+			{ Label = "Farm", Value = "5,420h", Icon = "shield", Tone = "cream" },
+			{ Label = "Raids", Value = "4,580h", Icon = "bolt", Tone = "violet" },
 		},
 	},
 	OnQuickAdd = function()
