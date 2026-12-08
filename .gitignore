@@ -1,0 +1,22 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / temporary verification artifacts
+node_modules/
+.npm/
+
+# Runtime persisted user data
+TestLibStreaks/
+TestLibKeys/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.log
+.vscode/
+.idea/
