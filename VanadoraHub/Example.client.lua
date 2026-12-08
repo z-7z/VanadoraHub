@@ -1,5 +1,13 @@
 local BUNDLE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/Bundle.lua"
 
+local function withCacheBust(url)
+	local ts = (type(os) == "table" and type(os.time) == "function") and os.time() or 0
+	if ts > 0 then
+		return url .. (string.find(url, "?", 1, true) and "&t=" or "?t=") .. tostring(ts)
+	end
+	return url
+end
+
 local function loadVanadoraHub()
 	if script and script.Parent then
 		local sibling = script.Parent:FindFirstChild("Library")
@@ -8,15 +16,16 @@ local function loadVanadoraHub()
 		end
 	end
 
+	local fetchUrl = withCacheBust(BUNDLE_URL)
 	local source
 	local ok, res = pcall(function()
-		return game:HttpGet(BUNDLE_URL, true)
+		return game:HttpGet(fetchUrl, true)
 	end)
 	if ok and type(res) == "string" and #res > 200 then
 		source = res
 	elseif type(request) == "function" or type(http_request) == "function" then
 		local req = request or http_request
-		local rOk, rData = pcall(req, { Url = BUNDLE_URL, Method = "GET" })
+		local rOk, rData = pcall(req, { Url = fetchUrl, Method = "GET" })
 		if rOk and type(rData) == "table" and type(rData.Body) == "string" then
 			source = rData.Body
 		end
@@ -43,6 +52,9 @@ local Window = VanadoraHub:CreateWindow({
 	RandomAnime = false,
 	Animations = true,
 	AnimationSpeed = 1.0,
+	LoadingScreen = true,
+	LoadingTitle = "VanadoraHub",
+	LoadingSubtitle = "Loading assets, files & encrypted core",
 	ConfigFolder = "VanadoraHub/configs",
 	IncludeUIInConfig = true,
 	HeroAutoPlay = true,
@@ -108,7 +120,7 @@ local Window = VanadoraHub:CreateWindow({
 	QuickScripts = {
 		{ Title = "Blox Fruits", Subtitle = "(Sea 3 + Auto Raid)", Thumb = "changli", PageId = "combat" },
 		{ Title = "Anime Defenders", Subtitle = "(Macro Engine)", Thumb = "miyabi", PageId = "combat" },
-		{ Title = "Fisch", Subtitle = "(Auto Cast)", Thumb = "astra", PageId = "rewards" },
+		{ Title = "Fisch", Subtitle = "(Auto Cast)", Thumb = "zoro", PageId = "rewards" },
 	},
 	AutoDetectGame = true,
 	AutoLoad = false,
