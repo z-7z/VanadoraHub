@@ -1,4 +1,4 @@
-local BUNDLE_URL = "https://raw.githubusercontent.com/z-7z/TestLib/refs/heads/main/VanadoraHub/Bundle.lua"
+local BUNDLE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/Bundle.lua"
 
 local function loadVanadoraHub()
 	if script and script.Parent then
