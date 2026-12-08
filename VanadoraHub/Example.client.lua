@@ -79,10 +79,10 @@ local Window = VanadoraHub:CreateWindow({
 	},
 	HeroSlides = {
 		{
-			Badge = "v1.6.1",
+			Badge = "v" .. tostring(VanadoraHub.Version),
 			Title = "VanadoraHub",
 			Description = "Decorated 3-stage loader, 20 anime-paired color themes, 66 zero-background PNG cutouts, 20 themes, custom fonts, and config profiles.",
-			Reviews = "Online · v1.6.1",
+			Reviews = "Online · v" .. tostring(VanadoraHub.Version),
 			Character = "camellya",
 			Icons = { "pc", "shield" },
 			Avatars = { 1, 2, 3 },
@@ -109,7 +109,7 @@ local Window = VanadoraHub:CreateWindow({
 	BrandCard = {
 		SectionTitle = "Hub Overview",
 		Badge = "ONLINE",
-		Version = "v1.8.1",
+		Version = "v" .. tostring(VanadoraHub.Version),
 		Title = "VanadoraHub",
 		Subtitle = "All-in-one Roblox suite with 20 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
 		Character = "camellya",
@@ -154,7 +154,7 @@ local Window = VanadoraHub:CreateWindow({
 			Name = "Anime Defenders",
 			PlaceId = 17017769292,
 			Tag = "Macro Engine",
-			Version = "v1.8 Ready",
+			Version = "v" .. tostring(VanadoraHub.Version),
 			Callback = function(win, info)
 				win:Notify({
 					Title = "Anime Defenders",
@@ -168,7 +168,7 @@ local Window = VanadoraHub:CreateWindow({
 			Name = "Fisch",
 			PlaceId = 16732694052,
 			Tag = "Auto Cast",
-			Version = "v1.3 Ready",
+			Version = "v" .. tostring(VanadoraHub.Version),
 			Callback = function(win, info)
 				win:Notify({
 					Title = "Fisch",
@@ -486,7 +486,7 @@ local chatPage = Window:AddPage({
 
 local chLeft = chatPage:AddSection({ Title = "Announcements", Icon = "crown", Column = 1 })
 chLeft:AddParagraph({
-	Title = "VanadoraHub v1.6.1 Released",
+	Title = "VanadoraHub v" .. tostring(VanadoraHub.Version) .. " Released",
 	Content = "Upgraded decorated 3-stage Loading Screen v2.0 with ambient orbs, rotating gradient rings, sparkle particles, theme character showcase, mini progress bars & live timer, plus 66 strictly transparent PNG anime cutouts across all 20 themes with automatic PNG alpha verification.",
 })
 chLeft:AddLabel("Press RightShift at any time to minimize or reopen the hub.")
@@ -693,7 +693,7 @@ chRight:AddButton({
 })
 
 Window:Notify({
-	Title = "VanadoraHub v1.7.0 Ready",
+	Title = "VanadoraHub v" .. tostring(VanadoraHub.Version) .. " Ready",
 	Content = "Use Credits & Settings in the header, or press RightShift to toggle.",
 	Type = "success",
 	Duration = 3.2,
