@@ -51,14 +51,14 @@ local Window = VanadoraHub:CreateWindow({
 		BannerTitle = "VanadoraHub Team",
 		BannerSubtitle = "Crafted for smooth animation choreography, 14 anime-matched themes, and rock-solid automation.",
 		Members = {
-			{ Name = "z-7z", Handle = "@z-7z", Role = "Lead Developer", Category = "developer", Badge = "FOUNDER", Status = "online", Avatar = 1, Bio = "Core library architecture, live palette engine, config profiles & release pipeline.", CopyValue = "https://github.com/z-7z/TestLib" },
+			{ Name = "z-7z", Handle = "@z-7z", Role = "Lead Developer", Category = "developer", Badge = "FOUNDER", Status = "online", Avatar = 1, Bio = "Core library architecture, live palette engine, config profiles & release pipeline.", CopyValue = "https://github.com/z-7z/VanadoraHub" },
 			{ Name = "Sora", Handle = "@sora.ui", Role = "UI / UX Designer", Category = "designer", Badge = "DESIGN LEAD", Status = "online", Avatar = 4, Bio = "Header pill layout, 14 anime-paired color themes, bento spacing & icon styling.", CopyValue = "@sora.ui" },
 			{ Name = "Ren", Handle = "@ren.motion", Role = "Motion Designer", Category = "designer", Badge = "CHOREOGRAPHY", Status = "idle", Avatar = 7, Bio = "Staggered launch cascade, elastic active pills, easing curves & V-crest emblem.", CopyValue = "@ren.motion" },
 			{ Name = "Kaito", Handle = "@kaito.lua", Role = "Systems Developer", Category = "developer", Badge = "CORE DEV", Status = "online", Avatar = 10, Bio = "Global chat relay, auto game detector, font loader & executor filesystem fallback.", CopyValue = "@kaito.lua" },
 		},
 		Socials = {
 			{ Platform = "Discord", Handle = "discord.gg/vanadorahub", Url = "https://discord.gg/vanadorahub", Icon = "chat", Color = "#5865F2" },
-			{ Platform = "GitHub", Handle = "github.com/z-7z/TestLib", Url = "https://github.com/z-7z/TestLib", Icon = "code", Color = "#E4E4E7" },
+			{ Platform = "GitHub", Handle = "github.com/z-7z/VanadoraHub", Url = "https://github.com/z-7z/VanadoraHub", Icon = "code", Color = "#E4E4E7" },
 			{ Platform = "YouTube", Handle = "@VanadoraHub", Url = "https://youtube.com/@VanadoraHub", Icon = "play", Color = "#EF4444" },
 			{ Platform = "TikTok", Handle = "@vanadorahub", Url = "https://tiktok.com/@vanadorahub", Icon = "sparkles", Color = "#22D3EE" },
 			{ Platform = "X / Twitter", Handle = "@VanadoraHub", Url = "https://x.com/VanadoraHub", Icon = "globe", Color = "#38BDF8" },
@@ -119,7 +119,7 @@ local Window = VanadoraHub:CreateWindow({
 		Room = "vanadora-hub-global-v1",
 		PollInterval = 3.8,
 	},
-	DiscordUrl = "https://github.com/z-7z/TestLib",
+	DiscordUrl = "https://github.com/z-7z/VanadoraHub",
 	Games = {
 		{
 			Name = "Blox Fruits",
@@ -503,11 +503,11 @@ chRight:AddButton({
 })
 chRight:AddButton({
 	Name = "GitHub Repository",
-	Description = "z-7z/TestLib (MIT License)",
+	Description = "z-7z/VanadoraHub (MIT License)",
 	ButtonText = "Copy URL",
 	Style = "coral",
 	Callback = function()
-		VanadoraHub:CopyToClipboard("https://github.com/z-7z/TestLib")
+		VanadoraHub:CopyToClipboard("https://github.com/z-7z/VanadoraHub")
 		Window:Notify({ Title = "Copied", Content = "GitHub link copied to clipboard.", Type = "success", Duration = 2 })
 	end,
 })

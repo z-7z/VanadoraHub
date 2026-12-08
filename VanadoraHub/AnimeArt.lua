@@ -4,7 +4,7 @@ local create, corner, gradient = Util.create, Util.corner, Util.gradient
 
 local AnimeArt = {}
 
-AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/TestLib/refs/heads/main/VanadoraHub/assets/"
+AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/assets/"
 AnimeArt.LogoUrl = AnimeArt.AssetBase .. "vanadora_logo.png?v=16"
 AnimeArt.WordmarkUrl = AnimeArt.AssetBase .. "vanadora_wordmark.png?v=16"
 AnimeArt.StatRingUrl = AnimeArt.AssetBase .. "stat_ring.png"
@@ -272,7 +272,7 @@ AnimeArt.HeroPresets = {
 	},
 	rem = {
 		name = "Rem",
-		url = "https://static.wikia.nocookie.net/rezero/images/0/02/Rem_Anime.png/revision/latest/scale-to-width-down/1200?cb=20210916151323",
+		url = "https://static.wikia.nocookie.net/rezero/images/c/c5/Rem_Anime_Season_3_Design.png/revision/latest?cb=20240607005514",
 		aura = "#93C5FD",
 		w = 264,
 		h = 415,
@@ -285,7 +285,7 @@ AnimeArt.HeroPresets = {
 	},
 	emilia = {
 		name = "Emilia",
-		url = "https://static.wikia.nocookie.net/rezero/images/7/7c/Emilia_S3_anime_PV2_1st.png/revision/latest/scale-to-width-down/1200?cb=20240324181945",
+		url = "https://static.wikia.nocookie.net/rezero/images/f/fd/Emilia_Anime_Season_3_Design.png/revision/latest?cb=20240606161933",
 		aura = "#DDD6FE",
 		w = 264,
 		h = 415,
@@ -298,7 +298,7 @@ AnimeArt.HeroPresets = {
 	},
 	bocchi = {
 		name = "Hitori Gotoh",
-		url = "https://static.wikia.nocookie.net/bocchi-the-rock/images/6/63/Hitori_Gotoh.png/revision/latest?cb=20251205100008",
+		url = "https://static.wikia.nocookie.net/bocchi-the-rock/images/9/98/Hitori_Gotoh_Character_Design_2.png/revision/latest?cb=20220915114341",
 		aura = "#F9A8D4",
 		w = 264,
 		h = 410,
@@ -324,7 +324,7 @@ AnimeArt.HeroPresets = {
 	},
 	chahaein = {
 		name = "Cha Hae-In",
-		url = "https://static.wikia.nocookie.net/solo-leveling-arise/images/1/1d/Cha_Hae_In.png/revision/latest?cb=20240810232858",
+		url = "https://static.wikia.nocookie.net/solo-leveling/images/2/2a/Cha_Hae-In_Anime.png/revision/latest?cb=20240211120027",
 		aura = "#FDE68A",
 		w = 276,
 		h = 370,
@@ -350,81 +350,159 @@ AnimeArt.HeroPresets = {
 	},
 	sparkle = {
 		name = "Sparkle",
-		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/9/99/Character_Sparkle_Splash_Art.png/revision/latest/scale-to-width-down/1200?cb=20240327022635",
+		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/2/21/Character_Sparkle_Portrait.png/revision/latest?cb=20240302223027",
 		aura = "#FB7185",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		w = 276,
+		h = 330,
+		ox = 2,
+		oy = 2,
+		brandW = 232,
+		brandH = 278,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
 	},
 	kafka = {
 		name = "Kafka",
-		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/9/95/Character_Kafka_Splash_Art.png/revision/latest/scale-to-width-down/1200?cb=20230809042240",
+		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/3/3f/Character_Kafka_Portrait.png/revision/latest?cb=20240418074410",
 		aura = "#C084FC",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		w = 262,
+		h = 415,
+		ox = 2,
+		oy = 2,
+		brandW = 220,
+		brandH = 344,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
 	},
 	acheron = {
 		name = "Acheron",
-		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/7/78/Character_Acheron_Splash_Art.png/revision/latest/scale-to-width-down/1200?cb=20240327021325",
+		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/7/79/Character_Acheron_Portrait.png/revision/latest?cb=20240327022038",
 		aura = "#A78BFA",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		w = 272,
+		h = 398,
+		ox = 2,
+		oy = 2,
+		brandW = 228,
+		brandH = 334,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
 	},
 	firefly = {
 		name = "Firefly",
-		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/3/38/Character_Firefly_Splash_Art.png/revision/latest/scale-to-width-down/1200?cb=20241007220547",
-		aura = "#FDE68A",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/9/9d/Character_Firefly_Portrait.png/revision/latest?cb=20240619155908",
+		aura = "#6EE7B7",
+		w = 278,
+		h = 352,
+		ox = 2,
+		oy = 2,
+		brandW = 234,
+		brandH = 296,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
 	},
 	robin = {
 		name = "Robin",
-		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/9/92/Character_Robin_Splash_Art.png/revision/latest/scale-to-width-down/1200?cb=20240508021256",
+		url = "https://static.wikia.nocookie.net/houkai-star-rail/images/c/c2/Character_Robin_Portrait.png/revision/latest?cb=20240525041256",
 		aura = "#DDD6FE",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		w = 280,
+		h = 330,
+		ox = 2,
+		oy = 2,
+		brandW = 236,
+		brandH = 280,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
 	},
 	arlecchino = {
 		name = "Arlecchino",
-		url = "https://static.wikia.nocookie.net/gensin-impact/images/7/7d/Arlecchino_Wish.png/revision/latest/scale-to-width-down/1200?cb=20240424055957",
+		url = "https://static.wikia.nocookie.net/gensin-impact/images/3/37/Arlecchino_Portrait.png/revision/latest?cb=20260302150150",
 		aura = "#F43F5E",
-		w = 340,
-		h = 250,
-		ox = 4,
-		oy = 4,
-		brandW = 290,
-		brandH = 210,
+		w = 278,
+		h = 336,
+		ox = 2,
+		oy = 2,
+		brandW = 234,
+		brandH = 284,
 		brandOx = 0,
-		brandOy = -4,
+		brandOy = 2,
+	},
+	anby = {
+		name = "Anby Demara",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bd/Agent_Anby_Demara_Portrait.png/revision/latest?cb=20240706234414",
+		aura = "#34D399",
+		w = 272,
+		h = 385,
+		ox = 2,
+		oy = 2,
+		brandW = 228,
+		brandH = 324,
+		brandOx = 0,
+		brandOy = 2,
+	},
+	rina = {
+		name = "Alexandrina",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/40/Agent_Alexandrina_Sebastiane_Portrait.png/revision/latest?cb=20240707002357",
+		aura = "#E2E8F0",
+		w = 276,
+		h = 376,
+		ox = 2,
+		oy = 2,
+		brandW = 232,
+		brandH = 318,
+		brandOx = 0,
+		brandOy = 2,
+	},
+	yanagi = {
+		name = "Tsukishiro Yanagi",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/cb/Agent_Tsukishiro_Yanagi_Portrait.png/revision/latest?cb=20241106030347",
+		aura = "#F9A8D4",
+		w = 270,
+		h = 392,
+		ox = 2,
+		oy = 2,
+		brandW = 226,
+		brandH = 330,
+		brandOx = 0,
+		brandOy = 2,
+	},
+	caesar = {
+		name = "Caesar King",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/b8/Agent_Caesar_King_Portrait.png/revision/latest?cb=20240925031439",
+		aura = "#FB7185",
+		w = 274,
+		h = 384,
+		ox = 2,
+		oy = 2,
+		brandW = 230,
+		brandH = 324,
+		brandOx = 0,
+		brandOy = 2,
+	},
+	trigger = {
+		name = "Trigger",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a4/Agent_Trigger_Portrait.png/revision/latest?cb=20250402114449",
+		aura = "#FCD34D",
+		w = 266,
+		h = 415,
+		ox = 2,
+		oy = 2,
+		brandW = 224,
+		brandH = 344,
+		brandOx = 0,
+		brandOy = 2,
+	},
+	qingyi = {
+		name = "Qingyi",
+		url = "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d3/Agent_Qingyi_Portrait.png/revision/latest?cb=20251022204525",
+		aura = "#67E8F9",
+		w = 262,
+		h = 415,
+		ox = 2,
+		oy = 2,
+		brandW = 220,
+		brandH = 344,
+		brandOx = 0,
+		brandOy = 2,
 	},
 }
 
@@ -455,11 +533,23 @@ AnimeArt.PortraitKeys = {
 	"kurumi",
 	"chahaein",
 	"nobara",
+	"sparkle",
+	"kafka",
+	"acheron",
+	"firefly",
+	"robin",
+	"arlecchino",
+	"anby",
+	"rina",
+	"yanagi",
+	"caesar",
+	"trigger",
+	"qingyi",
 }
 
 AnimeArt.CardPresets = {
 	changli = {
-		url = "https://static.wikia.nocookie.net/wutheringwaves/images/e/e9/Changli_Card.png/revision/latest?cb=20240719033449",
+		url = "https://static.wikia.nocookie.net/wutheringwaves/images/d/d2/Changli_Full_Sprite.png/revision/latest?cb=20240723101836",
 		top = "#3A1315",
 		bot = "#7F1D1D",
 		glow = "#FB7185",
@@ -467,7 +557,7 @@ AnimeArt.CardPresets = {
 		offsetY = 0,
 	},
 	camellya = {
-		url = "https://static.wikia.nocookie.net/wutheringwaves/images/8/8f/Camellya_Card.png/revision/latest?cb=20240912101744",
+		url = "https://static.wikia.nocookie.net/wutheringwaves/images/d/d4/Camellya_Full_Sprite.png/revision/latest?cb=20241210024027",
 		top = "#26101B",
 		bot = "#6B122C",
 		glow = "#F43F5E",
@@ -475,7 +565,7 @@ AnimeArt.CardPresets = {
 		offsetY = 0,
 	},
 	zerotwo = {
-		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/9/95/Zerotwomain.jpg/revision/latest?cb=20251205043211",
+		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/6/62/Zero_Two_Combat_Suit.png/revision/latest?cb=20180602115128",
 		top = "#3A1019",
 		bot = "#9F1239",
 		glow = "#FDA4AF",
@@ -483,7 +573,7 @@ AnimeArt.CardPresets = {
 		offsetY = 0,
 	},
 	marin = {
-		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/0/06/Episode_Marin_Kitagawa.jpg/revision/latest?cb=20260904193743",
+		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/9/96/Marin_Kitagawa_Anime_Infobox.png/revision/latest?cb=20230828040806",
 		top = "#32161E",
 		bot = "#881337",
 		glow = "#FBCFE8",
@@ -491,7 +581,7 @@ AnimeArt.CardPresets = {
 		offsetY = 0,
 	},
 	kurumi = {
-		url = "https://static.wikia.nocookie.net/date-a-live/images/6/6c/Raizen_Uniform_Kurumi.jpg/revision/latest?cb=20140117110038",
+		url = "https://static.wikia.nocookie.net/date-a-live/images/7/7c/Charakurumi4_0.png/revision/latest?cb=20141024042045",
 		top = "#1D0E14",
 		bot = "#5B1424",
 		glow = "#FB7185",
@@ -499,7 +589,7 @@ AnimeArt.CardPresets = {
 		offsetY = 0,
 	},
 	esdeath = {
-		url = "https://static.wikia.nocookie.net/akamegakill/images/4/4a/Esdeath_up_close_2.png/revision/latest?cb=20140824191715",
+		url = "https://static.wikia.nocookie.net/akamegakill/images/0/05/Esdeath.png/revision/latest?cb=20140704143840",
 		top = "#111A2E",
 		bot = "#1E3A5F",
 		glow = "#93C5FD",
@@ -514,13 +604,13 @@ AnimeArt.CardPresets.chainsaw = AnimeArt.CardPresets.kurumi
 
 AnimeArt.ThumbPresets = {
 	changli = {
-		url = "https://static.wikia.nocookie.net/wutheringwaves/images/e/e9/Changli_Card.png/revision/latest?cb=20240719033449",
+		url = "https://static.wikia.nocookie.net/wutheringwaves/images/d/d2/Changli_Full_Sprite.png/revision/latest?cb=20240723101836",
 		top = "#5C1B1E",
 		bot = "#B91C1C",
 		centered = false,
 	},
 	camellya = {
-		url = "https://static.wikia.nocookie.net/wutheringwaves/images/8/8f/Camellya_Card.png/revision/latest?cb=20240912101744",
+		url = "https://static.wikia.nocookie.net/wutheringwaves/images/d/d4/Camellya_Full_Sprite.png/revision/latest?cb=20241210024027",
 		top = "#3B1122",
 		bot = "#9F1239",
 		centered = false,
@@ -580,13 +670,13 @@ AnimeArt.ThumbPresets = {
 		centered = true,
 	},
 	zerotwo = {
-		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/9/95/Zerotwomain.jpg/revision/latest?cb=20251205043211",
+		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/6/62/Zero_Two_Combat_Suit.png/revision/latest?cb=20180602115128",
 		top = "#4C1120",
 		bot = "#BE123C",
 		centered = true,
 	},
 	marin = {
-		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/0/06/Episode_Marin_Kitagawa.jpg/revision/latest?cb=20260904193743",
+		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/9/96/Marin_Kitagawa_Anime_Infobox.png/revision/latest?cb=20230828040806",
 		top = "#4A192C",
 		bot = "#9D174D",
 		centered = true,
@@ -598,13 +688,13 @@ AnimeArt.ThumbPresets = {
 		centered = true,
 	},
 	kurumi = {
-		url = "https://static.wikia.nocookie.net/date-a-live/images/6/6c/Raizen_Uniform_Kurumi.jpg/revision/latest?cb=20140117110038",
+		url = "https://static.wikia.nocookie.net/date-a-live/images/7/7c/Charakurumi4_0.png/revision/latest?cb=20141024042045",
 		top = "#261016",
 		bot = "#7F1D1D",
 		centered = true,
 	},
 	esdeath = {
-		url = "https://static.wikia.nocookie.net/akamegakill/images/4/4a/Esdeath_up_close_2.png/revision/latest?cb=20140824191715",
+		url = "https://static.wikia.nocookie.net/akamegakill/images/0/05/Esdeath.png/revision/latest?cb=20140704143840",
 		top = "#172554",
 		bot = "#1D4ED8",
 		centered = true,
@@ -699,13 +789,13 @@ AnimeArt.AvatarPresets = {
 		centered = true,
 	},
 	{
-		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/9/95/Zerotwomain.jpg/revision/latest?cb=20251205043211",
+		url = "https://static.wikia.nocookie.net/darling-in-the-franxx/images/6/62/Zero_Two_Combat_Suit.png/revision/latest?cb=20180602115128",
 		bg = "#FFE4E6",
 		zoom = 1.08,
 		centered = true,
 	},
 	{
-		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/0/06/Episode_Marin_Kitagawa.jpg/revision/latest?cb=20260904193743",
+		url = "https://static.wikia.nocookie.net/sono-bisque-doll-wa-koi-wo-suru/images/9/96/Marin_Kitagawa_Anime_Infobox.png/revision/latest?cb=20230828040806",
 		bg = "#FCE7F3",
 		zoom = 1.08,
 		centered = true,
@@ -725,7 +815,7 @@ AnimeArt.AvatarPresets = {
 		offsetY = -0.02,
 	},
 	{
-		url = "https://static.wikia.nocookie.net/akamegakill/images/4/4a/Esdeath_up_close_2.png/revision/latest?cb=20140824191715",
+		url = "https://static.wikia.nocookie.net/akamegakill/images/0/05/Esdeath.png/revision/latest?cb=20140704143840",
 		bg = "#DBEAFE",
 		zoom = 1.08,
 		centered = true,
@@ -870,28 +960,81 @@ function AnimeArt.SetAvatar(index, url, opts)
 	}
 end
 
-function AnimeArt.PreloadDefaults()
-	local urls = {
-		AnimeArt.LogoUrl,
-		AnimeArt.WordmarkUrl,
-		AnimeArt.StatRingUrl,
-	}
-	for _, k in ipairs({ "ellen", "vivian", "chisato", "miyabi" }) do
-		if AnimeArt.HeroPresets[k] then
-			table.insert(urls, AnimeArt.HeroPresets[k].url)
+function AnimeArt.PreloadAll(priorityTheme, opts)
+	local urls = {}
+	local seen = {}
+	local function add(u)
+		if type(u) == "string" and u ~= "" and not seen[u] and string.match(u, "^https?://") then
+			seen[u] = true
+			table.insert(urls, u)
 		end
 	end
-	for _, k in ipairs({ "changli", "miyabi", "astra", "burnice" }) do
-		if AnimeArt.ThumbPresets[k] then
-			table.insert(urls, AnimeArt.ThumbPresets[k].url)
+
+	-- 1. Core brand vectors / logos first
+	add(AnimeArt.LogoUrl)
+	add(AnimeArt.WordmarkUrl)
+	add(AnimeArt.StatRingUrl)
+
+	-- 2. Active theme characters immediately
+	if type(priorityTheme) == "string" then
+		local tc = AnimeArt.ForTheme and AnimeArt.ForTheme(priorityTheme) or AnimeArt.ThemeCharacters[string.lower(priorityTheme)]
+		if type(tc) == "table" then
+			if tc.brand and AnimeArt.HeroPresets[tc.brand] then
+				add(AnimeArt.HeroPresets[tc.brand].url)
+			end
+			if type(tc.heroes) == "table" then
+				for _, hk in ipairs(tc.heroes) do
+					if AnimeArt.HeroPresets[hk] then
+						add(AnimeArt.HeroPresets[hk].url)
+					end
+				end
+			end
 		end
 	end
-	for i = 1, 9 do
-		if AnimeArt.AvatarPresets[i] then
-			table.insert(urls, AnimeArt.AvatarPresets[i].url)
+
+	-- 3. All 14 ThemeCharacters so theme switching is instant with 0 network stalls
+	if type(AnimeArt.ThemeCharacters) == "table" then
+		for _, tc in pairs(AnimeArt.ThemeCharacters) do
+			if type(tc) == "table" then
+				if tc.brand and AnimeArt.HeroPresets[tc.brand] then
+					add(AnimeArt.HeroPresets[tc.brand].url)
+				end
+				if type(tc.heroes) == "table" then
+					for _, hk in ipairs(tc.heroes) do
+						if AnimeArt.HeroPresets[hk] then
+							add(AnimeArt.HeroPresets[hk].url)
+						end
+					end
+				end
+			end
 		end
 	end
-	Util.preloadImages(urls)
+
+	-- 4. All thumbnails & avatars
+	for _, tp in pairs(AnimeArt.ThumbPresets or {}) do
+		if type(tp) == "table" then add(tp.url) end
+	end
+	for _, ap in ipairs(AnimeArt.AvatarPresets or {}) do
+		if type(ap) == "table" then add(ap.url) end
+	end
+
+	-- 5. Remaining hero & card cutouts for instant ShuffleAnime()
+	for _, hp in pairs(AnimeArt.HeroPresets or {}) do
+		if type(hp) == "table" then add(hp.url) end
+	end
+	for _, cp in pairs(AnimeArt.CardPresets or {}) do
+		if type(cp) == "table" then add(cp.url) end
+	end
+
+	local o = type(opts) == "table" and opts or {}
+	if o.concurrency == nil then o.concurrency = 6 end
+	if o.preloadGPU == nil then o.preloadGPU = true end
+	Util.preloadImages(urls, o)
+	return #urls
+end
+
+function AnimeArt.PreloadDefaults(priorityTheme, opts)
+	return AnimeArt.PreloadAll(priorityTheme, opts)
 end
 
 function AnimeArt.Hero(parent, preset, zBase, imageOverride)
