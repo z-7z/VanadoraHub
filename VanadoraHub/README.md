@@ -233,14 +233,14 @@ Core runtime modules (`Bundle.lua`, `Library.lua`, `Elements.lua`, `Util.lua`) a
 | File | Size | Format | Role |
 | --- | ---: | :---: | --- |
 | `Theme.lua` | 25,569 B | Plain | 14 anime-paired palettes, font presets, weights, window size presets & easing curves |
-| `Util.lua` | 188,263 B | Protected (`v2.8` PV28 + Custom XOR) | Instance helpers, concurrent `PreloadImages`/`PreloadFonts` worker pool, PNG-enforced Fandom scaling, speed-scaled tweens, FS + memory fallback, custom font loader |
+| `Util.lua` | 190,788 B | Protected (`v2.8` PV28 + Custom XOR) | Instance helpers, concurrent `PreloadImages`/`PreloadFonts` worker pool, `getgenv()` fallback, no-poison retry cache, PNG-enforced Fandom scaling, speed-scaled tweens, FS + memory fallback, custom font loader |
 | `Icons.lua` | 20,237 B | Plain | Solar & Lucide vector icon packs + fallback emblem |
-| `AnimeArt.lua` | 39,530 B | Plain | 46 iconic 100% transparent PNG anime cutouts + `LegacyAliases` + `ThemeCharacters` 14-theme pairing + `PreloadAll` |
+| `AnimeArt.lua` | 39,683 B | Plain | 46 iconic 100% transparent PNG anime cutouts + `LegacyAliases` + `ThemeCharacters` 14-theme pairing + `PreloadAll` |
 | `Elements.lua` | 174,537 B | Protected (`v2.8` PV28 + Custom XOR) | UI controls (`Toggle`, `Slider`, `Dropdown`, `Button`, `Input`, `Checkbox`, `Keybind`, etc.) with soft strokes & live theme callbacks |
-| `Library.lua` | 600,346 B | Protected (`v2.8` PV28 + Custom XOR) | Core window, 3-stage Loading Screen (`Download Assets` / `Download Files` / `Decrypt Files`), pooled `Heartbeat` theme engine, `NavActiveIndicator` layout calc, mobile Topbar safe-area inset |
-| `Bundle.lua` | 856,604 B | Protected (`v2.8` PV28 + Custom XOR) | Standalone single-file bundle combining all 6 library modules (`726` independently encrypted protos, `3,360` encrypted lazy strings) |
+| `Library.lua` | 601,084 B | Protected (`v2.8` PV28 + Custom XOR) | Core window, 3-stage Loading Screen (`Download Assets` / `Download Files` / `Decrypt Files`), pooled `Heartbeat` theme engine, `NavActiveIndicator` layout calc, mobile Topbar safe-area inset |
+| `Bundle.lua` | 858,991 B | Protected (`v2.8` PV28 + Custom XOR) | Standalone single-file bundle combining all 6 library modules (`726`+ independently encrypted protos, lazy encrypted strings) |
 | `Example.client.lua` | 17,707 B | Plain | Interactive demo with `?t=` cache-busting loader & 3-stage Loading Screen enabled |
-| **Total (`.lua`)** | **1,922,793 B** | — | — |
+| **Total (`.lua`)** | **1,928,596 B** | — | — |
 
 Verified under official Luau `0.744` (`luau-compile --binary` check `8/8`) and end-to-end execution across standalone `Bundle.lua` (`0.787s` load, `0.406s` `CreateWindow`, `0.618s` 14-theme switch, 3-stage Loading Screen + `OnLoaded` + auto-reveal verified, `NavActiveIndicator` `Y = 101 / 151 / 201` + `Settings` hide, mobile `844×390` `58px` Topbar clearance `62.0px`, live `SetTheme("cyber")` hover check), Delta non-yieldable proxy-env simulation (`3` `loadstring` calls with `705 B` & `900 B` decoys wrapping the shuffled VM, `0` yields), modular 6-file `require()` (`0.670s` load, `46` characters + `LegacyAliases` verified), `Example.client.lua` (`1.502s` total, `z-7z/VanadoraHub` cache-busted URL verified, `0` `CanvasGroup`s, clean `env`, intact `_G` sentinel), PV28 memory-lock audit (**`715/726` protos (`98.5%`)**, **`330,894/379,644 B` (`87.2%`)**, **`1,509/3,360` strings (`44.9%`)** still encrypted after load, **`725/725` parent-chained**), and **10/10 adversarial Anti-Tamper checks** (all rejected with opaque 2-char hex codes: `47`, `3d`, `3d`, `3d`, `3d`, `3c`, `3c`, `db`, `ad`, `fe`).
 

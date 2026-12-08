@@ -1008,7 +1008,7 @@ function AnimeArt.RandomHero(excludeKey)
 	local pool = AnimeArt.PortraitKeys
 	local ex = excludeKey and string.lower(tostring(excludeKey)) or nil
 	if #pool <= 1 then
-		return pool[1] or "ellen"
+		return pool[1] or "gojo"
 	end
 	for _ = 1, 10 do
 		local pick = pool[randInt(#pool)]
@@ -1042,13 +1042,17 @@ end
 
 function AnimeArt.ResolveHero(preset)
 	local k = string.lower(tostring(preset or ""))
+	if k == "random" then
+		k = AnimeArt.RandomHero()
+	end
 	if AnimeArt.LegacyAliases and AnimeArt.LegacyAliases[k] then
 		k = AnimeArt.LegacyAliases[k]
 	end
 	if k ~= "" and AnimeArt.HeroPresets[k] then
-		return AnimeArt.HeroPresets[k], k
+		return k, AnimeArt.HeroPresets[k]
 	end
-	return AnimeArt.HeroPresets.gojo or AnimeArt.HeroPresets.kurumi, (AnimeArt.HeroPresets.gojo and "gojo" or "kurumi")
+	local fallback = AnimeArt.HeroPresets.gojo and "gojo" or "kurumi"
+	return fallback, AnimeArt.HeroPresets[fallback]
 end
 
 function AnimeArt.SetHero(name, url, opts)
@@ -1430,6 +1434,9 @@ end
 
 function AnimeArt.GetCharacterName(key)
 	local k = string.lower(tostring(key or ""))
+	if AnimeArt.LegacyAliases and AnimeArt.LegacyAliases[k] then
+		k = AnimeArt.LegacyAliases[k]
+	end
 	for _, info in pairs(AnimeArt.ThemeCharacters) do
 		if info.brand == k then
 			return info.label
