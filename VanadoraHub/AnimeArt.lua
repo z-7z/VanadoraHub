@@ -1329,9 +1329,21 @@ function AnimeArt.PreloadAll(priorityTheme, opts)
 	end
 
 	local o = type(opts) == "table" and opts or {}
-	if o.concurrency == nil then o.concurrency = 6 end
-	if o.preloadGPU == nil then o.preloadGPU = true end
-	if o.maxUrls and tonumber(o.maxUrls) and #urls > tonumber(o.maxUrls) then
+	local fullPreload = o.fullPreload == true
+	-- Memory & network safe defaults: load brand logos + active theme characters immediately
+	-- (~6-10 PNGs) and stream the remaining 60+ cutouts on-demand when switching themes/tabs.
+	-- Prevents mobile VRAM/OOM spikes and Roblox Error 277 / anti-cheat timeout kicks!
+	if o.concurrency == nil then o.concurrency = 2 end
+	if o.preloadGPU == nil then o.preloadGPU = false end
+	if not fullPreload then
+		local cap = tonumber(o.maxUrls) or 10
+		if cap < 1 then cap = 1 end
+		if #urls > cap then
+			local trimmed = {}
+			for i = 1, cap do trimmed[i] = urls[i] end
+			urls = trimmed
+		end
+	elseif o.maxUrls and tonumber(o.maxUrls) and #urls > tonumber(o.maxUrls) then
 		local trimmed = {}
 		for i = 1, tonumber(o.maxUrls) do trimmed[i] = urls[i] end
 		urls = trimmed

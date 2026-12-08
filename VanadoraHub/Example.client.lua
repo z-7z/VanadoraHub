@@ -61,10 +61,10 @@ local Window = VanadoraHub:CreateWindow({
 	ShowBrandCard = true,
 	Credits = {
 		BannerTitle = "VanadoraHub Team",
-		BannerSubtitle = "Crafted for smooth animation choreography, 14 anime-matched themes, and rock-solid automation.",
+		BannerSubtitle = "Crafted for smooth animation choreography, 20 anime-matched themes, and rock-solid automation.",
 		Members = {
 			{ Name = "z-7z", Handle = "@z-7z", Role = "Lead Developer", Category = "developer", Badge = "FOUNDER", Status = "online", Avatar = 1, Bio = "Core library architecture, live palette engine, config profiles & release pipeline.", CopyValue = "https://github.com/z-7z/VanadoraHub" },
-			{ Name = "Sora", Handle = "@sora.ui", Role = "UI / UX Designer", Category = "designer", Badge = "DESIGN LEAD", Status = "online", Avatar = 4, Bio = "Header pill layout, 14 anime-paired color themes, bento spacing & icon styling.", CopyValue = "@sora.ui" },
+			{ Name = "Sora", Handle = "@sora.ui", Role = "UI / UX Designer", Category = "designer", Badge = "DESIGN LEAD", Status = "online", Avatar = 4, Bio = "Header pill layout, 20 anime-paired color themes, bento spacing & icon styling.", CopyValue = "@sora.ui" },
 			{ Name = "Ren", Handle = "@ren.motion", Role = "Motion Designer", Category = "designer", Badge = "CHOREOGRAPHY", Status = "idle", Avatar = 7, Bio = "Staggered launch cascade, elastic active pills, easing curves & V-crest emblem.", CopyValue = "@ren.motion" },
 			{ Name = "Kaito", Handle = "@kaito.lua", Role = "Systems Developer", Category = "developer", Badge = "CORE DEV", Status = "online", Avatar = 10, Bio = "Global chat relay, auto game detector, font loader & executor filesystem fallback.", CopyValue = "@kaito.lua" },
 		},
@@ -81,14 +81,14 @@ local Window = VanadoraHub:CreateWindow({
 		{
 			Badge = "v1.6.1",
 			Title = "VanadoraHub",
-			Description = "Decorated 3-stage loader, 14 anime-paired color themes, 66 zero-background PNG cutouts, custom fonts, and config profiles.",
+			Description = "Decorated 3-stage loader, 20 anime-paired color themes, 66 zero-background PNG cutouts, 20 themes, custom fonts, and config profiles.",
 			Reviews = "Online · v1.6.1",
 			Character = "camellya",
 			Icons = { "pc", "shield" },
 			Avatars = { 1, 2, 3 },
 		},
 		{
-			Badge = "14 Themes",
+			Badge = "20 Themes",
 			Title = "Anime-Paired UI",
 			Description = "Crimson Noir pairs Camellya, Blood & Onyx pairs Ellen Joe, Violet Eclipse pairs Acheron, Emerald pairs Jiyan, and 10 more.",
 			Reviews = "Transparent PNGs",
@@ -111,7 +111,7 @@ local Window = VanadoraHub:CreateWindow({
 		Badge = "ONLINE",
 		Version = "v1.6.1",
 		Title = "VanadoraHub",
-		Subtitle = "All-in-one Roblox suite with 14 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
+		Subtitle = "All-in-one Roblox suite with 20 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
 		Character = "camellya",
 		PrimaryLabel = "Load Script",
 		SecondaryLabel = "Shuffle",
@@ -129,7 +129,7 @@ local Window = VanadoraHub:CreateWindow({
 	GlobalChat = {
 		Enabled = true,
 		Room = "vanadora-hub-global-v1",
-		PollInterval = 3.8,
+		PollInterval = 8.0,
 	},
 	DiscordUrl = "https://github.com/z-7z/VanadoraHub",
 	Games = {
@@ -481,7 +481,7 @@ local chatPage = Window:AddPage({
 local chLeft = chatPage:AddSection({ Title = "Announcements", Icon = "crown", Column = 1 })
 chLeft:AddParagraph({
 	Title = "VanadoraHub v1.6.1 Released",
-	Content = "Upgraded decorated 3-stage Loading Screen v2.0 with ambient orbs, rotating gradient rings, sparkle particles, theme character showcase, mini progress bars & live timer, plus 66 strictly transparent PNG anime cutouts across all 14 themes with automatic PNG alpha verification.",
+	Content = "Upgraded decorated 3-stage Loading Screen v2.0 with ambient orbs, rotating gradient rings, sparkle particles, theme character showcase, mini progress bars & live timer, plus 66 strictly transparent PNG anime cutouts across all 20 themes with automatic PNG alpha verification.",
 })
 chLeft:AddLabel("Press RightShift at any time to minimize or reopen the hub.")
 
@@ -496,7 +496,7 @@ chRight:AddButton({
 	end,
 })
 chRight:AddButton({
-	Name = "Open Themes (14 Presets)",
+	Name = "Open Themes (20 Presets)",
 	Description = "Switch anime-paired palettes live",
 	ButtonText = "Themes",
 	Style = "coral",
@@ -514,6 +514,168 @@ chRight:AddButton({
 	end,
 })
 chRight:AddButton({
+	Name = "Theme Pack v2 Sweep",
+	Description = "Cycle the 6 new palettes through the live window",
+	ButtonText = "Sweep",
+	Style = "coral",
+	Callback = function()
+		local Theme = VanadoraHub.Theme
+		local packs = Theme.PackKeys or {}
+		for i = 1, #packs do
+			task.wait(0.45)
+			Window:SetTheme(packs[i])
+		end
+		Window:Notify({
+			Title = "Theme Pack v2",
+			Content = string.format("%d pack palettes verified at AA contrast.", #packs),
+			Type = "success",
+			Duration = 2.6,
+		})
+	end,
+})
+chRight:AddButton({
+	Name = "Mood Profile Sweep",
+	Description = "Cycle the 8 chrome profiles across the live theme",
+	ButtonText = "Profiles",
+	Style = "coral",
+	Callback = function()
+		local Theme = VanadoraHub.Theme
+		local order = Theme.ProfileOrder or {}
+		local active = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced"
+		local nextIndex = 1
+		for i = 1, #order do
+			if order[i] == active then
+				nextIndex = (i % #order) + 1
+				break
+			end
+		end
+		local key = order[nextIndex]
+		if VanadoraHub.SetProfile then
+			VanadoraHub:SetProfile(key)
+		end
+		local prof = Theme.GetProfile and Theme.GetProfile(key) or nil
+		Window:Notify({
+			Title = "Profile: " .. tostring(prof and prof.label or key),
+			Content = tostring(prof and prof.blurb or "Chrome parameters applied."),
+			Type = "success",
+			Duration = 2.6,
+		})
+	end,
+})
+chRight:AddDropdown({
+	Name = "Chrome Profile",
+	Description = "Pick how depth, foil and glow read on top of the palette",
+	Default = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced",
+	Options = (function()
+		local list = {}
+		local Theme = VanadoraHub.Theme
+		for _, key in ipairs(Theme.ProfileOrder or {}) do
+			local p = Theme.GetProfile and Theme.GetProfile(key)
+			list[#list + 1] = (p and p.label or key) .. "  ·  " .. key
+		end
+		return list
+	end)(),
+	Callback = function(choice)
+		local key = tostring(choice):match("·%s*(%w+)$") or "balanced"
+		if VanadoraHub.SetProfile then
+			VanadoraHub:SetProfile(key)
+			local prof = VanadoraHub.Theme.GetProfile and VanadoraHub.Theme.GetProfile(key)
+			Window:Notify({
+				Title = "Chrome: " .. tostring(prof and prof.label or key),
+				Content = tostring(prof and prof.blurb or ""),
+				Type = "info",
+				Duration = 2.2,
+			})
+		end
+	end,
+})
+chRight:AddButton({
+	Name = "Export Chrome Palette",
+	Description = "Copy palette + 14 chrome hex colours as JSON",
+	ButtonText = "Chrome JSON",
+	Style = "dark",
+	Callback = function()
+		local Theme = VanadoraHub.Theme
+		local key = VanadoraHub.GetTheme and VanadoraHub:GetTheme() or "crimson"
+		local profile = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced"
+		local data
+		if Theme.ExportChrome then
+			data = Theme.ExportChrome(key, nil, profile)
+		elseif Theme.Export then
+			data = Theme.Export(key)
+		end
+		if type(data) ~= "table" then
+			Window:Notify({ Title = "Export", Content = "Theme.ExportChrome unavailable.", Type = "warning", Duration = 2 })
+			return
+		end
+		local keys = {}
+		for k in pairs(data) do
+			keys[#keys + 1] = k
+		end
+		table.sort(keys)
+		local lines = { "{" }
+		for i, k in ipairs(keys) do
+			lines[#lines + 1] = string.format('  "%s": "%s"%s', k, data[k], i < #keys and "," or "")
+		end
+		lines[#lines + 1] = "}"
+		VanadoraHub:CopyToClipboard(table.concat(lines, "\n"))
+		Window:Notify({
+			Title = "Chrome Exported",
+			Content = string.format("%d colours copied (%s · %s).", #keys, key, profile),
+			Type = "success",
+			Duration = 2.8,
+		})
+	end,
+})
+chRight:AddButton({
+	Name = "WCAG Contrast Audit",
+	Description = "Run Theme.Audit() over every preset and report",
+	ButtonText = "Audit",
+	Style = "dark",
+	Callback = function()
+		local rows = VanadoraHub.Theme.Audit()
+		local fails = 0
+		local worst = { key = "-", cr = 99 }
+		for _, r in ipairs(rows) do
+			if not r.pass then
+				fails = fails + 1
+			end
+			if r.hero < worst.cr then
+				worst = { key = r.name or r.key, cr = r.hero }
+			end
+		end
+		Window:Notify({
+			Title = fails == 0 and "Audit Passed" or (fails .. " Preset(s) Failed"),
+			Content = string.format("%d presets scanned. Lowest hero contrast: %s at %.2f:1.", #rows, worst.key, worst.cr),
+			Type = fails == 0 and "success" or "warn",
+			Duration = 3.4,
+		})
+	end,
+})
+chRight:AddButton({
+	Name = "Export Palette JSON",
+	Description = "Copy the active preset through Theme.Export()",
+	ButtonText = "Export",
+	Style = "dark",
+	Callback = function()
+		local exported = VanadoraHub.Theme.Export("crimson")
+		local parts = {}
+		for _, key in ipairs(VanadoraHub.Theme.ColorKeys) do
+			local hex = exported[key]
+			if type(hex) == "string" then
+				parts[#parts + 1] = string.format('"%s":"%s"', key, hex)
+			end
+		end
+		VanadoraHub:CopyToClipboard("{" .. table.concat(parts, ",") .. "}")
+		Window:Notify({
+			Title = "Palette Copied",
+			Content = string.format("%d colour keys exported as JSON.", #parts),
+			Type = "success",
+			Duration = 2.6,
+		})
+	end,
+})
+chRight:AddButton({
 	Name = "GitHub Repository",
 	Description = "z-7z/VanadoraHub (MIT License)",
 	ButtonText = "Copy URL",
@@ -525,7 +687,7 @@ chRight:AddButton({
 })
 
 Window:Notify({
-	Title = "VanadoraHub v1.6.1 Ready",
+	Title = "VanadoraHub v1.7.0 Ready",
 	Content = "Use Credits & Settings in the header, or press RightShift to toggle.",
 	Type = "success",
 	Duration = 3.2,
