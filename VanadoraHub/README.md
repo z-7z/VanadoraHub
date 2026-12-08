@@ -1,12 +1,12 @@
-# VanadoraHub v1.6.0
+# VanadoraHub v1.6.1
 
-A standalone, executor-ready Roblox UI library with a sleek bento dashboard aesthetic, side-by-side header **Credits** & **Settings** tabs, **14 color themes paired with matching female anime characters**, live **Custom Font** & preset font engine, file-backed **Config** profile manager, live **Size / Glass / Roundness** controls, choreographed zero-`CanvasGroup` animations, bespoke frameless winged `V`-crest logo & wordmark, modernized hover-pausing notifications with actions, automatic live game detection & script loader (`Latest Loaded`), real in-server (`TextChatService` + legacy) & cross-server global public chat drawer, [Footagesus/Icons](https://github.com/Footagesus/Icons) (`Solar` + `Lucide`), universal `getcustomasset` caching, and verified transparent female anime character artwork.
+A standalone, executor-ready Roblox UI library with a sleek bento dashboard aesthetic, side-by-side header **Credits** & **Settings** tabs, **14 color themes paired with matching transparent PNG female anime character cutouts (zero opaque backgrounds)**, **up-front concurrent asset & font preloading**, **zero-lag pooled `Heartbeat` theme switching**, live **Custom Font** & preset font engine, file-backed **Config** profile manager, live **Size / Glass / Roundness** controls, choreographed zero-`CanvasGroup` animations, bespoke frameless winged `V`-crest logo & wordmark, modernized hover-pausing notifications with actions, automatic live game detection & script loader (`Latest Loaded`), real in-server (`TextChatService` + legacy) & cross-server global public chat drawer, [Footagesus/Icons](https://github.com/Footagesus/Icons) (`Solar` + `Lucide`), and universal `getcustomasset` PNG-enforced caching.
 
 ## Quick Start
 
 ```lua
 local VanadoraHub = loadstring(game:HttpGet(
-	"https://raw.githubusercontent.com/z-7z/TestLib/refs/heads/main/VanadoraHub/Bundle.lua",
+	"https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/Bundle.lua",
 	true
 ))()
 
@@ -33,10 +33,27 @@ Run the full interactive demo from `Example.client.lua`:
 
 ```lua
 loadstring(game:HttpGet(
-	"https://raw.githubusercontent.com/z-7z/TestLib/refs/heads/main/VanadoraHub/Example.client.lua",
+	"https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/Example.client.lua",
 	true
 ))()
 ```
+
+## What's New in v1.6.1
+
+- **Lag-Free Theme, Accent, Font & Settings Switching (`~2.25 ms/theme`, `0` runtime `GetDescendants()` scans)**:
+  - **Cached binding registries**: theme bindings, text objects, `UICorner`s, and glass frames are indexed once on creation and maintained incrementally via `DescendantAdded` (`0` full-tree `GetDescendants()` scans during theme/accent/font/corner/glass changes).
+  - **Single pooled `Heartbeat` color interpolator**: replaces hundreds of simultaneous `TweenService:Create()` calls per theme click with one CubicOut `Color3:Lerp` loop covering only visible elements (hidden pages & `UIGradient`s update instantly in O(1); rapid theme clicks smoothly redirect in place with `0` leaked connections). Reduces tween spawns across all 14 themes from thousands to **14** (1 border shimmer pulse per switch).
+  - **In-place Settings updates & deferred offscreen renders**: clicking a theme, accent, font, weight, or size offset updates active strokes/pills in place (`_syncThemeCardIndicators` / `_syncFontTabIndicators`) instead of destroying and rebuilding 280+ Instances. Offscreen `Home` artwork and `Credits` updates defer until navigation (`_homeArtDirty`, `_creditsDirty`).
+- **Preload Everything Up Front (`AnimeArt.PreloadAll`, `Util.preloadImages`, `Util.preloadFonts`)**:
+  - Startup launches a concurrency-capped worker pool (`6` parallel downloads) prioritizing brand vectors and the active theme first, then caching **all 14 `ThemeCharacters`**, thumbnails, avatars, and extra portraits together (`57` unique PNG URLs), warming GPU textures and all `14` preset font families via batched `ContentProvider:PreloadAsync`.
+  - Requests scaled `680px` PNGs from Fandom CDN (5×–8× smaller & faster) while verifying the `\137PNG` magic header and automatically falling back to `?format=original` if a CDN serves WebP — plus a fresh `v161_` disk cache prefix so stale opaque images are never reused.
+  - Added `Window:PreloadAllAssets(opts)`, `Window:GetPreloadStatus()`, `Util.isImageCached(url)`, and `Util.getPreloadStatus()`.
+- **100% Transparent PNG Anime Character Cutouts (Zero Backgrounds, Zero `.jpg`)**:
+  - Replaced all 16 opaque/splash/wish/screenshot/`.jpg` entries with verified `truecolour-alpha` / official cutout PNGs: `rem` (`Rem_Anime_Season_3_Design.png`), `emilia` (`Emilia_Anime_Season_3_Design.png`), `bocchi` (`Hitori_Gotoh_Character_Design_2.png`), `chahaein` (`Cha_Hae-In_Anime.png`), `acheron`/`kafka`/`firefly`/`sparkle`/`robin` (`Character_*_Portrait.png`), `arlecchino` (`Arlecchino_Portrait.png`), `changli`/`camellya` (`*_Full_Sprite.png`), `zerotwo` (`Zero_Two_Combat_Suit.png`), `marin` (`Marin_Kitagawa_Anime_Infobox.png`), `kurumi` (`Charakurumi4_0.png`), and `esdeath` (`Esdeath.png`).
+  - Added **6 additional transparent ZZZ Agent PNG cutouts** (`anby`, `rina`, `yanagi`, `caesar`, `trigger`, `qingyi`) for `35` total `PortraitKeys` in `ShuffleAnime()`.
+- **Upgraded Core Protection (`v2.6` Turbo — Selective Custom XOR + Hardened Anti-Tamper)**:
+  - Preserves selective sensitive-layer Custom XOR (`baseEnvelope: false`, hidden Bytecode VM, `0` `L1_LL1` barcode identifiers, `0` leading `--` comments) and all Anti-Tamper checks: **Dual 32-bit Poly-XOR MAC** on the API Vault (silent buffer wipe + opaque 2-char hex error), **per-blob `u16` Poly-XOR auth tags**, **cross-chunk dual rolling integrity digests**, **3-checkpoint Anti-Patch / Anti-NOP Key Ratchet**, and **direct clock-rewind guard**.
+  - **Major startup & runtime speedup (`~5.8×`–`9.3×` faster than `v2.5`, `-20.5%` smaller `Bundle.lua`):** unrolled scalar register RFC 8439 ChaCha20-Poly1305 with `buffer.readu32`/`writeu32` (8.4× faster AEAD), `buffer.copy` LZSS inflate, unrolled 5-byte-batched 91-symbol Custom XOR decoder, deduplicated & Fisher-Yates-shuffled **lazy O(1) metatable Custom XOR string pool** backed by a self-removing native bootstrap decoder (eliminating per-access decryption and function-call overhead in hot UI/theme loops), and streamlined dual independent `HKDF-SHA256` ChaCha20-Poly1305 AEAD layers for the `executor` profile.
 
 ## What's New in v1.6.0
 
@@ -182,33 +199,34 @@ local Window = VanadoraHub:CreateWindow({
 | `Window:SetAnimationSpeed(mult)` / `ReplayEntrance()` | Scales global tween/stagger speed (`0.5×–2.5×`) or replays the launch cascade |
 | `Window:OpenCredits()` / `SetCredits(cfg)` / `OpenSettings(tab)` | Opens or configures the header `Credits` & `Settings` (`themes`/`config`/`font`/`size`/`general`) views |
 | `Window:AddLoop(id, interval, fn)` / `BindToggleLoop(toggle, interval, fn)` | Managed background loops cleaned up automatically on unload |
+| `Window:PreloadAllAssets(opts)` / `Window:GetPreloadStatus()` | Triggers or queries concurrent startup preloading of all transparent PNG assets & preset fonts |
 
 ### Static Helpers
 
 - `VanadoraHub:SetIconPack(pack)`
 - `VanadoraHub:SetDirectUrlMode(enabled)`
 - `VanadoraHub:ClearImageCache()`
-- `VanadoraHub.AnimeArt.{RandomHero, RandomThumb, RandomAvatar, ListHeroes, SetHero, SetCard, SetThumb, SetAvatar, PreloadDefaults}`
+- `VanadoraHub.AnimeArt.{RandomHero, RandomThumb, RandomAvatar, ListHeroes, SetHero, SetCard, SetThumb, SetAvatar, PreloadAll, PreloadDefaults}`
 
 ## Distribution Files
 
-Core runtime modules (`Bundle.lua`, `Library.lua`, `Elements.lua`, `Util.lua`) are shipped as **protected, single-line, executor-safe Luau builds with selective Custom XOR encryption on sensitive layers** (no full-file Base64 envelope, zero `L1_LL1` barcode identifiers, zero leading `--` header comments, zero `CanvasGroup` usage). Sensitive layers — API vault (`os.clock`, `debug`, `loadstring`, `setfenv`, etc.), ChaCha20/SHA-256 constant tables, opcode inverse map, rotating key fragments & derivation circuits, user string literals, header MACs/salts/AADs, order/state tables, 3 key-bound encrypted guard shards, and chunk byte masks — use rolling stateful Custom XOR (`S-Box` + LCG keystream + rotating multi-byte key + CBC ciphertext feedback + ARX bit-rotation) layered on top of 4-layer ChaCha20-Poly1305 AEAD. Data/catalog and demo modules (`Theme.lua`, `Icons.lua`, `AnimeArt.lua`, `Example.client.lua`) remain editable plain Luau source.
+Core runtime modules (`Bundle.lua`, `Library.lua`, `Elements.lua`, `Util.lua`) are shipped as **protected, single-line, executor-safe Luau builds (`v2.6` Turbo) with selective Custom XOR encryption on sensitive layers and hardened Anti-Tamper** (no full-file Base64 envelope, hidden Bytecode VM, zero `L1_LL1` barcode identifiers, zero leading `--` header comments, zero `CanvasGroup` usage). Sensitive layers — Dual Poly-XOR MAC-authenticated API vault (`os.clock`, `debug`, `loadstring`, `setfenv`, etc.), ChaCha20/SHA-256 constant tables, opcode inverse map, rotating key fragments & derivation circuits, deduplicated lazy O(1) Custom XOR user string pool, per-blob `u16`-authenticated header MACs/salts/AADs, order/state & dual rolling chunk digest tables, 3 key-bound encrypted guard shards, Anti-Patch/Anti-NOP key ratchet checkpoints, and chunk byte masks — use rolling stateful Custom XOR (`S-Box` + LCG keystream + rotating multi-byte key + CBC ciphertext feedback + ARX bit-rotation) layered on top of dual independent `HKDF-SHA256` ChaCha20-Poly1305 AEAD layers (unrolled scalar `buffer.readu32`/`writeu32` engine). Data/catalog and demo modules (`Theme.lua`, `Icons.lua`, `AnimeArt.lua`, `Example.client.lua`) remain editable plain Luau source.
 
-### File Sizes (v1.6.0 — Protected Core Build)
+### File Sizes (v1.6.1 — Protected Core Build v2.6 Turbo)
 
 | File | Size | Format | Role |
 | --- | ---: | :---: | --- |
 | `Theme.lua` | 25,565 B | Plain | 14 anime-paired palettes, font presets, weights, window size presets & easing curves |
-| `Util.lua` | 146,064 B | Protected (Custom XOR) | Instance helpers, speed-scaled tweens, safe hex/color math, FS + memory fallback, custom font loader |
+| `Util.lua` | 156,161 B | Protected (`v2.6` Custom XOR) | Instance helpers, concurrent `PreloadImages`/`PreloadFonts` worker pool, PNG-enforced Fandom scaling, speed-scaled tweens, FS + memory fallback, custom font loader |
 | `Icons.lua` | 20,237 B | Plain | Solar & Lucide vector icon packs + fallback emblem |
-| `AnimeArt.lua` | 31,708 B | Plain | Female anime artwork catalog + `ThemeCharacters` 14-theme pairing table |
-| `Elements.lua` | 139,075 B | Protected (Custom XOR) | UI controls (`Toggle`, `Slider`, `Dropdown`, `Button`, `Input`, `Checkbox`, `Keybind`, etc.) |
-| `Library.lua` | 438,777 B | Protected (Custom XOR) | Core window, header `Credits` & `Settings` views, choreography, live theme/font/size/config engines |
-| `Bundle.lua` | 639,183 B | Protected (Custom XOR) | Standalone single-file bundle combining all 6 library modules |
-| `Example.client.lua` | 17,284 B | Plain | Interactive demo showcasing v1.6.0 features |
-| **Total (`.lua`)** | **1,457,893 B** | — | — |
+| `AnimeArt.lua` | 35,180 B | Plain | 100% transparent PNG female anime cutout catalog (35 portraits) + `ThemeCharacters` 14-theme pairing + `PreloadAll` |
+| `Elements.lua` | 145,791 B | Protected (`v2.6` Custom XOR) | UI controls (`Toggle`, `Slider`, `Dropdown`, `Button`, `Input`, `Checkbox`, `Keybind`, etc.) |
+| `Library.lua` | 382,491 B | Protected (`v2.6` Custom XOR) | Core window, pooled `Heartbeat` theme engine, in-place `Settings` & deferred `Credits`/`Home` updates, choreography, font/size/config engines |
+| `Bundle.lua` | 525,446 B | Protected (`v2.6` Custom XOR) | Standalone single-file bundle combining all 6 library modules (`-20.5%` smaller vs `v2.5`) |
+| `Example.client.lua` | 17,312 B | Plain | Interactive demo showcasing VanadoraHub features |
+| **Total (`.lua`)** | **1,308,183 B** | — | — |
 
-Verified under official Luau `0.744` (`luau-compile --binary` check `8/8`) and end-to-end execution across standalone `Bundle.lua`, modular 6-file `require()`, and `Example.client.lua` (`loadstring(game:HttpGet(...))()` flow) inside a hostile executor mock (wrapped `getfenv`/`loadstring`, protected `_G` sentinel, global `engine` trap, `14` themes, `0` `CanvasGroup`s, `0` leaked `ReplicatedStorage` instances, plus adversarial slow/rewound `os.clock`, API vault 1-byte tamper, and payload chunk 1-char tamper rejection checks).
+Verified under official Luau `0.744` (`luau-compile --binary` check `8/8`) and end-to-end execution across standalone `Bundle.lua` (`0.562s` load vs `3.285s` in `v2.5`, `57` preloaded PNGs, `71` GPU-warmed items, `0` runtime `GetDescendants()` calls across all 14 themes + accent + font/weight/size/corner/glass changes), modular 6-file `require()` (`0.546s` load vs `2.485s` in `v2.5`), and `Example.client.lua` (`1.039s` total vs `9.705s` in `v2.5`) inside a hostile executor mock (`14` themes, `0` `CanvasGroup`s, `0` leaked `RunService` connections, clean environment, intact `_G` sentinel), plus **8 adversarial Anti-Tamper checks** (slow/rewound `os.clock`, API vault 1-bit flip with opaque 2-char hex error and zero nil-call leaks, per-blob `u16` XOR auth tag 1-bit flip, AEAD chunk 1-char flip, CP1/CP3 key-ratchet NOP tampering, and cross-chunk rolling digest tampering — all rejected `8/8` with 2-char hex codes). In the paired `Bundle.lua` benchmark (`v2.5` → `v2.6`), `load` dropped `3,379 ms → 508 ms` (`6.7×` faster), `CreateWindow` dropped `841 ms → 174 ms` (`4.8×` faster), and 14-theme switching dropped `1,530 ms → 308 ms` (`5.0×` faster).
 
 ## License & Credits
 
