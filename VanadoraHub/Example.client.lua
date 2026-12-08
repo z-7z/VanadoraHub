@@ -54,7 +54,7 @@ local Window = VanadoraHub:CreateWindow({
 	AnimationSpeed = 1.0,
 	LoadingScreen = true,
 	LoadingTitle = "VanadoraHub",
-	LoadingSubtitle = "Loading assets, files & encrypted core",
+	LoadingSubtitle = "Loading transparent assets, files & protected core",
 	ConfigFolder = "VanadoraHub/configs",
 	IncludeUIInConfig = true,
 	HeroAutoPlay = true,
@@ -79,19 +79,19 @@ local Window = VanadoraHub:CreateWindow({
 	},
 	HeroSlides = {
 		{
-			Badge = "v1.6.0",
+			Badge = "v1.6.1",
 			Title = "VanadoraHub",
-			Description = "Header Credits & Settings, 14 anime-matched color themes, custom font loader, config profiles, and choreographed animations.",
-			Reviews = "Online · v1.6.0",
-			Character = "kurumi",
+			Description = "Decorated 3-stage loader, 14 anime-paired color themes, 66 zero-background PNG cutouts, custom fonts, and config profiles.",
+			Reviews = "Online · v1.6.1",
+			Character = "camellya",
 			Icons = { "pc", "shield" },
 			Avatars = { 1, 2, 3 },
 		},
 		{
 			Badge = "14 Themes",
 			Title = "Anime-Paired UI",
-			Description = "Red & Black pairs Kurumi Tokisaki, Blood & Onyx pairs Ellen Joe, Violet Eclipse pairs Acheron, Emerald pairs Firefly, and 10 more.",
-			Reviews = "Auto-Sync Art",
+			Description = "Crimson Noir pairs Camellya, Blood & Onyx pairs Ellen Joe, Violet Eclipse pairs Acheron, Emerald pairs Jiyan, and 10 more.",
+			Reviews = "Transparent PNGs",
 			Character = "ellen",
 			Icons = { "palette", "crown" },
 			Avatars = { 4, 5, 6 },
@@ -101,7 +101,7 @@ local Window = VanadoraHub:CreateWindow({
 			Title = "Silky Motion Engine",
 			Description = "4-stage entrance cascade, directional header transitions, elastic rail pills, and global animation speed control.",
 			Reviews = "Zero Lag",
-			Character = "arlecchino",
+			Character = "acheron",
 			Icons = { "flame", "key" },
 			Avatars = { 7, 8, 9 },
 		},
@@ -109,10 +109,10 @@ local Window = VanadoraHub:CreateWindow({
 	BrandCard = {
 		SectionTitle = "Hub Overview",
 		Badge = "ONLINE",
-		Version = "v1.6.0",
+		Version = "v1.6.1",
 		Title = "VanadoraHub",
-		Subtitle = "All-in-one Roblox suite with 14 anime-matched themes, custom fonts, header Credits & Settings, live chat, and saved configs.",
-		Character = "kurumi",
+		Subtitle = "All-in-one Roblox suite with 14 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
+		Character = "camellya",
 		PrimaryLabel = "Load Script",
 		SecondaryLabel = "Shuffle",
 		ShowShuffle = true,
@@ -120,7 +120,7 @@ local Window = VanadoraHub:CreateWindow({
 	QuickScripts = {
 		{ Title = "Blox Fruits", Subtitle = "(Sea 3 + Auto Raid)", Thumb = "changli", PageId = "combat" },
 		{ Title = "Anime Defenders", Subtitle = "(Macro Engine)", Thumb = "miyabi", PageId = "combat" },
-		{ Title = "Fisch", Subtitle = "(Auto Cast)", Thumb = "zoro", PageId = "rewards" },
+		{ Title = "Fisch", Subtitle = "(Auto Cast)", Thumb = "jiyan", PageId = "rewards" },
 	},
 	AutoDetectGame = true,
 	AutoLoad = false,
@@ -480,8 +480,8 @@ local chatPage = Window:AddPage({
 
 local chLeft = chatPage:AddSection({ Title = "Announcements", Icon = "crown", Column = 1 })
 chLeft:AddParagraph({
-	Title = "VanadoraHub v1.6.0 Released",
-	Content = "Added side-by-side header Credits & Settings tabs (Themes, Config, Font/Custom Font, Size, General), 14 color themes paired with matching female anime characters, and upgraded staggered animation choreography with pure Frame surfaces.",
+	Title = "VanadoraHub v1.6.1 Released",
+	Content = "Upgraded decorated 3-stage Loading Screen v2.0 with ambient orbs, rotating gradient rings, sparkle particles, theme character showcase, mini progress bars & live timer, plus 66 strictly transparent PNG anime cutouts across all 14 themes with automatic PNG alpha verification.",
 })
 chLeft:AddLabel("Press RightShift at any time to minimize or reopen the hub.")
 
@@ -525,7 +525,7 @@ chRight:AddButton({
 })
 
 Window:Notify({
-	Title = "VanadoraHub v1.6.0 Ready",
+	Title = "VanadoraHub v1.6.1 Ready",
 	Content = "Use Credits & Settings in the header, or press RightShift to toggle.",
 	Type = "success",
 	Duration = 3.2,
