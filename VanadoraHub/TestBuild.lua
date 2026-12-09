@@ -39,6 +39,40 @@ end
 
 local VanadoraHub = loadVanadoraHub()
 
+-- ---------------------------------------------------------------------------
+-- Borderless mode
+--
+-- Every UIStroke in the library is created through Util.stroke, and Bundle
+-- aliases it once at the top:
+--
+--     local create, corner, stroke, ... = Util.create, Util.corner, Util.stroke, ...
+--
+-- Replacing Util.stroke before the first window renders removes every border
+-- in one place. No core file is touched and nothing is re-obfuscated.
+--
+-- The return value must still be a UIStroke instance: callers tween its Color
+-- and Transparency on hover, and tweening a nil throws in Roblox. Creating it
+-- at Thickness 0 / Transparency 1 keeps every one of those tweens valid while
+-- drawing nothing.
+-- ---------------------------------------------------------------------------
+do
+	local Util = VanadoraHub.Util
+	if type(Util) == "table" and type(Util.stroke) == "function" then
+		Util.stroke = function(parent, color, thickness, transparency)
+			if typeof(parent) ~= "Instance" then
+				return nil
+			end
+			local s = Instance.new("UIStroke")
+			s.Color = color or Color3.fromRGB(255, 255, 255)
+			s.Thickness = 0
+			s.Transparency = 1
+			s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			s.Parent = parent
+			return s
+		end
+	end
+end
+
 local Window = VanadoraHub:CreateWindow({
 	Title = "VanadoraHub",
 	Greeting = "Good evening, ",
@@ -691,6 +725,7 @@ chRight:AddButton({
 		Window:Notify({ Title = "Copied", Content = "GitHub link copied to clipboard.", Type = "success", Duration = 2 })
 	end,
 })
+
 
 Window:Notify({
 	Title = "VanadoraHub v" .. tostring(VanadoraHub.Version) .. " Ready",
