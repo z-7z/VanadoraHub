@@ -394,6 +394,8 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "Roblox UI library: pages, widgets, notifications, saved configs, themes and chat plumbing for your own script.",
 	Character = "miyabi",
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=1",
+	ImageOnly = true,
 	UseWordmark = true,
 	WordmarkUrl = nil,
 	PrimaryLabel = "Load Script",
@@ -4160,6 +4162,40 @@ function Window:_renderBrandCard()
 	})
 	local cardStroke = stroke(card, C.coralSoft, 1.2, 1)
 	local cardScale = create("UIScale", { Scale = 1 }, card)
+
+	-- The default overview is a visual banner: show the supplied image only.
+	if bc.ImageOnly and bc.Image then
+		local overviewImage = create("ImageLabel", {
+			Name = "OverviewOnlyImage",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Image = "",
+			ScaleType = Enum.ScaleType.Crop,
+			ZIndex = 12,
+		}, card)
+		Util.resolveImageAsync(bc.Image, function(resolved)
+			if resolved and resolved ~= "" and overviewImage.Parent then
+				overviewImage.Image = resolved
+			end
+		end)
+		local overviewHover = create("TextButton", {
+			Name = "OverviewImageHover",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Text = "",
+			AutoButtonColor = false,
+			ZIndex = 13,
+		}, card)
+		overviewHover.MouseEnter:Connect(function()
+			tween(cardScale, T.Fast, { Scale = 1.006 })
+		end)
+		overviewHover.MouseLeave:Connect(function()
+			tween(cardScale, T.Fast, { Scale = 1 })
+		end)
+		return
+	end
 
 	Util.addFeatheredGlow(card, "BrandCoralGlow", UDim2.fromScale(0.20, 0.52), 166, 150, C.coral, 5, 0.975, 0.72, 11)
 	Util.addFeatheredGlow(card, "BrandCreamGlow", UDim2.fromScale(0.58, 0.38), 160, 110, C.cream, 5, 0.985, 0.86, 11)
