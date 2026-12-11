@@ -377,6 +377,8 @@ local DEFAULT_HERO_SLIDES = {
 -- release you just downloaded, the executor served a cached copy.
 local BUILD_STAMP = "2026-12-08.b"
 
+local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2"
+
 local DEFAULT_BRAND_CARD = {
 	SectionTitle = "Hub Overview",
 	Badge = "ONLINE",
@@ -384,13 +386,13 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "All-in-one Roblox automation suite with auto game detection, live server & global chat, and saved configs.",
 	Character = "miyabi",
-	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=1",
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2",
 	ImageOnly = true,
 	UseWordmark = true,
 	WordmarkUrl = nil,
 	PrimaryLabel = "Load Script",
 	SecondaryLabel = "Shuffle",
-	ShowShuffle = true,
+	ShowShuffle = false,
 	Callback = nil,
 }
 
@@ -3831,7 +3833,7 @@ function Window:_buildHomeDashboard()
 	end)
 
 	self._copyIdBtn = copyIdBtn
-	self:_buildLastLoadedCard(host, leftW, lastCardY)
+	self:_buildCommunityPulseCard(host, leftW, lastCardY)
 
 	self._quickHolder = create("Frame", {
 		Name = "QuickScripts",
@@ -4042,6 +4044,10 @@ function Window:_renderBrandCard()
 		ch:Destroy()
 	end
 	local bc = self._brandCard or DEFAULT_BRAND_CARD
+	if bc.ImageOnly then
+		bc.Image = HUB_OVERVIEW_IMAGE_URL
+		bc.ShowShuffle = false
+	end
 	local areaW = self._cardsArea.Size.X.Offset
 	if areaW <= 0 then
 		areaW = 544
@@ -4401,7 +4407,7 @@ function Window:_renderBrandCard()
 			Util.playSound("click")
 			local nextKey = AnimeArt.RandomHero(self._brandActiveKey)
 			self._brandCard.Character = nextKey
-			self._brandCard.Image = nil
+			self._brandCard.Image = self._brandCard.Image or HUB_OVERVIEW_IMAGE_URL
 			self._brandPinned = true
 			self:_renderBrandCard()
 		end)
@@ -4425,7 +4431,7 @@ function Window:_renderBrandCard()
 	end
 end
 
-function Window:_buildLastLoadedCard(host, width, yPos)
+function Window:_buildCommunityPulseCard(host, width, yPos)
 	local C = self.Colors
 	local data = self._lastLoaded
 	local strip = create("Frame", {
@@ -5643,7 +5649,7 @@ end
 function Window:ShuffleAnime()
 	local nextBrand = AnimeArt.RandomHero(self._brandActiveKey)
 	self._brandCard.Character = nextBrand
-	self._brandCard.Image = nil
+	self._brandCard.Image = self._brandCard.Image or HUB_OVERVIEW_IMAGE_URL
 	self._brandPinned = true
 	if self._cardsArea then
 		self:_renderBrandCard()
@@ -7937,7 +7943,7 @@ function Window:SetTheme(nameOrTable, opts)
 		if tc then
 			if tc.brand and self._brandCard then
 				self._brandCard.Character = tc.brand
-				self._brandCard.Image = nil
+				self._brandCard.Image = self._brandCard.Image or HUB_OVERVIEW_IMAGE_URL
 				self._brandPinned = true
 				if self._cardsArea and self._showBrandCard then
 					self:_renderBrandCard()
