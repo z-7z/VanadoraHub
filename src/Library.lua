@@ -32,6 +32,7 @@ local RunService = __vh_service("RunService")
 local UserInputService = __vh_service("UserInputService")
 local Workspace = __vh_service("Workspace")
 local TextChatService = __vh_service("TextChatService")
+local Stats = __vh_service("Stats")
 
 -- ---------------------------------------------------------------------------
 -- Standalone entry guard
@@ -3783,6 +3784,20 @@ function Window:_buildHomeDashboard()
 	end
 
 
+local fpsHdrY = self._showBrandCard and 454 or 228
+local fpsCardY = self._showBrandCard and 480 or 256
+label({
+Position = UDim2.fromOffset(2, fpsHdrY),
+Size = UDim2.fromOffset(220, 20),
+Text = "FPS HUD Panel",
+TextSize = 14.5,
+Font = F.Bold,
+TextColor3 = C.text,
+ZIndex = 8,
+}, host)
+self:_buildFpsHudPanel(host, leftW, fpsCardY)
+
+
 
 	self._quickHolder = create("Frame", {
 		Name = "QuickScripts",
@@ -4378,6 +4393,121 @@ function Window:_renderBrandCard()
 	if artImg then
 		self._brandArtImg = artImg
 	end
+end
+
+
+function Window:_buildFpsHudPanel(host, width, yPos)
+local C = self.Colors
+local panel = create("Frame", {
+Name = "FPSHudPanel",
+Position = UDim2.fromOffset(0, yPos),
+Size = UDim2.fromOffset(width, 88),
+BackgroundColor3 = C.white,
+ClipsDescendants = true,
+BorderSizePixel = 0,
+ZIndex = 9,
+}, host)
+local panelSc = create("UIScale", { Scale = 1 }, panel)
+table.insert(self._homeStaggerCards, { obj = panel, scale = panelSc })
+corner(panel, 18)
+gradient(panel, 108, {
+ColorSequenceKeypoint.new(0, C.cardTop:Lerp(C.shellTop, 0.28)),
+ColorSequenceKeypoint.new(0.52, C.cardTop:Lerp(C.cardHover, 0.38)),
+ColorSequenceKeypoint.new(1, C.cardBot:Lerp(C.cardHover, 0.24)),
+})
+Util.addFeatheredGlow(panel, "FpsHudGlow", UDim2.fromScale(0.16, 0.5), 120, 76, C.coral, 4, 0.985, 0.82, 10)
+
+local title = label({
+Position = UDim2.fromOffset(16, 12),
+Size = UDim2.fromOffset(124, 14),
+Text = "LIVE PERFORMANCE",
+TextSize = 8,
+Font = F.Bold,
+TextColor3 = C.coralSoft,
+ZIndex = 14,
+}, panel)
+local liveDot = create("Frame", {
+Position = UDim2.fromOffset(145, 16),
+Size = UDim2.fromOffset(6, 6),
+BackgroundColor3 = C.green,
+BorderSizePixel = 0,
+ZIndex = 14,
+}, panel)
+corner(liveDot, 999)
+
+local cells = {
+{ key = "FPS", value = "--", x = 16, w = 104, color = C.coral },
+{ key = "PING", value = "--", x = 132, w = 104, color = C.cream },
+{ key = "MEMORY", value = "--", x = 248, w = math.max(104, width - 264), color = C.violetSoft },
+}
+local valueLabels = {}
+for i, item in ipairs(cells) do
+local cell = create("Frame", {
+Name = item.key .. "Cell",
+Position = UDim2.fromOffset(item.x, 36),
+Size = UDim2.fromOffset(item.w, 40),
+BackgroundColor3 = C.cardInner,
+BackgroundTransparency = 0.20,
+BorderSizePixel = 0,
+ZIndex = 12,
+}, panel)
+corner(cell, 11)
+local accent = create("Frame", {
+Position = UDim2.fromOffset(0, 8),
+Size = UDim2.fromOffset(3, 24),
+BackgroundColor3 = item.color,
+BorderSizePixel = 0,
+ZIndex = 14,
+}, cell)
+corner(accent, 999)
+label({
+Position = UDim2.fromOffset(12, 5),
+Size = UDim2.new(1, -16, 0, 11),
+Text = item.key,
+TextSize = 7.5,
+Font = F.Bold,
+TextColor3 = C.textMuted,
+ZIndex = 14,
+}, cell)
+valueLabels[item.key] = label({
+Position = UDim2.fromOffset(12, 16),
+Size = UDim2.new(1, -16, 0, 20),
+Text = item.value,
+TextSize = 15,
+Font = F.Black,
+TextColor3 = C.white,
+ZIndex = 14,
+}, cell)
+end
+
+local elapsed, frames, fps = 0, 0, 0
+self.maid:Give(RunService.RenderStepped:Connect(function(dt)
+if self._destroyed or not panel.Parent then return end
+local step = math.min(tonumber(dt) or 0, 0.25)
+elapsed += step
+frames += 1
+if elapsed < 0.5 then return end
+fps = math.clamp(math.floor(frames / elapsed + 0.5), 0, 999)
+elapsed, frames = 0, 0
+valueLabels.FPS.Text = tostring(fps)
+local pingText = "--"
+pcall(function()
+local network = Stats and Stats:FindFirstChild("Network")
+local serverItems = network and network:FindFirstChild("ServerStatsItem")
+local ping = serverItems and serverItems:FindFirstChild("Data Ping")
+if ping and type(ping.GetValueString) == "function" then
+pingText = tostring(ping:GetValueString()):gsub(" ms", "")
+end
+end)
+valueLabels.PING.Text = pingText
+local memoryText = "--"
+pcall(function()
+if Stats and type(Stats.GetTotalMemoryUsageMb) == "function" then
+memoryText = string.format("%.0f MB", Stats:GetTotalMemoryUsageMb())
+end
+end)
+valueLabels.MEMORY.Text = memoryText
+end))
 end
 
 function Window:_renderQuickScripts(width)
