@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>VanadoraHub — Card & Button Redesign</title>
+<style>
+  :root{
+    --shellTop:#1A0A0D; --shellBot:#0F0507; --cardTop:#17080B; --cardBot:#0F0507;
+    --cardInner:#120609; --cardHover:#2A1114; --coral:#E11D48; --coralSoft:#F0685E;
+    --text:#FFFFFF; --textSoft:#FFE4E6; --textMuted:#B5848C; --border:#3A1418;
+    --borderSoft:#261013; --dashed:#5A2028; --cream:#FFF5D6; --violet:#F472B6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#08050A;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       padding:32px;display:flex;flex-direction:column;gap:32px;align-items:center}
+  .stage-label{color:#6b5b5f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+                align-self:flex-start;margin-left:calc(50% - 300px)}
+  .shell{width:600px;background:linear-gradient(160deg,var(--shellTop),var(--shellBot));
+         border-radius:16px;padding:20px;border:1px solid #1f0c0f;
+         box-shadow:0 24px 60px rgba(0,0,0,.6)}
+
+  /* ---------- BEFORE ---------- */
+  .brand-old{height:182px;border-radius:24px;position:relative;overflow:hidden;
+    background:linear-gradient(132deg,#17080B,#231014 50%,#2b1220);
+    border:1.2px solid rgba(240,104,94,.48)}
+  .brand-old::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(150px 130px at 20% 55%,rgba(225,29,72,.35),transparent 70%),
+               radial-gradient(140px 96px at 58% 42%,rgba(255,245,214,.22),transparent 70%),
+               radial-gradient(124px 112px at 84% 62%,rgba(244,114,182,.28),transparent 70%)}
+  .dashed-outline{position:absolute;inset:-6px -6px auto -6px;height:178px;border-radius:26px;
+    border:1.1px dashed rgba(90,32,40,.30)}
+
+  /* ---------- AFTER ---------- */
+  .brand-new{height:190px;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(132deg,#17080B,#231014 50%,#2b1220);
+    border:1.2px solid rgba(240,104,94,.34)}
+  .brand-new::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(150px 130px at 20% 55%,rgba(225,29,72,.18),transparent 72%),
+               radial-gradient(140px 96px at 58% 42%,rgba(255,245,214,.10),transparent 74%),
+               radial-gradient(124px 112px at 84% 62%,rgba(244,114,182,.14),transparent 74%)}
+
+  .strip-old{height:82px;border-radius:22px;background:linear-gradient(108deg,#17080B,#231014);
+             border:1px solid #261013;margin-top:12px;display:flex;align-items:center;padding:0 16px;gap:14px}
+  .strip-new{height:88px;border-radius:16px;background:linear-gradient(108deg,#17080B,#231014);
+             border:1px solid #261013;display:flex;align-items:center;padding:0 18px;gap:16px}
+  .thumb{width:56px;height:56px;border-radius:14px;background:linear-gradient(140deg,#3a1220,#1c0a10);
+         border:1px solid #2e1016;display:grid;place-items:center;color:#5d3a42;font-size:10px}
+  .meta{display:flex;flex-direction:column;gap:4px;flex:1}
+  .meta b{color:#fff;font-size:13px;font-weight:700}
+  .meta span{color:#B5848C;font-size:10.5px}
+  .fake{color:#8a6a70;font-size:10px;font-style:italic}
+  .pill-btn{border-radius:999px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;
+            padding:6px 16px;height:25px;display:grid;place-items:center}
+  .new-btn{border-radius:10px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:700;
+           padding:0 18px;height:28px;display:flex;align-items:center;position:relative;overflow:hidden}
+  .new-btn::after{content:'';position:absolute;inset:0 0 50% 0;background:rgba(255,255,255,.12);border-radius:10px 10px 0 0}
+
+  .row-old{height:52px;border-radius:13px;background:var(--cardInner);border:1px solid rgba(38,16,19,.25);
+           display:flex;align-items:center;padding:0 12px;gap:10px;margin-top:8px}
+  .row-new{height:56px;border-radius:11px;background:var(--cardInner);border:1px solid rgba(38,16,19,.25);
+           display:flex;align-items:center;padding:0 12px;gap:12px}
+  .tile-old{width:26px;height:26px;border-radius:8px;background:var(--cardHover);display:grid;place-items:center;color:#F0685E;font-size:11px}
+  .tile-new{width:28px;height:28px;border-radius:9px;background:var(--cardHover);border:1px solid rgba(38,16,19,.55);
+            display:grid;place-items:center;color:#F0685E;font-size:12px}
+  .rowtxt{display:flex;flex-direction:column;gap:3px}
+  .rowtxt b{color:#fff;font-size:11.5px;font-weight:700}
+  .rowtxt span{color:#B5848C;font-size:9.5px}
+  .row-new .rowtxt b{font-size:12px}
+  .row-new .rowtxt span{font-size:9.8px}
+  .legend{color:#6b5b5f;font-size:11px;margin-top:8px;line-height:1.7}
+  .legend code{color:#c98e96}
+  .compare{display:flex;gap:28px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .tag{font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 9px;border-radius:6px;align-self:flex-start}
+  .before-tag{background:#2a1418;color:#c98e96}
+  .after-tag{background:#12241a;color:#6ee7a0}
+</style></head>
+<body>
+
+<div class="stage-label">Hub Overview — Brand Card</div>
+<div class="compare">
+  <div class="col">
+    <span class="tag before-tag">BEFORE</span>
+    <div class="shell" style="width:420px">
+      <div style="position:relative;padding:5px">
+        <div class="dashed-outline"></div>
+        <div class="brand-old"></div>
+      </div>
+    </div>
+    <div class="legend">Corner <code>24px</code> · 3 glows at <code>0.72/0.86/0.80</code> opacity · dashed outline <code>0.30</code></div>
+  </div>
+  <div class="col">
+    <span class="tag after-tag">AFTER</span>
+    <div class="shell" style="width:420px">
+      <div style="position:relative;padding:5px">
+        <div class="brand-new"></div>
+      </div>
+    </div>
+    <div class="legend">Corner <code>18px</code> · glows at <code>0.80/0.90/0.86</code> · no dashed ring · <code>+8px</code> height</div>
+  </div>
+</div>
+
+<div class="stage-label">Latest Loaded</div>
+<div class="compare">
+  <div class="col">
+    <span class="tag before-tag">BEFORE</span>
+    <div class="shell" style="width:420px">
+      <div class="strip-old">
+        <div class="thumb">IMG</div>
+        <div class="meta">
+          <b>Anime Defenders</b>
+          <span class="fake">1h 23m · 265KB / 1.2MB</span>
+        </div>
+        <div class="pill-btn">Load</div>
+      </div>
+    </div>
+    <div class="legend">Fabricated session data shown as fact</div>
+  </div>
+  <div class="col">
+    <span class="tag after-tag">AFTER</span>
+    <div class="shell" style="width:420px">
+      <div class="strip-new">
+        <div class="thumb">IMG</div>
+        <div class="meta">
+          <b>Scanning…</b>
+          <span>Detecting game · —</span>
+        </div>
+        <div class="new-btn">Load</div>
+      </div>
+    </div>
+    <div class="legend">Honest placeholder, replaced by real map data once detected</div>
+  </div>
+</div>
+
+<div class="stage-label">Rows &amp; Buttons</div>
+<div class="compare">
+  <div class="col">
+    <span class="tag before-tag">BEFORE</span>
+    <div class="shell" style="width:420px">
+      <div class="row-old">
+        <div class="tile-old">⚡</div>
+        <div class="rowtxt"><b>Auto Farm</b><span>Grinds mobs in the background</span></div>
+        <div class="pill-btn" style="margin-left:auto">Run</div>
+      </div>
+      <div class="row-old">
+        <div class="tile-old">🛡</div>
+        <div class="rowtxt"><b>God Mode</b><span>Blocks incoming damage</span></div>
+        <div class="pill-btn" style="margin-left:auto">On</div>
+      </div>
+    </div>
+    <div class="legend">Row <code>52px</code> radius <code>13px</code> · button pill <code>999px</code>, <code>25px</code></div>
+  </div>
+  <div class="col">
+    <span class="tag after-tag">AFTER</span>
+    <div class="shell" style="width:420px">
+      <div class="row-new">
+        <div class="tile-new">⚡</div>
+        <div class="rowtxt"><b>Auto Farm</b><span>Grinds mobs in the background</span></div>
+        <div class="new-btn" style="margin-left:auto">Run</div>
+      </div>
+      <div class="row-new" style="margin-top:6px">
+        <div class="tile-new">🛡</div>
+        <div class="rowtxt"><b>God Mode</b><span>Blocks incoming damage</span></div>
+        <div class="new-btn" style="margin-left:auto">On</div>
+      </div>
+    </div>
+    <div class="legend">Row <code>56px</code> radius <code>11px</code> · button <code>10px</code>, <code>28px</code>, inner sheen</div>
+  </div>
+</div>
+
+</body></html>

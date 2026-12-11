@@ -1,0 +1,213 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Borders — rows keep theirs, cards have none</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050305;font-family:'Inter',-apple-system,'Segoe UI',sans-serif;padding:30px;color:#fff}
+h1{font-size:16px;font-weight:800;margin-bottom:5px;letter-spacing:-.01em}
+.sub{font-size:11px;color:#7a6068;margin-bottom:8px;line-height:1.65}
+.sub b{color:#e0a8b2}
+.note{font-size:11px;color:#6ee7a0;background:#0b1f14;border:1px solid #163d26;border-radius:8px;
+  padding:9px 12px;margin-bottom:22px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
+.col{display:flex;flex-direction:column;gap:7px}
+.name{font-size:10px;font-weight:700;color:#8a6d75;letter-spacing:.05em;text-transform:uppercase}
+/* The card: NO border, NO top bevel. Only the gradient fill separates it. */
+.panel{position:relative;border-radius:12px;background:linear-gradient(155deg,var(--card),var(--inner));
+  padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+/* Rows keep their soft outline + lit bevel. */
+.row{display:flex;align-items:center;gap:8px;background:var(--inner);border-radius:9px;padding:7px 8px;
+  border:1px solid var(--soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.tile{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  display:grid;place-items:center;font-size:10px;flex-shrink:0}
+.txt{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.txt b{font-size:10.5px;font-weight:700;color:var(--txt)}
+.txt i{font-size:8.5px;font-style:normal;color:var(--mut)}
+.btn{font-size:8.5px;font-weight:700;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.06);
+  color:var(--mut);border:1px solid rgba(255,255,255,.09);flex-shrink:0}
+.btn.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.sep{height:1px;background:var(--div);margin:2px 3px;border-radius:1px}
+</style></head><body>
+<h1>Cards are now borderless</h1>
+<div class="sub">Hub Overview and Latest Loaded lose their outline and their top bevel entirely.</div>
+<div class="note">The rows inside keep their soft edge and lit bevel &mdash; only the two cards changed.</div>
+<div class="grid">
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#17080B;--bd:#F995A6;--soft:#6f1e2c;--div:#4a161f;--inner:#0A0304;--acc:#F43F5E;--txt:#FFFFFF;--mut:#B5848C">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#140609;--bd:#F69898;--soft:#6C1F21;--div:#461518;--inner:#070203;--acc:#EF4444;--txt:#FFFFFF;--mut:#A9797F">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#2E1516;--bd:#EFA4A0;--soft:#76312E;--div:#773534;--inner:#1F0E0F;--acc:#E25A53;--txt:#FFFFFF;--mut:#B08887">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#281012;--bd:#f8a5a1;--soft:#792E2C;--div:#6A292A;--inner:#16080A;--acc:#F25C54;--txt:#FFFFFF;--mut:#C49492">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#22101B;--bd:#F9B1D7;--soft:#763759;--div:#5A2A45;--inner:#12080E;--acc:#F472B6;--txt:#FFFFFF;--mut:#C492B0">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#160E24;--bd:#CFA2FB;--soft:#502a78;--div:#3A2058;--inner:#0A0612;--acc:#A855F7;--txt:#FFFFFF;--mut:#A592C4">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#1E1633;--bd:#D7C4F9;--soft:#5B4880;--div:#463765;--inner:#100C1C;--acc:#B794F4;--txt:#FFFFFF;--mut:#A99EC9">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#0F192D;--bd:#A8CEFC;--soft:#2f517f;--div:#233B5F;--inner:#070D18;--acc:#60A5FA;--txt:#FFFFFF;--mut:#86A1C7">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#0C1C24;--bd:#85E7F6;--soft:#156575;--div:#124754;--inner:#050E12;--acc:#22D3EE;--txt:#FFFFFF;--mut:#7DAAB8">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#182130;--bd:#b8e7fd;--soft:#406882;--div:#334e63;--inner:#0D131C;--acc:#7DD3FC;--txt:#FFFFFF;--mut:#94A3B8">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#0C1F18;--bd:#8FE7C7;--soft:#1c674c;--div:#164A38;--inner:#050F0B;--acc:#34D399;--txt:#FFFFFF;--mut:#7CB09D">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#22120B;--bd:#FDC394;--soft:#79451F;--div:#593218;--inner:#110805;--acc:#FB923C;--txt:#FFFFFF;--mut:#C2987E">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#13110D;--bd:#FADF9F;--soft:#6d5928;--div:#483C1E;--inner:#070604;--acc:#F5C451;--txt:#FFFFFF;--mut:#ABA185">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#141417;--bd:#f0f0f2;--soft:#67676a;--div:#454548;--inner:#070709;--acc:#E4E4E7;--txt:#FFFFFF;--mut:#A1A1AA">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#0a1d24;--bd:#85e7f6;--soft:#146675;--div:#124f5c;--inner:#061216;--acc:#22d3ee;--txt:#FFFFFF;--mut:#7c9aa1">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#1e180b;--bd:#fadf9f;--soft:#745d27;--div:#57461e;--inner:#130f07;--acc:#f5c451;--txt:#FFFFFF;--mut:#9d937b">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#200f0d;--bd:#fdc394;--soft:#784320;--div:#5b311c;--inner:#140a08;--acc:#fb923c;--txt:#FFFFFF;--mut:#a0877d">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#150f24;--bd:#cfbffc;--soft:#4f417a;--div:#3c2f5f;--inner:#0d0916;--acc:#a78bfa;--txt:#FFFFFF;--mut:#8d85a3">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#111a0e;--bd:#bbe37f;--soft:#3f6111;--div:#304a14;--inner:#0b1009;--acc:#84cc16;--txt:#FFFFFF;--mut:#8b997e">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="name"></div>
+  <div class="panel" style="--card:#1d0e11;--bd:#fdb1bc;--soft:#76363f;--div:#582830;--inner:#12090b;--acc:#fb7185;--txt:#FFFFFF;--mut:#9e8489">
+    <div class="row"><div class="tile">⚡</div><div class="txt"><b>Auto Farm</b><i>Grinds mobs in background</i></div><div class="btn on">Run</div></div>
+    <div class="row"><div class="tile">🛡</div><div class="txt"><b>God Mode</b><i>Blocks incoming damage</i></div><div class="btn">On</div></div>
+    <div class="sep"></div>
+    <div class="row"><div class="tile">💰</div><div class="txt"><b>Chest Farm</b><i>Collects every spawn</i></div><div class="btn">Run</div></div>
+  </div>
+</div></div>
+</body></html>
