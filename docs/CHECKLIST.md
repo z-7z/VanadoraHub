@@ -8,7 +8,7 @@
 افتح هذا في المتصفح:
 
 ```
-https://raw.githubusercontent.com/z-7z/TestLib/arena/6e432894-testlib/dist/VanadoraHub-BloxFruits.lua
+https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua
 ```
 
 **لازم** تشوف نص السكربت يبدأ بـ:
@@ -24,7 +24,7 @@ do local F={n=[[ForgeFuscator]],v=[[6.0-beta]]}end;
 ## 3. شغّل في الإكسيوتر
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/TestLib/refs/heads/arena/6e432894-testlib/dist/VanadoraHub-BloxFruits.lua", true))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua", true))()
 ```
 
 ## 4. بعد الاختبار — ارجعه خاصاً
@@ -49,7 +49,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/TestLib/refs/hea
 2. **Add file → Upload files** → اسحب `dist/VanadoraHub-BloxFruits.lua`
 3. الرابط:
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/vh-test/refs/heads/main/VanadoraHub-BloxFruits.lua", true))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua", true))()
 ```
 4. بعد الاختبار: **Delete repository** — أنظف من تحويل `TestLib` عاماً.
 

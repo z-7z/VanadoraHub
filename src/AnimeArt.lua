@@ -4,7 +4,7 @@ local create, corner, gradient = Util.create, Util.corner, Util.gradient
 
 local AnimeArt = {}
 
-AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/assets/"
+AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/assets/"
 AnimeArt.LogoUrl = AnimeArt.AssetBase .. "vanadora_logo.png?v=16"
 AnimeArt.WordmarkUrl = AnimeArt.AssetBase .. "vanadora_wordmark.png?v=16"
 AnimeArt.StatRingUrl = AnimeArt.AssetBase .. "stat_ring.png"

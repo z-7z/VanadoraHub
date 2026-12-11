@@ -12397,7 +12397,7 @@ local Icons = {}
 
 Icons.Pack = "solar"
 Icons.RemoteCommit = "46d30c19ba7bc601d6ec794a48dc3a89568b1eec"
-Icons.RemoteBase = "https://raw.githubusercontent.com/Footagesus/Icons/" .. Icons.RemoteCommit .. "/"
+Icons.RemoteBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/vendor/icons/"
 Icons.SupportedPacks = {
 	solar = true,
 	lucide = true,
@@ -13006,7 +13006,7 @@ local create, corner, gradient = Util.create, Util.corner, Util.gradient
 
 local AnimeArt = {}
 
-AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/assets/"
+AnimeArt.AssetBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/assets/"
 AnimeArt.LogoUrl = AnimeArt.AssetBase .. "vanadora_logo.png?v=16"
 AnimeArt.WordmarkUrl = AnimeArt.AssetBase .. "vanadora_wordmark.png?v=16"
 AnimeArt.StatRingUrl = AnimeArt.AssetBase .. "stat_ring.png"

@@ -80,7 +80,7 @@ LICENSE
 - الخط الأزرق للتاب: كان فوقها 82px → صار بجانبها
 - حدود البطاقات محذوفة (Hub Overview, Latest Loaded, Your Statistic, LeftRail)
 
-**مصدر الأصول:** `https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/assets/`
+**مصدر الأصول:** `https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/assets/`
 
 > مهم: يجب أن تكون PNGs موجودة في المستودع العام، وإلا لن تظهر الصور. تأكد أن `VanadoraHub/assets/` مرفوع.
 

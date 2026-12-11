@@ -44,7 +44,7 @@
 ### ب) الرابط
 
 ```
-https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub-BloxFruits.lua
+https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua
 ```
 
 افتحه في المتصفح أول — لازم تشوف نص السكربت يبدأ بـ
@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub-B
 في الإكسيوتر:
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub-BloxFruits.lua", true))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua", true))()
 ```
 
 خلّصت. هذا السطر يبقى معاك — كل مرة تشغّل فيه، بدون نسخ ولصق.

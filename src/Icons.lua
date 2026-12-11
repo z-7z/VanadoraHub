@@ -4,7 +4,7 @@ local Icons = {}
 
 Icons.Pack = "solar"
 Icons.RemoteCommit = "46d30c19ba7bc601d6ec794a48dc3a89568b1eec"
-Icons.RemoteBase = "https://raw.githubusercontent.com/Footagesus/Icons/" .. Icons.RemoteCommit .. "/"
+Icons.RemoteBase = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/vendor/icons/"
 Icons.SupportedPacks = {
 	solar = true,
 	lucide = true,

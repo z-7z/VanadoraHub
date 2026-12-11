@@ -50,7 +50,7 @@ do
 	end)
 	if not (okTree and treeProbe ~= nil) then
 		local okFetch, body = pcall(function()
-			return game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/VanadoraHub/Bundle.lua", true)
+			return game:HttpGet("https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua", true)
 		end)
 		if okFetch and type(body) == "string" and #body > 200 then
 			local chunk = loadstring(body, "VanadoraHub")
