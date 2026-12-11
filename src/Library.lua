@@ -3771,7 +3771,7 @@ function Window:_buildHomeDashboard()
 	self._lastHdrLbl = label({
 		Position = UDim2.fromOffset(2, lastHdrY),
 		Size = UDim2.fromOffset(180, 20),
-		Text = "Latest Loaded",
+		Text = "Active Session",
 		TextSize = 14.5,
 		Font = F.Bold,
 		TextColor3 = C.text,
@@ -4413,7 +4413,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	local C = self.Colors
 	local data = self._lastLoaded
 	local strip = create("Frame", {
-		Name = "LastLoadedCard",
+		Name = "ActiveSessionCard",
 		Position = UDim2.fromOffset(0, yPos),
 		Size = UDim2.fromOffset(width, 88),
 		BackgroundColor3 = C.white,
@@ -4453,7 +4453,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	self._waveFrame = softWash
 
 	local thumbWrap = create("Frame", {
-		Name = "LastThumbWrap",
+		Name = "SessionThumbWrap",
 		AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.new(0, 14, 0.5, 0),
 		Size = UDim2.fromOffset(54, 54),
@@ -4465,7 +4465,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	stroke(thumbWrap, C.coralSoft, 1.3, 0.25)
 
 	local thumbCanvas = create("Frame", {
-		Name = "LastThumbCanvas",
+		Name = "SessionThumbCanvas",
 		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
 		ClipsDescendants = true,
@@ -4538,7 +4538,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	renderLastThumb()
 
 	local statusDot = create("Frame", {
-		Name = "LastStatusDot",
+		Name = "SessionStatusDot",
 		AnchorPoint = Vector2.new(1, 1),
 		Position = UDim2.new(1, 2, 1, 2),
 		Size = UDim2.fromOffset(11, 11),
@@ -4562,7 +4562,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	}, strip)
 
 	local statusPill = create("Frame", {
-		Name = "LastStatusPill",
+		Name = "SessionStatusPill",
 		AnchorPoint = Vector2.new(1, 0),
 		Position = UDim2.new(1, -126, 0, 13),
 		Size = UDim2.fromOffset(72, 18),
@@ -4631,7 +4631,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	self._lastTimeLbl = self._lastSizeLbl
 
 	local barTrack = create("Frame", {
-		Name = "LastProgressTrack",
+		Name = "SessionProgressTrack",
 		Position = UDim2.fromOffset(80, 60),
 		Size = UDim2.new(1, -244, 0, 7),
 		BackgroundColor3 = C.cardInner,
@@ -4642,7 +4642,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	stroke(barTrack, C.white, 0.9, 0.72)
 
 	local barFill = create("Frame", {
-		Name = "LastProgressFill",
+		Name = "SessionProgressFill",
 		Size = UDim2.new(prog, 0, 1, 0),
 		BackgroundColor3 = C.white,
 		BorderSizePixel = 0,
