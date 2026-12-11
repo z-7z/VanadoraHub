@@ -362,23 +362,6 @@ skillSec:AddParagraph({
 	Content = "Keep Attack Distance between 12m and 18m during boss raids for smooth ping compensation.",
 })
 
-local combatPreset = combat:AddSection({ Title = "Combat Presets", Subtitle = "One-tap profiles for different play styles", Icon = "spark", Column = 1 })
-combatPreset:AddButton({ Name = "Boss Raid Preset", Description = "Parry, buffs, and boss priority", ButtonText = "Apply", Style = "coral", Callback = function()
-	Window:SetFlag("targetMode", "Boss Priority")
-	Window:SetFlag("attackDist", 16)
-	Window:Notify({ Title = "Combat Preset", Content = "Boss raid profile applied.", Type = "success", Duration = 2 })
-end })
-combatPreset:AddButton({ Name = "Safe Farm Preset", Description = "Balanced distance with lower risk", ButtonText = "Apply", Style = "violet", Callback = function()
-	Window:SetFlag("targetMode", "Nearest")
-	Window:SetFlag("attackDist", 12)
-	Window:Notify({ Title = "Combat Preset", Content = "Safe farming profile applied.", Type = "info", Duration = 2 })
-end })
-
-local combatMonitor = combat:AddSection({ Title = "Live Combat Monitor", Subtitle = "Quick health checks before you start", Icon = "gauge", Column = 2 })
-combatMonitor:AddStatusBadge({ Name = "Automation Engine", Status = "Ready", Tone = "green" })
-combatMonitor:AddStatusBadge({ Name = "Target Scanner", Status = "Standby", Tone = "cream" })
-combatMonitor:AddToggle({ Name = "Pause on Low Health", Description = "Stops the loop before a risky fight", Flag = "pauseLowHealth", Accent = "coral", Default = true })
-
 Window:BindToggleLoop(farmToggle, 1.5, function()
 	Window:SetLastLoaded({
 		Title = "Auto Farm Loop",
@@ -416,17 +399,6 @@ rwRight:AddInput({
 	Placeholder = "https://discord.com/api/...",
 })
 rwRight:AddToggle({ Name = "Notify Rare Drops", Flag = "hookRare", Accent = "violet", Default = true })
-rwRight:AddStatusBadge({ Name = "Code Service", Status = "Online", Tone = "green" })
-
-local rewardTrack = rewards:AddSection({ Title = "Reward Tracker", Subtitle = "Keep daily progress visible", Icon = "trophy", Column = 1 })
-rewardTrack:AddStatusBadge({ Name = "Daily Chest", Status = "Ready", Tone = "cream" })
-rewardTrack:AddStatusBadge({ Name = "Active Codes", Status = "14 found", Tone = "coral" })
-rewardTrack:AddToggle({ Name = "Claim on Join", Description = "Checks available rewards after loading", Flag = "claimOnJoin", Default = true })
-
-local rewardFilters = rewards:AddSection({ Title = "Drop Filters", Subtitle = "Choose what deserves a notification", Icon = "sliders", Column = 2 })
-rewardFilters:AddCheckbox({ Name = "Legendary Drops", Flag = "dropLegendary", Default = true })
-rewardFilters:AddCheckbox({ Name = "Limited Items", Flag = "dropLimited", Default = true })
-rewardFilters:AddCheckbox({ Name = "Currency Rewards", Flag = "dropCurrency", Default = false })
 
 local visuals = Window:AddPage({
 	Id = "visuals",
@@ -444,19 +416,6 @@ vLeft:AddSlider({ Name = "Max Render Distance", Flag = "espDist", Min = 100, Max
 local vRight = visuals:AddSection({ Title = "Performance", Icon = "bolt", Column = 2 })
 vRight:AddToggle({ Name = "FPS Booster", Description = "Lowers particles and distant shadows", Flag = "fpsBoost", Accent = "green", Default = false })
 vRight:AddSlider({ Name = "Camera FOV", Flag = "camFov", Min = 60, Max = 115, Default = 75, Step = 1, Suffix = " deg" })
-vRight:AddToggle({ Name = "Hide Local Player", Description = "Keeps your own character out of overlays", Flag = "hideLocal", Accent = "cream", Default = true })
-
-local radarSec = visuals:AddSection({ Title = "Radar Filters", Subtitle = "Fine-tune what appears around you", Icon = "target", Column = 1 })
-radarSec:AddCheckbox({ Name = "Players", Flag = "radarPlayers", Default = true })
-radarSec:AddCheckbox({ Name = "Chests", Flag = "radarChests", Default = true })
-radarSec:AddCheckbox({ Name = "Quest NPCs", Flag = "radarQuestNpcs", Default = false })
-
-local visualStatus = visuals:AddSection({ Title = "Render Status", Subtitle = "Current visual workload", Icon = "gauge", Column = 2 })
-visualStatus:AddStatusBadge({ Name = "Overlay Threads", Status = "Stable", Tone = "green" })
-visualStatus:AddStatusBadge({ Name = "Particle Load", Status = "Balanced", Tone = "cream" })
-visualStatus:AddButton({ Name = "Refresh Visual Cache", ButtonText = "Refresh", Style = "dark", Callback = function()
-	Window:Notify({ Title = "Visuals", Content = "Overlay cache refreshed.", Type = "success", Duration = 1.8 })
-end })
 
 local night = Window:AddPage({
 	Id = "movement",
@@ -488,18 +447,6 @@ mRight:AddButton({
 		Window:Notify({ Title = "Server Hop", Content = "Scanning lowest ping instance...", Type = "info", Duration = 2 })
 	end,
 })
-
-local worldSec = night:AddSection({ Title = "World Utilities", Subtitle = "Small quality-of-life controls", Icon = "globe", Column = 1 })
-worldSec:AddToggle({ Name = "Anti AFK", Description = "Keeps the session active while enabled", Flag = "antiAfk", Accent = "green", Default = true })
-worldSec:AddToggle({ Name = "Auto Collect Nearby", Description = "Collects nearby interactables", Flag = "autoCollect", Accent = "cream", Default = false })
-
-local serverStatus = night:AddSection({ Title = "Server Status", Subtitle = "Connection snapshot", Icon = "server", Column = 2 })
-serverStatus:AddStatusBadge({ Name = "Session", Status = "Connected", Tone = "green" })
-serverStatus:AddStatusBadge({ Name = "Job ID", Status = "Available", Tone = "violet" })
-serverStatus:AddButton({ Name = "Copy Server Link", ButtonText = "Copy", Style = "dark", Callback = function()
-	VanadoraHub:CopyToClipboard("roblox://placeId=" .. tostring(game.PlaceId) .. "&gameInstanceId=" .. tostring(game.JobId))
-	Window:Notify({ Title = "Server", Content = "Join link copied to clipboard.", Type = "success", Duration = 2 })
-end })
 
 local store = Window:AddPage({
 	Id = "configs",
@@ -556,11 +503,6 @@ cRight:AddToggle({
 		Window:SetAnimations(v)
 	end,
 })
-local profileStatus = store:AddSection({ Title = "Profile Status", Subtitle = "Current configuration snapshot", Icon = "gauge", Column = 1 })
-profileStatus:AddStatusBadge({ Name = "Storage", Status = "Ready", Tone = "green" })
-profileStatus:AddStatusBadge({ Name = "Auto Load", Status = "Manual", Tone = "cream" })
-profileStatus:AddToggle({ Name = "Save UI State", Description = "Include theme, size, and font preferences", Flag = "saveUIState", Default = true })
-
 cRight:AddButton({
 	Name = "Unload VanadoraHub",
 	Description = "Opens close confirmation modal",
@@ -586,11 +528,6 @@ chLeft:AddParagraph({
 chLeft:AddLabel("Press RightShift at any time to minimize or reopen the hub.")
 
 local chRight = chatPage:AddSection({ Title = "Quick Jump & Links", Icon = "users", Column = 2 })
-local communityPulse = chatPage:AddSection({ Title = "Community Pulse", Subtitle = "Quick links and current hub activity", Icon = "gauge", Column = 1 })
-communityPulse:AddStatusBadge({ Name = "Hub Status", Status = "Online", Tone = "green" })
-communityPulse:AddStatusBadge({ Name = "Latest Build", Status = "Stable", Tone = "coral" })
-communityPulse:AddToggle({ Name = "Show Join Notifications", Description = "Display a short welcome message", Flag = "joinNotice", Default = true })
-
 chRight:AddButton({
 	Name = "Open Credits",
 	Description = "Developers, designers & social accounts",

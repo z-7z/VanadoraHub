@@ -267,12 +267,29 @@ function Page:AddSection(cfg)
 		ColorSequenceKeypoint.new(0, C.cardTop),
 		ColorSequenceKeypoint.new(1, C.cardBot),
 	})
-	-- Borderless section card.
+	local sectionAccent = create("Frame", {
+		Name = "SectionAccent",
+		Position = UDim2.fromOffset(14, 0),
+		Size = UDim2.new(1, -28, 0, 2),
+		BackgroundColor3 = C.coral,
+		BackgroundTransparency = 0.38,
+		BorderSizePixel = 0,
+		ZIndex = 7,
+	}, card)
+	gradient(sectionAccent, 0, {
+		ColorSequenceKeypoint.new(0, C.coralDeep),
+		ColorSequenceKeypoint.new(0.5, C.coralSoft),
+		ColorSequenceKeypoint.new(1, C.violet),
+	})
+	corner(sectionAccent, 999)
+MARKER
 	card.MouseEnter:Connect(function()
 		if self.Window._animations then tween(secSc, T.Fast, { Scale = 1.008 }) end
+		tween(sectionAccent, T.Fast, { BackgroundTransparency = 0.08 })
 	end)
 	card.MouseLeave:Connect(function()
 		tween(secSc, T.Fast, { Scale = 1 })
+		tween(sectionAccent, T.Fast, { BackgroundTransparency = 0.38 })
 	end)
 
 	Util.padding(card, 13, 13, 13, 13)
@@ -5126,6 +5143,21 @@ function Window:AddPage(cfg)
 			ZIndex = 6,
 		}, frame)
 	end
+
+	local pageAccent = create("Frame", {
+		Name = "PageAccent",
+		Position = UDim2.fromOffset(2, cfg.Subtitle and 46 or 32),
+		Size = UDim2.fromOffset(54, 2),
+		BackgroundColor3 = C.coral,
+		BackgroundTransparency = 0.12,
+		BorderSizePixel = 0,
+		ZIndex = 7,
+	}, frame)
+	gradient(pageAccent, 0, {
+		ColorSequenceKeypoint.new(0, C.coral),
+		ColorSequenceKeypoint.new(1, C.violet),
+	})
+	corner(pageAccent, 999)
 
 	local scroller = create("ScrollingFrame", {
 		Name = "Scroller",
