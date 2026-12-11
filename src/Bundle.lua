@@ -3848,20 +3848,7 @@ function Window:_buildHomeDashboard()
 		self:_renderBrandCard()
 	end
 
-	local lastHdrY = self._showBrandCard and 454 or 228
-	local lastCardY = self._showBrandCard and 480 or 256
 
-	self._lastHdrLbl = label({
-		Position = UDim2.fromOffset(2, lastHdrY),
-		Size = UDim2.fromOffset(220, 20),
-		Text = "Lamborghini Module",
-		TextSize = 14.5,
-		Font = F.Bold,
-		TextColor3 = C.text,
-		ZIndex = 8,
-	}, host)
-
-	self:_buildCarModuleCard(host, leftW, lastCardY)
 
 	self._quickHolder = create("Frame", {
 		Name = "QuickScripts",
@@ -4463,85 +4450,6 @@ function Window:_renderBrandCard()
 	if artImg then
 		self._brandArtImg = artImg
 	end
-end
-
-function Window:_buildCarModuleCard(host, width, yPos)
-	local C = self.Colors
-	local strip = create("Frame", {
-		Name = "LamborghiniModuleCard",
-		Position = UDim2.fromOffset(0, yPos),
-		Size = UDim2.fromOffset(width, 88),
-		BackgroundColor3 = C.white,
-		ClipsDescendants = true,
-		BorderSizePixel = 0,
-		ZIndex = 9,
-	}, host)
-	self._lastCardFrame = strip
-	local stripSc = create("UIScale", { Scale = 1 }, strip)
-	table.insert(self._homeStaggerCards, { obj = strip, scale = stripSc })
-	corner(strip, 18)
-	gradient(strip, 108, {
-		ColorSequenceKeypoint.new(0, C.cardTop:Lerp(C.shellTop, 0.28)),
-		ColorSequenceKeypoint.new(0.52, C.cardTop:Lerp(C.cardHover, 0.38)),
-		ColorSequenceKeypoint.new(1, C.cardBot:Lerp(C.cardHover, 0.24)),
-	})
-	Util.addFeatheredGlow(strip, "CarModuleGlowLeft", UDim2.fromScale(0.18, 0.5), 120, 78, C.coral, 4, 0.985, 0.82, 10)
-	Util.addFeatheredGlow(strip, "CarModuleGlowRight", UDim2.fromScale(0.82, 0.5), 112, 72, C.coralSoft, 4, 0.988, 0.86, 10)
-
-	local car = create("ImageLabel", {
-		Name = "LamborghiniArtwork",
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.52, 0.58),
-		Size = UDim2.fromScale(0.86, 1.58),
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		Image = "",
-		ScaleType = Enum.ScaleType.Fit,
-		ZIndex = 12,
-	}, strip)
-	Util.resolveImageAsync("https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/lamborghini_module.png?v=1", function(resolved)
-		if resolved and resolved ~= "" and car.Parent then
-			car.Image = resolved
-		end
-	end)
-
-	local chip = create("Frame", {
-		Name = "CarModuleChip",
-		Position = UDim2.fromOffset(16, 14),
-		Size = UDim2.fromOffset(126, 22),
-		BackgroundColor3 = C.coralDeep,
-		BackgroundTransparency = 0.08,
-		BorderSizePixel = 0,
-		ZIndex = 15,
-	}, strip)
-	corner(chip, 999)
-	label({
-		Size = UDim2.fromScale(1, 1),
-		Text = "CORAL SUPERCAR",
-		TextSize = 8.5,
-		Font = F.Bold,
-		TextColor3 = C.white,
-		TextXAlignment = Enum.TextXAlignment.Center,
-		ZIndex = 16,
-	}, chip)
-
-	self._lastThumbCanvas = nil
-	self._renderLastThumb = function() end
-	self._syncLastVisuals = function() end
-	self._lastStatusDot = nil
-	self._lastStatusLbl = nil
-	self._lastTagLbl = nil
-	self._lastSizeLbl = nil
-	self._lastTimeLbl = nil
-	self._lastPctLbl = nil
-	self._lastBarFill = nil
-	self._lastTipBead = nil
-	strip.MouseEnter:Connect(function()
-		tween(stripSc, T.Fast, { Scale = 1.008 })
-	end)
-	strip.MouseLeave:Connect(function()
-		tween(stripSc, T.Fast, { Scale = 1 })
-	end)
 end
 
 function Window:_renderQuickScripts(width)
