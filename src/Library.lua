@@ -3787,53 +3787,15 @@ function Window:_buildHomeDashboard()
 
 	self._lastHdrLbl = label({
 		Position = UDim2.fromOffset(2, lastHdrY),
-		Size = UDim2.fromOffset(180, 20),
-		Text = "Community Pulse",
+		Size = UDim2.fromOffset(220, 20),
+		Text = "Lamborghini Module",
 		TextSize = 14.5,
 		Font = F.Bold,
 		TextColor3 = C.text,
 		ZIndex = 8,
 	}, host)
-	local copyIdBtn = create("TextButton", {
-		Name = "CopyPlaceIdBtn",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromOffset(leftW, lastHdrY + 1),
-		Size = UDim2.fromOffset(66, 19),
-		BackgroundColor3 = C.searchBg,
-		AutoButtonColor = false,
-		Text = "Copy ID",
-		TextSize = 9.2,
-		Font = F.Bold,
-		TextColor3 = C.cream,
-		BorderSizePixel = 0,
-		Visible = false,
-		ZIndex = 8,
-	}, host)
-	corner(copyIdBtn, 999)
-	local copyIdStroke = stroke(copyIdBtn, C.border, 1, 0.30)
-	copyIdBtn.MouseEnter:Connect(function()
-		Util.playSound("hover")
-		tween(copyIdBtn, T.Fast, { BackgroundColor3 = C.cardHover })
-		tween(copyIdStroke, T.Fast, { Color = C.coralSoft, Transparency = 0.15 })
-	end)
-	copyIdBtn.MouseLeave:Connect(function()
-		tween(copyIdBtn, T.Fast, { BackgroundColor3 = C.searchBg })
-		tween(copyIdStroke, T.Fast, { Color = C.border, Transparency = 0.35 })
-	end)
-	copyIdBtn.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		local pid = tostring(self._currentGame and self._currentGame.PlaceId or game.PlaceId or 0)
-		Util.copyToClipboard(pid)
-		self:Notify({
-			Title = "Place ID Copied",
-			Content = tostring(self._lastLoaded.Title) .. "  ·  ID: " .. pid,
-			Type = "success",
-			Duration = 2.2,
-		})
-	end)
 
-	self._copyIdBtn = copyIdBtn
-	self:_buildCommunityPulseCard(host, leftW, lastCardY)
+	self:_buildCarModuleCard(host, leftW, lastCardY)
 
 	self._quickHolder = create("Frame", {
 		Name = "QuickScripts",
@@ -4431,11 +4393,10 @@ function Window:_renderBrandCard()
 	end
 end
 
-function Window:_buildCommunityPulseCard(host, width, yPos)
+function Window:_buildCarModuleCard(host, width, yPos)
 	local C = self.Colors
-	local data = self._lastLoaded
 	local strip = create("Frame", {
-		Name = "CommunityPulseCard",
+		Name = "LamborghiniModuleCard",
 		Position = UDim2.fromOffset(0, yPos),
 		Size = UDim2.fromOffset(width, 88),
 		BackgroundColor3 = C.white,
@@ -4446,457 +4407,68 @@ function Window:_buildCommunityPulseCard(host, width, yPos)
 	self._lastCardFrame = strip
 	local stripSc = create("UIScale", { Scale = 1 }, strip)
 	table.insert(self._homeStaggerCards, { obj = strip, scale = stripSc })
-	corner(strip, 16)
+	corner(strip, 18)
 	gradient(strip, 108, {
-		ColorSequenceKeypoint.new(0, C.cardTop:Lerp(C.shellTop, 0.34)),
-		ColorSequenceKeypoint.new(0.55, C.cardTop:Lerp(C.cardHover, 0.42)),
-		ColorSequenceKeypoint.new(1, C.cardBot:Lerp(C.cardHover, 0.28)),
+		ColorSequenceKeypoint.new(0, C.cardTop:Lerp(C.shellTop, 0.28)),
+		ColorSequenceKeypoint.new(0.52, C.cardTop:Lerp(C.cardHover, 0.38)),
+		ColorSequenceKeypoint.new(1, C.cardBot:Lerp(C.cardHover, 0.24)),
 	})
-	-- Borderless, matching the brand card above it.
+	Util.addFeatheredGlow(strip, "CarModuleGlowLeft", UDim2.fromScale(0.18, 0.5), 120, 78, C.coral, 4, 0.985, 0.82, 10)
+	Util.addFeatheredGlow(strip, "CarModuleGlowRight", UDim2.fromScale(0.82, 0.5), 112, 72, C.coralSoft, 4, 0.988, 0.86, 10)
 
-	Util.addFeatheredGlow(strip, "LastGlowLeft", UDim2.fromScale(0.10, 0.5), 92, 68, C.coral, 4, 0.975, 0.78, 10)
-	Util.addFeatheredGlow(strip, "LastGlowRight", UDim2.fromScale(0.90, 0.5), 88, 66, C.violet, 4, 0.985, 0.85, 10)
-
-	local prog = math.clamp(tonumber(data.Progress) or 0.64, 0, 1)
-	local softWash = create("Frame", {
-		Name = "SoftProgressWash",
-		Size = UDim2.new(math.max(0.06, prog), 0, 1, 0),
-		BackgroundColor3 = C.coral,
-		BackgroundTransparency = 0.78,
-		BorderSizePixel = 0,
-		ZIndex = 10,
-	}, strip)
-	corner(softWash, 22)
-	gradient(softWash, 0, nil, {
-		NumberSequenceKeypoint.new(0, 0.74),
-		NumberSequenceKeypoint.new(0.75, 0.88),
-		NumberSequenceKeypoint.new(1, 1),
-	})
-	self._waveFrame = softWash
-
-	local thumbWrap = create("Frame", {
-		Name = "SessionThumbWrap",
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0, 14, 0.5, 0),
-		Size = UDim2.fromOffset(54, 54),
-		BackgroundColor3 = C.cardHover,
-		BorderSizePixel = 0,
-		ZIndex = 13,
-	}, strip)
-	corner(thumbWrap, 15)
-	stroke(thumbWrap, C.coralSoft, 1.3, 0.25)
-
-	local thumbCanvas = create("Frame", {
-		Name = "SessionThumbCanvas",
-		Size = UDim2.fromScale(1, 1),
+	local car = create("ImageLabel", {
+		Name = "LamborghiniArtwork",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.52, 0.58),
+		Size = UDim2.fromScale(0.86, 1.58),
 		BackgroundTransparency = 1,
-		ClipsDescendants = true,
 		BorderSizePixel = 0,
-		ZIndex = 13,
-	}, thumbWrap)
-	corner(thumbCanvas, 15)
-	self._lastThumbCanvas = thumbCanvas
-
-	local function renderLastThumb()
-		local cur = self._lastLoaded
-		for _, ch in ipairs(thumbCanvas:GetChildren()) do
-			if not ch:IsA("UICorner") then
-				ch:Destroy()
-			end
+		Image = "",
+		ScaleType = Enum.ScaleType.Fit,
+		ZIndex = 12,
+	}, strip)
+	Util.resolveImageAsync("https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/lamborghini_module.png?v=1", function(resolved)
+		if resolved and resolved ~= "" and car.Parent then
+			car.Image = resolved
 		end
-		if cur.ShowCode then
-			local box = create("Frame", {
-				Size = UDim2.fromScale(1, 1),
-				BackgroundColor3 = Color3.fromHex("#F8F4F2"),
-				BorderSizePixel = 0,
-				ZIndex = 14,
-			}, thumbCanvas)
-			corner(box, 15)
-			label({
-				Position = UDim2.fromOffset(0, 9),
-				Size = UDim2.new(1, 0, 0, 20),
-				Text = tostring(cur.Code or "VH"),
-				TextSize = 15,
-				Font = F.Black,
-				TextColor3 = Color3.fromHex("#181011"),
-				TextXAlignment = Enum.TextXAlignment.Center,
-				ZIndex = 15,
-			}, box)
-			label({
-				Position = UDim2.fromOffset(0, 29),
-				Size = UDim2.new(1, 0, 0, 14),
-				Text = tostring(cur.SubCode or "HUB"),
-				TextSize = 8.5,
-				Font = F.Bold,
-				TextColor3 = Color3.fromHex("#5A3435"),
-				TextXAlignment = Enum.TextXAlignment.Center,
-				ZIndex = 15,
-			}, box)
-		elseif type(cur.Image) == "string" and cur.Image ~= "" then
-			local bg = create("Frame", {
-				Size = UDim2.fromScale(1, 1),
-				BackgroundColor3 = C.cardInner,
-				BorderSizePixel = 0,
-				ZIndex = 14,
-			}, thumbCanvas)
-			corner(bg, 15)
-			Icons.create(bg, "gamepad", 22, C.textSoft, UDim2.fromScale(0.5, 0.5), 14)
-			local iconImg = create("ImageLabel", {
-				Name = "GameIconImg",
-				Size = UDim2.fromScale(1, 1),
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				Image = "",
-				ScaleType = Enum.ScaleType.Crop,
-				ZIndex = 15,
-			}, thumbCanvas)
-			corner(iconImg, 15)
-			Util.applyImage(iconImg, cur.Image, false, 0)
-		else
-			AnimeArt.Thumb(thumbCanvas, cur.Thumb or "burnice", 14, cur.Image)
-		end
-	end
-	self._renderLastThumb = renderLastThumb
-	renderLastThumb()
+	end)
 
-	local statusDot = create("Frame", {
-		Name = "SessionStatusDot",
-		AnchorPoint = Vector2.new(1, 1),
-		Position = UDim2.new(1, 2, 1, 2),
-		Size = UDim2.fromOffset(11, 11),
-		BackgroundColor3 = C.cream,
+	local chip = create("Frame", {
+		Name = "CarModuleChip",
+		Position = UDim2.fromOffset(16, 14),
+		Size = UDim2.fromOffset(126, 22),
+		BackgroundColor3 = C.coralDeep,
+		BackgroundTransparency = 0.08,
 		BorderSizePixel = 0,
-		ZIndex = 16,
-	}, thumbWrap)
-	corner(statusDot, 999)
-	stroke(statusDot, C.cardTop, 2, 0)
-	self._lastStatusDot = statusDot
-
-	self._lastTitle = label({
-		Position = UDim2.fromOffset(80, 13),
-		Size = UDim2.new(1, -306, 0, 19),
-		Text = tostring(data.Title or "Detecting..."),
-		TextSize = 13.5,
-		Font = F.Bold,
-		TextColor3 = C.white,
-		TextTruncate = Enum.TextTruncate.AtEnd,
-		ZIndex = 13,
+		ZIndex = 15,
 	}, strip)
-
-	local statusPill = create("Frame", {
-		Name = "SessionStatusPill",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -126, 0, 13),
-		Size = UDim2.fromOffset(72, 18),
-		BackgroundColor3 = C.cardInner:Lerp(C.cardHover, 0.45),
-		BorderSizePixel = 0,
-		ZIndex = 13,
-	}, strip)
-	corner(statusPill, 999)
-	local statusPillStroke = stroke(statusPill, C.cream, 1, 0.28)
-	local pillDot = create("Frame", {
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0, 7, 0.5, 0),
-		Size = UDim2.fromOffset(6, 6),
-		BackgroundColor3 = C.cream,
-		BorderSizePixel = 0,
-		ZIndex = 14,
-	}, statusPill)
-	corner(pillDot, 999)
-	self._lastStatusLbl = label({
-		Position = UDim2.fromOffset(16, 0),
-		Size = UDim2.new(1, -20, 1, 0),
-		Text = tostring(data.Status or "Ready"),
-		TextSize = 8.6,
-		Font = F.Bold,
-		TextColor3 = C.cream,
-		TextXAlignment = Enum.TextXAlignment.Center,
-		ZIndex = 14,
-	}, statusPill)
-	self._lastStatusPill = statusPill
-	self._lastStatusPillStroke = statusPillStroke
-	self._lastPillDot = pillDot
-
-	local tagTxt = tostring(data.Tag or "Macro engine")
-	local tagPill = create("Frame", {
-		Position = UDim2.fromOffset(80, 35),
-		Size = UDim2.fromOffset(math.clamp(#tagTxt * 5.4 + 16, 64, 122), 18),
-		BackgroundColor3 = C.tagBg,
-		BorderSizePixel = 0,
-		ZIndex = 13,
-	}, strip)
-	corner(tagPill, 6)
-	stroke(tagPill, C.coralSoft, 1, 0.48)
-	self._lastTagPill = tagPill
-	self._lastTagLbl = label({
+	corner(chip, 999)
+	label({
 		Size = UDim2.fromScale(1, 1),
-		Text = tagTxt,
+		Text = "CORAL SUPERCAR",
 		TextSize = 8.5,
 		Font = F.Bold,
 		TextColor3 = C.white,
 		TextXAlignment = Enum.TextXAlignment.Center,
-		ZIndex = 14,
-	}, tagPill)
-
-	self._lastSizeLbl = label({
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -126, 0, 36),
-		Size = UDim2.new(1, -286, 0, 15),
-		Text = tostring(data.SizeText or "Ready") .. "  ·  " .. tostring(data.TimeText or "ID: 0"),
-		TextSize = 8.8,
-		Font = F.Medium,
-		TextColor3 = C.textSoft,
-		TextXAlignment = Enum.TextXAlignment.Right,
-		TextTruncate = Enum.TextTruncate.AtEnd,
-		ZIndex = 13,
-	}, strip)
-	self._lastTimeLbl = self._lastSizeLbl
-
-	local barTrack = create("Frame", {
-		Name = "SessionProgressTrack",
-		Position = UDim2.fromOffset(80, 60),
-		Size = UDim2.new(1, -244, 0, 7),
-		BackgroundColor3 = C.cardInner,
-		BorderSizePixel = 0,
-		ZIndex = 13,
-	}, strip)
-	corner(barTrack, 999)
-	stroke(barTrack, C.white, 0.9, 0.72)
-
-	local barFill = create("Frame", {
-		Name = "SessionProgressFill",
-		Size = UDim2.new(prog, 0, 1, 0),
-		BackgroundColor3 = C.white,
-		BorderSizePixel = 0,
-		ZIndex = 14,
-	}, barTrack)
-	corner(barFill, 999)
-	gradient(barFill, 0, {
-		ColorSequenceKeypoint.new(0, C.coral),
-		ColorSequenceKeypoint.new(0.65, C.coralSoft),
-		ColorSequenceKeypoint.new(1, C.cream),
-	})
-	local tipBead = create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(1, 0, 0.5, 0),
-		Size = UDim2.fromOffset(9, 9),
-		BackgroundColor3 = C.cream,
-		BorderSizePixel = 0,
-		Visible = prog > 0.02,
-		ZIndex = 15,
-	}, barFill)
-	corner(tipBead, 999)
-	self._lastBarFill = barFill
-	self._lastTipBead = tipBead
-
-	self._lastPctLbl = label({
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -126, 0, 64),
-		Size = UDim2.fromOffset(34, 14),
-		Text = tostring(math.floor(prog * 100 + 0.5)) .. "%",
-		TextSize = 8.8,
-		Font = F.Bold,
-		TextColor3 = C.cream,
-		TextXAlignment = Enum.TextXAlignment.Right,
-		ZIndex = 13,
-	}, strip)
-
-	local function makeActionBtn(name, xFromRight, bg, hoverBg, strokeCol, iconKey, iconCol, iconSz, ox)
-		local b = create("TextButton", {
-			Name = name,
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, -xFromRight, 0.5, 0),
-			Size = UDim2.fromOffset(30, 30),
-			BackgroundColor3 = bg,
-			AutoButtonColor = false,
-			Text = "",
-			BorderSizePixel = 0,
-			ZIndex = 15,
-		}, strip)
-		corner(b, 999)
-		local bs = stroke(b, strokeCol, 1, 0.42)
-		local sc = create("UIScale", { Scale = 1 }, b)
-		local ic = Icons.create(b, iconKey, iconSz or 12, iconCol, UDim2.new(ox or 0.5, 0, 0.5, 0), 16)
-		b.MouseEnter:Connect(function()
-			Util.playSound("hover")
-			tween(b, T.Fast, { BackgroundColor3 = hoverBg })
-			tween(bs, T.Fast, { Transparency = 0.08 })
-			tween(sc, T.Spring, { Scale = 1.09 })
-		end)
-		b.MouseLeave:Connect(function()
-			tween(b, T.Fast, { BackgroundColor3 = bg })
-			tween(bs, T.Fast, { Transparency = 0.42 })
-			tween(sc, T.Fast, { Scale = 1 })
-		end)
-		return b, ic
-	end
-
-	local playBtn, pIcon = makeActionBtn("LastPlay", 82, C.coral, C.coralSoft, C.cream, self._lastPlaying and "pause" or "play", C.white, 12, self._lastPlaying and 0.5 or 0.54)
-	local reloadBtn = makeActionBtn("LastReload", 47, C.searchBg, C.cardHover:Lerp(C.cream, 0.14), C.cream, "refresh", C.cream, 12, 0.5)
-	local stopBtn = makeActionBtn("LastStop", 12, C.tagBg, Color3.fromHex("#DC2626"), C.coralSoft, "close", C.white, 11, 0.5)
-	playBtn.Visible = false
-	reloadBtn.Visible = false
-	stopBtn.Visible = false
-	local communityBtn = create("TextButton", {
-		Name = "OpenCommunityChat",
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -14, 0.5, 0),
-		Size = UDim2.fromOffset(104, 30),
-		BackgroundColor3 = C.coral,
-		AutoButtonColor = false,
-		Text = "",
-		BorderSizePixel = 0,
 		ZIndex = 16,
-	}, strip)
-	corner(communityBtn, 999)
-	gradient(communityBtn, 95, {
-		ColorSequenceKeypoint.new(0, C.coralSoft),
-		ColorSequenceKeypoint.new(1, C.coralDeep),
-	})
-	Icons.create(communityBtn, "chat", 12, C.white, UDim2.new(0, 19, 0.5, 0), 17)
-	label({
-		Position = UDim2.fromOffset(31, 0),
-		Size = UDim2.new(1, -36, 1, 0),
-		Text = "Open Chat",
-		TextSize = 9.5,
-		Font = F.Bold,
-		TextColor3 = C.white,
-		TextXAlignment = Enum.TextXAlignment.Center,
-		ZIndex = 17,
-	}, communityBtn)
-	communityBtn.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		self:OpenChat(nil, "server")
-	end)
+	}, chip)
 
-	local function syncLastVisuals(statusText)
-		local p = math.clamp(tonumber(self._lastLoaded.Progress) or 0, 0, 1)
-		local st = tostring(statusText or self._lastLoaded.Status or (self._lastPlaying and "Running" or "Ready"))
-		self._lastLoaded.Status = st
-		local stLow = string.lower(st)
-		local col = C.cream
-		if stLow == "running" or stLow == "active" or stLow == "complete" or stLow == "loaded" or stLow == "supported" then
-			col = C.green
-		elseif stLow == "universal" then
-			col = C.violetSoft
-		elseif stLow == "unknown" or stLow == "unsupported" or stLow == "error" or stLow == "failed" then
-			col = C.red
-		elseif stLow == "stopped" or stLow == "idle" then
-			col = C.textMuted
-		elseif stLow == "paused" or stLow == "loading" or stLow == "detecting" then
-			col = C.amber
-		end
-		statusDot.BackgroundColor3 = col
-		pillDot.BackgroundColor3 = col
-		self._lastStatusLbl.Text = st
-		self._lastStatusLbl.TextColor3 = col
-		statusPillStroke.Color = col
-		statusPill.Size = UDim2.fromOffset(math.clamp(#st * 5.6 + 24, 58, 102), 18)
-		if self._lastSizeLbl then
-			self._lastSizeLbl.TextColor3 = (stLow == "unknown" or stLow == "unsupported" or stLow == "error" or stLow == "failed") and C.coralSoft or C.textSoft
-		end
-		self._lastPctLbl.Text = tostring(math.floor(p * 100 + 0.5)) .. "%"
-		tipBead.Visible = p > 0.02
-		tween(barFill, T.Smooth, { Size = UDim2.new(p, 0, 1, 0) })
-		tween(softWash, T.Smooth, { Size = UDim2.new(math.max(0.02, p), 0, 1, 0) })
-		if pIcon and pIcon.holder and pIcon.holder.Parent then
-			pIcon.holder:Destroy()
-		end
-		pIcon = Icons.create(playBtn, self._lastPlaying and "pause" or "play", 12, C.white, UDim2.new(self._lastPlaying and 0.5 or 0.54, 0, 0.5, 0), 16)
-	end
-	self._syncLastVisuals = syncLastVisuals
-	syncLastVisuals(data.Status or (self._lastPlaying and "Running" or "Ready"))
-
-	self:AddLoop("_lastLoadedTicker", 0.85, function()
-		if not self._lastPlaying or self._gameLoading then
-			return
-		end
-		if self._autoDetectGame and self._currentGame and not self._currentGame.Supported and not self._universalScript then
-			self._lastPlaying = false
-			return
-		end
-		local cur = tonumber(self._lastLoaded.Progress) or 0
-		if cur >= 1 then
-			self._lastPlaying = false
-			syncLastVisuals("Loaded")
-			return
-		end
-		local nxt = math.min(1, cur + 0.04)
-		self._lastLoaded.Progress = nxt
-		if nxt >= 1 then
-			self._lastPlaying = false
-			syncLastVisuals("Loaded")
-		else
-			syncLastVisuals("Running")
-		end
-	end)
-
-	playBtn.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		if self._autoDetectGame and type(self._lastLoaded.OnToggle) ~= "function" then
-			self:LoadCurrentGame(false)
-			return
-		end
-		if (tonumber(self._lastLoaded.Progress) or 0) >= 1 then
-			self._lastLoaded.Progress = 0.08
-		end
-		self._lastPlaying = not self._lastPlaying
-		syncLastVisuals(self._lastPlaying and "Running" or "Paused")
-		if type(self._lastLoaded.OnToggle) == "function" then
-			safeCall(self._lastLoaded.OnToggle, self._lastPlaying)
-		end
-	end)
-
-	reloadBtn.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		if type(self._lastLoaded.OnReload) == "function" then
-			self._lastLoaded.Progress = 0.14
-			self._lastPlaying = true
-			syncLastVisuals("Running")
-			safeCall(self._lastLoaded.OnReload)
-		elseif self._autoDetectGame then
-			self:DetectCurrentGame()
-			if self._currentGame and (self._currentGame.Supported or self._universalScript) then
-				self:LoadCurrentGame(true)
-			else
-				self:Notify({
-					Title = "Unknown",
-					Content = "Unsupported This Game (PlaceId: " .. tostring(game.PlaceId) .. ").",
-					Type = "warning",
-					Duration = 2.6,
-				})
-			end
-		else
-			self._lastLoaded.Progress = 0.14
-			self._lastPlaying = true
-			syncLastVisuals("Running")
-			self:Notify({ Title = "Reloading", Content = tostring(self._lastLoaded.Title) .. " restarted cleanly.", Type = "info", Duration = 2 })
-		end
-	end)
-
-	stopBtn.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		self._lastPlaying = false
-		self._lastLoaded.Progress = 0
-		syncLastVisuals("Stopped")
-		if type(self._lastLoaded.OnStop) == "function" then
-			safeCall(self._lastLoaded.OnStop)
-		end
-	end)
-
-	-- The strip is borderless, so there is no stroke to tween. PR #64 deleted
-	-- `local sStroke = stroke(strip, ...)` but left these two handlers behind:
-	-- they were tweening a nil, so every hover threw instead of easing. Lift the
-	-- existing feathered glows instead -- same read, no stroke involved.
-	local glowL = strip:FindFirstChild("LastGlowLeft")
-	local glowR = strip:FindFirstChild("LastGlowRight")
+	self._lastThumbCanvas = nil
+	self._renderLastThumb = function() end
+	self._syncLastVisuals = function() end
+	self._lastStatusDot = nil
+	self._lastStatusLbl = nil
+	self._lastTagLbl = nil
+	self._lastSizeLbl = nil
+	self._lastTimeLbl = nil
+	self._lastPctLbl = nil
+	self._lastBarFill = nil
+	self._lastTipBead = nil
 	strip.MouseEnter:Connect(function()
-		if glowL then tween(glowL, T.Fast, { BackgroundTransparency = 0.55 }) end
-		if glowR then tween(glowR, T.Fast, { BackgroundTransparency = 0.55 }) end
+		tween(stripSc, T.Fast, { Scale = 1.008 })
 	end)
 	strip.MouseLeave:Connect(function()
-		if glowL then tween(glowL, T.Fast, { BackgroundTransparency = 0.72 }) end
-		if glowR then tween(glowR, T.Fast, { BackgroundTransparency = 0.72 }) end
+		tween(stripSc, T.Fast, { Scale = 1 })
 	end)
 end
 
