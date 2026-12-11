@@ -384,11 +384,13 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "All-in-one Roblox automation suite with auto game detection, live server & global chat, and saved configs.",
 	Character = "miyabi",
+	-- Use the repository-hosted Vanadora mark instead of a random anime render.
+	Image = AnimeArt.LogoUrl,
 	UseWordmark = true,
 	WordmarkUrl = nil,
 	PrimaryLabel = "Load Script",
 	SecondaryLabel = "Shuffle",
-	ShowShuffle = true,
+	ShowShuffle = false,
 	Callback = nil,
 }
 
@@ -4110,6 +4112,34 @@ function Window:_renderBrandCard()
 		ColorSequenceKeypoint.new(1, C.violet),
 	})
 
+	-- Keep the left side as a clean brand lockup when a custom mark is supplied.
+	local logoPanel = create("Frame", {
+		Name = "BrandLogoPanel",
+		Position = UDim2.fromOffset(14, 14),
+		Size = UDim2.fromOffset(178, 162),
+		BackgroundColor3 = Color3.fromHex("#160D18"),
+		BackgroundTransparency = 0.18,
+		BorderSizePixel = 0,
+		ZIndex = 11,
+	}, card)
+	corner(logoPanel, 22)
+	gradient(logoPanel, 128, {
+		ColorSequenceKeypoint.new(0, Color3.fromHex("#261429")),
+		ColorSequenceKeypoint.new(0.58, Color3.fromHex("#171021")),
+		ColorSequenceKeypoint.new(1, Color3.fromHex("#30131B")),
+	})
+
+	local markCaption = label({
+		Position = UDim2.fromOffset(0, 139),
+		Size = UDim2.new(1, 0, 0, 12),
+		Text = "VANADORA MARK",
+		TextSize = 7.5,
+		Font = F.Bold,
+		TextColor3 = C.textSoft,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		ZIndex = 14,
+	}, logoPanel)
+
 	local charPick = bc.Character or "miyabi"
 	if self._randomAnime and not bc.Image and not self._brandPinned then
 		charPick = "random"
@@ -4173,7 +4203,7 @@ function Window:_renderBrandCard()
 		ZIndex = 18,
 	}, badgePill)
 
-	local charName = tostring((artData and artData.name) or "Anime Render")
+	local charName = bc.Image and "Vanadora mark" or tostring((artData and artData.name) or "Anime Render")
 	local charChipW = math.clamp(#charName * 5.2 + 20, 68, 118)
 	local charChip = create("Frame", {
 		AnchorPoint = Vector2.new(1, 0),
