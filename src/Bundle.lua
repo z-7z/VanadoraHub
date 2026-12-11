@@ -4158,7 +4158,7 @@ function Window:_renderBrandCard()
 		ColorSequenceKeypoint.new(0.5, C.cardTop:Lerp(C.cardHover, 0.45)),
 		ColorSequenceKeypoint.new(1, C.statTop:Lerp(C.violet, 0.14)),
 	})
-	local cardStroke = stroke(card, C.coralSoft, 1.2, 0.52)
+	local cardStroke = stroke(card, C.coralSoft, 1.2, 1)
 	local cardScale = create("UIScale", { Scale = 1 }, card)
 
 	Util.addFeatheredGlow(card, "BrandCoralGlow", UDim2.fromScale(0.20, 0.52), 166, 150, C.coral, 5, 0.975, 0.72, 11)
@@ -4442,12 +4442,12 @@ function Window:_renderBrandCard()
 		ZIndex = 9,
 	}, card)
 	hoverZone.MouseEnter:Connect(function()
-		tween(cardStroke, T.Fast, { Color = C.coral, Transparency = 0.18 })
+			tween(cardStroke, T.Fast, { Color = C.coral, Transparency = 1 })
 		tween(artScale, T.Smooth, { Scale = 1.05 })
 		tween(cardScale, T.Fast, { Scale = 1.006 })
 	end)
 	hoverZone.MouseLeave:Connect(function()
-		tween(cardStroke, T.Fast, { Color = C.coralSoft, Transparency = 0.52 })
+			tween(cardStroke, T.Fast, { Color = C.coralSoft, Transparency = 1 })
 		tween(artScale, T.Smooth, { Scale = 1 })
 		tween(cardScale, T.Fast, { Scale = 1 })
 	end)
@@ -4477,7 +4477,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 		ColorSequenceKeypoint.new(0.55, C.cardTop:Lerp(C.cardHover, 0.42)),
 		ColorSequenceKeypoint.new(1, C.cardBot:Lerp(C.cardHover, 0.28)),
 	})
-	local sStroke = stroke(strip, C.border, 1.2, 0.14)
+	local sStroke = stroke(strip, C.border, 1.2, 1)
 
 	Util.addFeatheredGlow(strip, "LastGlowLeft", UDim2.fromScale(0.10, 0.5), 92, 68, C.coral, 4, 0.975, 0.78, 10)
 	Util.addFeatheredGlow(strip, "LastGlowRight", UDim2.fromScale(0.90, 0.5), 88, 66, C.violet, 4, 0.985, 0.85, 10)
@@ -4876,10 +4876,10 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	end)
 
 	strip.MouseEnter:Connect(function()
-		tween(sStroke, T.Fast, { Color = C.coralSoft, Transparency = 0.14 })
+			tween(sStroke, T.Fast, { Color = C.coralSoft, Transparency = 1 })
 	end)
 	strip.MouseLeave:Connect(function()
-		tween(sStroke, T.Fast, { Color = C.border, Transparency = 0.14 })
+			tween(sStroke, T.Fast, { Color = C.border, Transparency = 1 })
 	end)
 end
 
@@ -5288,7 +5288,7 @@ function Window:_buildStatisticCard(host, xPos, yPos, width, height)
 				ZIndex = 15,
 			}, card)
 			corner(tile, 16)
-			local tStroke = stroke(tile, C.border, 1.1, 0.24)
+			local tStroke = nil -- Borderless stat tile.
 			local tSc = create("UIScale", { Scale = 1 }, tile)
 			self._statTileStrokes[i] = tStroke
 			self._statTileBgs[i] = tile
@@ -8719,7 +8719,7 @@ function Window:_renderCreditsContent(skipAnim)
 				ColorSequenceKeypoint.new(0, C.cardTop),
 				ColorSequenceKeypoint.new(1, C.cardBot),
 			})
-			local cStroke = stroke(card, C.borderSoft, 1, 0.30)
+			local cStroke = stroke(card, C.borderSoft, 1, 1)
 			local cSc = create("UIScale", { Scale = 1 }, card)
 			table.insert(self._creditStaggerCards, { obj = card, scale = cSc })
 
@@ -8826,12 +8826,12 @@ function Window:_renderCreditsContent(skipAnim)
 				Util.playSound("hover")
 				tween(copyBtn, T.Fast, { BackgroundColor3 = C.cardHover })
 				tween(cpSt, T.Fast, { Color = tone, Transparency = 0.15 })
-				tween(cStroke, T.Fast, { Color = tone, Transparency = 0.25 })
+				tween(cStroke, T.Fast, { Color = tone, Transparency = 1 })
 			end)
 			copyBtn.MouseLeave:Connect(function()
 				tween(copyBtn, T.Fast, { BackgroundColor3 = C.searchBg })
 				tween(cpSt, T.Fast, { Color = C.border, Transparency = 0.45 })
-				tween(cStroke, T.Fast, { Color = C.borderSoft, Transparency = 0.30 })
+				tween(cStroke, T.Fast, { Color = C.borderSoft, Transparency = 1 })
 			end)
 			copyBtn.MouseButton1Click:Connect(function()
 				Util.playSound("click")
@@ -8877,10 +8877,9 @@ function Window:_renderCreditsContent(skipAnim)
 			Text = "",
 			BorderSizePixel = 0,
 			ZIndex = 6,
-		}, socGrid)
-		corner(sBtn, 16)
-		local sSt = stroke(sBtn, C.borderSoft, 1, 0.35)
-		local sSc = create("UIScale", { Scale = 1 }, sBtn)
+			}, socGrid)
+			corner(sBtn, 16)
+			local sSc = create("UIScale", { Scale = 1 }, sBtn)
 		table.insert(self._creditStaggerCards, { obj = sBtn, scale = sSc })
 
 		local icBox = create("Frame", {
@@ -9172,11 +9171,10 @@ function Window:_makeToggleRow(parent, order, title, desc, initial, onToggle)
 		BackgroundColor3 = C.cardInner,
 		BorderSizePixel = 0,
 		ZIndex = 7,
-	}, parent)
-	corner(row, 12)
-	stroke(row, C.borderSoft, 1, 0.45)
+		}, parent)
+		corner(row, 12)
 
-	label({
+		label({
 		Position = UDim2.fromOffset(12, desc and 6 or 11),
 		Size = UDim2.new(1, -76, 0, 16),
 		Text = title,
@@ -9415,7 +9413,7 @@ function Window:_renderSettingsTab(tabId, skipAnim)
 					ColorSequenceKeypoint.new(0.6, p.cardTop),
 					ColorSequenceKeypoint.new(1, p.cardBot),
 				})
-				local cSt = stroke(card, active and p.coral or p.shellStroke, active and 1.8 or 1, active and 0.05 or 0.42)
+				local cSt = stroke(card, active and p.coral or p.shellStroke, active and 1.8 or 1, 1)
 				local cSc = create("UIScale", { Scale = 1 }, card)
 				table.insert(self._settingsStaggerCards, { obj = card, scale = cSc })
 
@@ -9519,11 +9517,11 @@ function Window:_renderSettingsTab(tabId, skipAnim)
 				card.MouseEnter:Connect(function()
 					Util.playSound("hover")
 					tween(cSc, T.Fast, { Scale = 1.018 })
-					tween(cSt, T.Fast, { Color = p.coralSoft, Transparency = 0.08 })
+					tween(cSt, T.Fast, { Color = p.coralSoft, Transparency = 1 })
 				end)
 				card.MouseLeave:Connect(function()
 					tween(cSc, T.Fast, { Scale = 1 })
-					tween(cSt, T.Fast, { Color = active and p.coral or p.shellStroke, Transparency = active and 0.05 or 0.42 })
+					tween(cSt, T.Fast, { Color = active and p.coral or p.shellStroke, Transparency = 1 })
 				end)
 				card.MouseButton1Click:Connect(function()
 					Util.playSound("click")
@@ -14182,7 +14180,7 @@ local function createRow(sec, name, desc, reserveRight, iconName, heightOverride
 		ZIndex = 6,
 	}, sec.Body)
 	corner(row, 13)
-	local rowStroke = stroke(row, C.borderSoft, 1, 0.25)
+	local rowStroke = stroke(row, C.borderSoft, 1, 1)
 
 	local hit = create("TextButton", {
 		Name = "Hit",
@@ -14235,11 +14233,11 @@ local function createRow(sec, name, desc, reserveRight, iconName, heightOverride
 
 	hit.MouseEnter:Connect(function()
 		tween(row, T.Fast, { BackgroundColor3 = C.cardHover })
-		tween(rowStroke, T.Fast, { Color = C.border, Transparency = 0 })
+		tween(rowStroke, T.Fast, { Color = C.border, Transparency = 1 })
 	end)
 	hit.MouseLeave:Connect(function()
 		tween(row, T.Fast, { BackgroundColor3 = C.cardInner })
-		tween(rowStroke, T.Fast, { Color = C.borderSoft, Transparency = 0.25 })
+		tween(rowStroke, T.Fast, { Color = C.borderSoft, Transparency = 1 })
 	end)
 
 	return row, hit, titleLbl, descLbl, rowStroke

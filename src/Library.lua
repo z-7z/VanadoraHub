@@ -5247,7 +5247,7 @@ function Window:_buildStatisticCard(host, xPos, yPos, width, height)
 				ZIndex = 15,
 			}, card)
 			corner(tile, 16)
-			local tStroke = stroke(tile, C.border, 1.1, 0.24)
+			local tStroke = nil -- Borderless stat tile.
 			local tSc = create("UIScale", { Scale = 1 }, tile)
 			self._statTileStrokes[i] = tStroke
 			self._statTileBgs[i] = tile
@@ -8796,10 +8796,9 @@ function Window:_renderCreditsContent(skipAnim)
 			Text = "",
 			BorderSizePixel = 0,
 			ZIndex = 6,
-		}, socGrid)
-		corner(sBtn, 16)
-		local sSt = stroke(sBtn, C.borderSoft, 1, 0.35)
-		local sSc = create("UIScale", { Scale = 1 }, sBtn)
+			}, socGrid)
+			corner(sBtn, 16)
+			local sSc = create("UIScale", { Scale = 1 }, sBtn)
 		table.insert(self._creditStaggerCards, { obj = sBtn, scale = sSc })
 
 		local icBox = create("Frame", {
@@ -9091,11 +9090,10 @@ function Window:_makeToggleRow(parent, order, title, desc, initial, onToggle)
 		BackgroundColor3 = C.cardInner,
 		BorderSizePixel = 0,
 		ZIndex = 7,
-	}, parent)
-	corner(row, 12)
-	stroke(row, C.borderSoft, 1, 0.45)
+		}, parent)
+		corner(row, 12)
 
-	label({
+		label({
 		Position = UDim2.fromOffset(12, desc and 6 or 11),
 		Size = UDim2.new(1, -76, 0, 16),
 		Text = title,
