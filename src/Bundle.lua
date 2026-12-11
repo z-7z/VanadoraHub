@@ -3817,45 +3817,6 @@ function Window:_buildHomeDashboard()
 		Visible = self._showBrandCard,
 		ZIndex = 8,
 	}, host)
-	local shuffleHdr = create("TextButton", {
-		Name = "ShuffleAllBtn",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromOffset(leftW, 228),
-		Size = UDim2.fromOffset(92, 20),
-		BackgroundTransparency = 1,
-		Visible = false,
-		Text = "",
-		ZIndex = 8,
-	}, host)
-	self._shuffleHdrBtn = shuffleHdr
-	local shIcon = Icons.create(shuffleHdr, "refresh", 11, C.textMuted, UDim2.new(0, 10, 0.5, 0), 9)
-	local shTxt = label({
-		Position = UDim2.fromOffset(20, 0),
-		Size = UDim2.new(1, -20, 1, 0),
-		Text = "Random Art",
-		TextSize = 10.5,
-		Font = F.Medium,
-		TextColor3 = C.textSoft,
-		TextXAlignment = Enum.TextXAlignment.Right,
-		ZIndex = 9,
-	}, shuffleHdr)
-	shuffleHdr.MouseEnter:Connect(function()
-		tween(shTxt, T.Fast, { TextColor3 = C.cream })
-		if self._animations and shIcon and shIcon.holder then
-			tween(shIcon.holder, T.Spring, { Rotation = shIcon.holder.Rotation + 180 })
-		end
-	end)
-	shuffleHdr.MouseLeave:Connect(function()
-		tween(shTxt, T.Fast, { TextColor3 = C.textSoft })
-	end)
-	shuffleHdr.MouseButton1Click:Connect(function()
-		Util.playSound("click")
-		if self._animations and shIcon and shIcon.holder then
-			tween(shIcon.holder, T.Silk, { Rotation = shIcon.holder.Rotation + 360 })
-		end
-		self:ShuffleAnime()
-	end)
-
 	self._cardsArea = create("Frame", {
 		Name = "BrandCardSlot",
 		Position = UDim2.fromOffset(0, 256),
