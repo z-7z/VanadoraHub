@@ -5090,6 +5090,52 @@ function Window:AddPage(cfg)
 		}, frame)
 	end
 
+	local pageIdentity = create("Frame", {
+		Name = "PageIdentity",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -2, 0, 0),
+		Size = UDim2.fromOffset(128, 34),
+		BackgroundColor3 = C.cardInner,
+		BackgroundTransparency = 0.18,
+		BorderSizePixel = 0,
+		ZIndex = 7,
+	}, frame)
+	corner(pageIdentity, 999)
+	gradient(pageIdentity, 0, {
+		ColorSequenceKeypoint.new(0, C.cardTop),
+		ColorSequenceKeypoint.new(1, C.cardInner),
+	})
+	Util.addFeatheredGlow(pageIdentity, "PageIdentityGlow", UDim2.fromScale(0.12, 0.5), 60, 46, C.coral, 3, 0.985, 0.9, 6)
+	local pageIcon = create("Frame", {
+		Position = UDim2.fromOffset(5, 5),
+		Size = UDim2.fromOffset(24, 24),
+		BackgroundColor3 = C.coral,
+		BackgroundTransparency = 0.12,
+		BorderSizePixel = 0,
+		ZIndex = 8,
+	}, pageIdentity)
+	corner(pageIcon, 999)
+	Icons.create(pageIcon, cfg.Icon or "gamepad", 12, C.white, UDim2.fromScale(0.5, 0.5), 9)
+	label({
+		Position = UDim2.fromOffset(36, 4),
+		Size = UDim2.new(1, -42, 0, 12),
+		Text = "ACTIVE MODULE",
+		TextSize = 8,
+		Font = F.Bold,
+		TextColor3 = C.coralSoft,
+		ZIndex = 8,
+	}, pageIdentity)
+	label({
+		Position = UDim2.fromOffset(36, 16),
+		Size = UDim2.new(1, -42, 0, 12),
+		Text = "READY · " .. string.upper(tostring(id)),
+		TextSize = 8.5,
+		Font = F.Medium,
+		TextColor3 = C.textMuted,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		ZIndex = 8,
+	}, pageIdentity)
+
 	local pageAccent = create("Frame", {
 		Name = "PageAccent",
 		Position = UDim2.fromOffset(2, cfg.Subtitle and 46 or 32),
