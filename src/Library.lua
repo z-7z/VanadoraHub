@@ -4436,10 +4436,21 @@ ZIndex = 14,
 corner(liveDot, 999)
 
 local cells = {
-{ key = "FPS", value = "--", x = 16, w = 104, color = C.coral },
-{ key = "PING", value = "--", x = 132, w = 104, color = C.cream },
-{ key = "MEMORY", value = "--", x = 248, w = math.max(104, width - 264), color = C.violetSoft },
+{ key = "FPS", value = "--", x = 16, w = 112, color = C.coral },
+{ key = "PING", value = "--", x = 154, w = 112, color = C.cream },
+{ key = "MEMORY", value = "--", x = 292, w = math.max(104, width - 308), color = C.violetSoft },
 }
+for _, x in ipairs({ 140, 278 }) do
+local divider = create("Frame", {
+Position = UDim2.fromOffset(x, 38),
+Size = UDim2.fromOffset(1, 36),
+BackgroundColor3 = C.borderSoft or C.border,
+BackgroundTransparency = 0.25,
+BorderSizePixel = 0,
+ZIndex = 13,
+}, panel)
+corner(divider, 999)
+end
 local valueLabels = {}
 for i, item in ipairs(cells) do
 local cell = create("Frame", {
