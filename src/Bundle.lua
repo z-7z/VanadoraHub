@@ -411,6 +411,7 @@ local DEFAULT_HERO_SLIDES = {
 }
 
 local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_theme.png?v=1"
+local MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT = 1040, 652
 
 local DEFAULT_BRAND_CARD = {
 	SectionTitle = "Hub Overview",
@@ -531,7 +532,7 @@ function VanadoraHub:CreateWindow(config)
 	self.ToggleKey = config.ToggleKey or Enum.KeyCode.RightShift
 	local rawSz = config.Size
 	if typeof(rawSz) == "Vector2" then
-		self.Size = Vector2.new(math.clamp(math.floor(rawSz.X), 860, 1360), math.clamp(math.floor(rawSz.Y), 540, 820))
+		self.Size = Vector2.new(math.clamp(math.floor(rawSz.X), MIN_WINDOW_WIDTH, 1360), math.clamp(math.floor(rawSz.Y), MIN_WINDOW_HEIGHT, 820))
 	else
 		self.Size = Vector2.new(1040, 652)
 	end
@@ -4141,7 +4142,7 @@ function Window:_renderBrandCard()
 			BorderSizePixel = 0,
 			Image = "",
 			ImageColor3 = C.white,
-			ScaleType = Enum.ScaleType.Fit,
+			ScaleType = Enum.ScaleType.Crop,
 			ZIndex = 12,
 		}, card)
 		gradient(overviewImage, 0, {
@@ -8034,8 +8035,8 @@ function Window:SetScale(scale)
 end
 
 function Window:SetWindowSize(w, h, instant)
-	local nw = math.clamp(math.floor(tonumber(w) or self.Size.X), 860, 1360)
-	local nh = math.clamp(math.floor(tonumber(h) or self.Size.Y), 540, 820)
+	local nw = math.clamp(math.floor(tonumber(w) or self.Size.X), MIN_WINDOW_WIDTH, 1360)
+	local nh = math.clamp(math.floor(tonumber(h) or self.Size.Y), MIN_WINDOW_HEIGHT, 820)
 	self.Size = Vector2.new(nw, nh)
 	local cw = nw - 196
 	local ch = nh - 86
