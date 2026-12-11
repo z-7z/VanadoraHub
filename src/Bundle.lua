@@ -268,6 +268,12 @@ function Page:AddSection(cfg)
 		ColorSequenceKeypoint.new(1, C.cardBot),
 	})
 	-- Borderless section card.
+	card.MouseEnter:Connect(function()
+		if self.Window._animations then tween(secSc, T.Fast, { Scale = 1.008 }) end
+	end)
+	card.MouseLeave:Connect(function()
+		tween(secSc, T.Fast, { Scale = 1 })
+	end)
 
 	Util.padding(card, 13, 13, 13, 13)
 	create("UIListLayout", {
@@ -8385,6 +8391,13 @@ function Window:_renderCreditsContent(skipAnim)
 			ZIndex = 8,
 		}, fHolder)
 		corner(fb, 999)
+		local fbSc = create("UIScale", { Scale = 1 }, fb)
+		fb.MouseEnter:Connect(function()
+			if flt.id ~= self._creditsFilter then tween(fbSc, T.Fast, { Scale = 1.04 }) end
+		end)
+		fb.MouseLeave:Connect(function()
+			tween(fbSc, T.Fast, { Scale = 1 })
+		end)
 		fb.MouseButton1Click:Connect(function()
 			Util.playSound("click")
 			self._creditsFilter = flt.id
@@ -8589,6 +8602,7 @@ function Window:_renderCreditsContent(skipAnim)
 			ZIndex = 6,
 			}, socGrid)
 			corner(sBtn, 16)
+			local sSt = stroke(sBtn, C.borderSoft, 1, 0.35)
 			local sSc = create("UIScale", { Scale = 1 }, sBtn)
 		table.insert(self._creditStaggerCards, { obj = sBtn, scale = sSc })
 
@@ -8772,8 +8786,20 @@ function Window:_buildSettingsPage()
 			TextColor3 = st.id == "themes" and C.white or C.textMuted,
 			ZIndex = 10,
 		}, tb)
+		local tbSc = create("UIScale", { Scale = 1 }, tb)
+		tb.MouseEnter:Connect(function()
+			if st.id ~= self._settingsTab then
+				tween(tbSc, T.Fast, { Scale = 1.035 })
+				tween(tl, T.Fast, { TextColor3 = C.textSoft })
+			end
+		end)
+		tb.MouseLeave:Connect(function()
+			tween(tbSc, T.Fast, { Scale = 1 })
+			if st.id ~= self._settingsTab then tween(tl, T.Fast, { TextColor3 = C.textMuted }) end
+		end)
 		tb.MouseButton1Click:Connect(function()
 			Util.playSound("click")
+			tween(tbSc, T.Press, { Scale = 0.96 })
 			self:_renderSettingsTab(st.id, false)
 		end)
 		self._settingsTabBtns[st.id] = { btn = tb, icon = ic, lbl = tl, x = xPos, w = st.w }
