@@ -5169,9 +5169,17 @@ function Window:AddPage(cfg)
 		Position = UDim2.fromOffset(0, 0),
 		Size = UDim2.new(0.5, -8, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
+		BackgroundColor3 = C.cardInner,
+		BackgroundTransparency = 0.86,
+		BorderSizePixel = 0,
 		ZIndex = 5,
 	}, scroller)
+	corner(leftCol, 18)
+	gradient(leftCol, 90, {
+		ColorSequenceKeypoint.new(0, C.coral:Lerp(C.cardInner, 0.82)),
+		ColorSequenceKeypoint.new(0.48, C.cardTop),
+		ColorSequenceKeypoint.new(1, C.violet:Lerp(C.cardInner, 0.86)),
+	})
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
 		Padding = UDim.new(0, 12),
@@ -5183,9 +5191,17 @@ function Window:AddPage(cfg)
 		Position = UDim2.new(0.5, 8, 0, 0),
 		Size = UDim2.new(0.5, -8, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
+		BackgroundColor3 = C.cardInner,
+		BackgroundTransparency = 0.86,
+		BorderSizePixel = 0,
 		ZIndex = 5,
 	}, scroller)
+	corner(rightCol, 18)
+	gradient(rightCol, 90, {
+		ColorSequenceKeypoint.new(0, C.violet:Lerp(C.cardInner, 0.82)),
+		ColorSequenceKeypoint.new(0.52, C.cardTop),
+		ColorSequenceKeypoint.new(1, C.coral:Lerp(C.cardInner, 0.86)),
+	})
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
 		Padding = UDim.new(0, 12),
