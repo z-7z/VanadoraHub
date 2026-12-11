@@ -274,7 +274,6 @@ function Page:AddSection(cfg)
 		ColorSequenceKeypoint.new(1, C.violet),
 	})
 	corner(sectionAccent, 999)
-MARKER
 	card.MouseEnter:Connect(function()
 		if self.Window._animations then tween(secSc, T.Fast, { Scale = 1.008 }) end
 		tween(sectionAccent, T.Fast, { BackgroundTransparency = 0.08 })
