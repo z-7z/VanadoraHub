@@ -8,6 +8,16 @@ local function withCacheBust(url)
 	return url
 end
 
+local function isBundleSource(value)
+	if type(value) ~= "string" or #value <= 200 then
+		return false
+	end
+	local head = string.lower(string.sub(value, 1, 256))
+	return not string.find(head, "404", 1, true)
+		and not string.find(head, "not found", 1, true)
+		and not string.find(head, "<!doctype", 1, true)
+end
+
 local function loadVanadoraHub()
 	if script and script.Parent then
 		local sibling = script.Parent:FindFirstChild("Library")
@@ -21,17 +31,19 @@ local function loadVanadoraHub()
 	local ok, res = pcall(function()
 		return game:HttpGet(fetchUrl, true)
 	end)
-	if ok and type(res) == "string" and #res > 200 then
+	if ok and isBundleSource(res) then
 		source = res
 	elseif type(request) == "function" or type(http_request) == "function" then
 		local req = request or http_request
 		local rOk, rData = pcall(req, { Url = fetchUrl, Method = "GET" })
-		if rOk and type(rData) == "table" and type(rData.Body) == "string" then
+		if rOk and type(rData) == "table"
+			and (rData.StatusCode == nil or rData.StatusCode == 200)
+			and isBundleSource(rData.Body) then
 			source = rData.Body
 		end
 	end
 
-	assert(source, "VanadoraHub: Failed to download Bundle.lua from GitHub.")
+	assert(source, "VanadoraHub: Failed to download Bundle.lua (HTTP error or 404). URL: " .. fetchUrl)
 	local chunk, err = loadstring(source, "VanadoraHub")
 	assert(chunk, "VanadoraHub: Compile error - " .. tostring(err))
 	return chunk()
