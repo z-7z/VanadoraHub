@@ -400,7 +400,7 @@ local DEFAULT_HERO_SLIDES = {
 -- release you just downloaded, the executor served a cached copy.
 local BUILD_STAMP = "2026-12-08.b"
 
-local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1"
+local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_theme.png?v=1"
 
 local DEFAULT_BRAND_CARD = {
 	SectionTitle = "Hub Overview",
@@ -409,7 +409,7 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "All-in-one Roblox automation suite with auto game detection, live server & global chat, and saved configs.",
 	Character = "miyabi",
-	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1",
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_theme.png?v=1",
 	ImageOnly = true,
 	UseWordmark = true,
 	WordmarkUrl = nil,
@@ -4070,9 +4070,15 @@ function Window:_renderBrandCard()
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Image = "",
-			ScaleType = Enum.ScaleType.Crop,
+			ImageColor3 = C.white,
+			ScaleType = Enum.ScaleType.Fit,
 			ZIndex = 12,
 		}, card)
+		gradient(overviewImage, 0, {
+			ColorSequenceKeypoint.new(0, C.coralSoft),
+			ColorSequenceKeypoint.new(0.48, C.cream),
+			ColorSequenceKeypoint.new(1, C.violet),
+		})
 		Util.resolveImageAsync(bc.Image, function(resolved)
 			if resolved and resolved ~= "" and overviewImage.Parent then
 				overviewImage.Image = resolved
@@ -7680,6 +7686,9 @@ function Window:SetTheme(nameOrTable, opts)
 				end
 			end
 		end
+	end
+	if not doSync and self._cardsArea and self._showBrandCard then
+		self:_renderBrandCard()
 	end
 
 	if self._creditsBody and self._renderCreditsContent then
