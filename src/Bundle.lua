@@ -5591,11 +5591,20 @@ function Window:SelectPage(id)
 		if nb.icon.setTransparency then
 			nb.icon.setTransparency(active and 0 or 0.22, T.Fast)
 		end
-		if active and self._navIndicator and nb.btn then
-			railHit = true
-			self._navIndicator.Visible = true
-			local navHolderY = self._navHolder and self._navHolder.Position.Y.Offset or 82
-			local targetY = navHolderY + nb.btn.Position.Y.Offset
+			if active and self._navIndicator and nb.btn then
+				railHit = true
+				self._navIndicator.Visible = true
+				-- The buttons are positioned by UIListLayout, so Position is not a
+				-- reliable coordinate to use across different parents. Convert the
+				-- button's absolute centre into LeftRail-local coordinates instead.
+				local rail = self._leftRail
+				local targetY
+				if rail and nb.btn.AbsoluteSize.Y > 0 and rail.AbsoluteSize.Y > 0 then
+					targetY = (nb.btn.AbsolutePosition.Y - rail.AbsolutePosition.Y) + (nb.btn.AbsoluteSize.Y * 0.5)
+				else
+					local navHolderY = self._navHolder and self._navHolder.Position.Y.Offset or 82
+					targetY = navHolderY + nb.btn.Position.Y.Offset + (nb.btn.Size.Y.Offset * 0.5)
+				end
 			if self._animations and prev and prev ~= target then
 				tween(self._navIndicator, T.Snap, { Position = UDim2.fromOffset(3, targetY), Size = UDim2.fromOffset(3.5, 29) })
 				local delayS = 0.13 / math.max(0.4, self._animSpeed or 1)
