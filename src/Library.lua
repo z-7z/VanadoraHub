@@ -384,13 +384,11 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "All-in-one Roblox automation suite with auto game detection, live server & global chat, and saved configs.",
 	Character = "miyabi",
-	-- Use the repository-hosted Vanadora mark instead of a random anime render.
-	Image = AnimeArt.LogoUrl,
 	UseWordmark = true,
 	WordmarkUrl = nil,
 	PrimaryLabel = "Load Script",
 	SecondaryLabel = "Shuffle",
-	ShowShuffle = false,
+	ShowShuffle = true,
 	Callback = nil,
 }
 
@@ -4112,7 +4110,7 @@ function Window:_renderBrandCard()
 		ColorSequenceKeypoint.new(1, C.violet),
 	})
 
-	-- Keep the left side as a clean brand lockup when a custom mark is supplied.
+	-- Keep a subtle visual stage behind the anime artwork.
 	local logoPanel = create("Frame", {
 		Name = "BrandLogoPanel",
 		Position = UDim2.fromOffset(14, 14),
@@ -4203,7 +4201,7 @@ function Window:_renderBrandCard()
 		ZIndex = 18,
 	}, badgePill)
 
-	local charName = bc.Image and "Vanadora mark" or tostring((artData and artData.name) or "Anime Render")
+	local charName = tostring((artData and artData.name) or "Anime Render")
 	local charChipW = math.clamp(#charName * 5.2 + 20, 68, 118)
 	local charChip = create("Frame", {
 		AnchorPoint = Vector2.new(1, 0),
