@@ -3823,7 +3823,7 @@ function Window:_buildHomeDashboard()
 		Position = UDim2.fromOffset(leftW, 228),
 		Size = UDim2.fromOffset(92, 20),
 		BackgroundTransparency = 1,
-		Visible = self._showBrandCard,
+		Visible = false,
 		Text = "",
 		ZIndex = 8,
 	}, host)
