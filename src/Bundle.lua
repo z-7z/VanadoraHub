@@ -410,7 +410,7 @@ local DEFAULT_HERO_SLIDES = {
 	},
 }
 
-local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2"
+local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1"
 
 local DEFAULT_BRAND_CARD = {
 	SectionTitle = "Hub Overview",
@@ -419,7 +419,7 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "Roblox UI library: pages, widgets, notifications, saved configs, themes and chat plumbing for your own script.",
 	Character = "miyabi",
-	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2",
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1",
 	ImageOnly = true,
 	UseWordmark = true,
 	WordmarkUrl = nil,

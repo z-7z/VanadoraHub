@@ -400,7 +400,7 @@ local DEFAULT_HERO_SLIDES = {
 -- release you just downloaded, the executor served a cached copy.
 local BUILD_STAMP = "2026-12-08.b"
 
-local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2"
+local HUB_OVERVIEW_IMAGE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1"
 
 local DEFAULT_BRAND_CARD = {
 	SectionTitle = "Hub Overview",
@@ -409,7 +409,7 @@ local DEFAULT_BRAND_CARD = {
 	Title = "VanadoraHub",
 	Subtitle = "All-in-one Roblox automation suite with auto game detection, live server & global chat, and saved configs.",
 	Character = "miyabi",
-	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/file_00000000e76c81fa8415f1610240ebe6.png?v=2",
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_overview_transparent.png?v=1",
 	ImageOnly = true,
 	UseWordmark = true,
 	WordmarkUrl = nil,
