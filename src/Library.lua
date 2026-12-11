@@ -431,13 +431,13 @@ local DEFAULT_STATS = {
 local DEFAULT_LAST_LOADED = {
 	Code = "VH",
 	SubCode = "HUB",
-	Thumb = "burnice",
-	Title = "Scanning\u{2026}",
-	Tag = "Detecting game",
-	Status = "Scanning",
-	TimeText = "\u{2014}",
-	SizeText = "\u{2014}",
-	Progress = 0.05,
+	Image = "https://raw.githubusercontent.com/z-7z/VanadoraHub/main/assets/vanadora_logo.png?v=16",
+	Title = "VanadoraHub Community",
+	Tag = "Live chat",
+	Status = "Online",
+	TimeText = "Always on",
+	SizeText = "Chat & themes",
+	Progress = 0.82,
 }
 
 function VanadoraHub:CreateWindow(config)
@@ -661,6 +661,7 @@ function VanadoraHub:CreateWindow(config)
 		end
 	end
 	self._lastLoaded = llCopy
+	self._communityCard = true
 	self._lastPlaying = llCopy.Playing == true
 	self._onQuickAdd = config.OnQuickAdd
 	self._onCartClick = config.OnCartClick
@@ -1289,7 +1290,21 @@ local function makeHeadshotAvatar(parent, userId, px, zBase, fallbackIdx, imageO
 			ZIndex = zBase + 1,
 		}, holder)
 		corner(img, 999)
-		Util.applyImage(img, imgUrl, false, 0)
+		if imageOverride then
+			Util.applyImage(img, imgUrl, false, 0)
+		else
+			task.spawn(function()
+				local ok, content = pcall(function()
+					local ready, thumb = Players:GetUserThumbnailAsync(tonumber(userId), Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+					return ready and thumb or nil
+				end)
+				if ok and type(content) == "string" and content ~= "" and img.Parent then
+					img.Image = content
+				elseif img.Parent then
+					AnimeArt.Avatar(holder, fallbackIdx or 1, px, zBase + 1)
+				end
+			end)
+		end
 		return holder
 	end
 	return AnimeArt.Avatar(parent, fallbackIdx or 1, px, zBase)
@@ -3771,7 +3786,7 @@ function Window:_buildHomeDashboard()
 	self._lastHdrLbl = label({
 		Position = UDim2.fromOffset(2, lastHdrY),
 		Size = UDim2.fromOffset(180, 20),
-		Text = "Active Session",
+		Text = "Community Pulse",
 		TextSize = 14.5,
 		Font = F.Bold,
 		TextColor3 = C.text,
@@ -3789,6 +3804,7 @@ function Window:_buildHomeDashboard()
 		Font = F.Bold,
 		TextColor3 = C.cream,
 		BorderSizePixel = 0,
+		Visible = false,
 		ZIndex = 8,
 	}, host)
 	corner(copyIdBtn, 999)
@@ -4413,7 +4429,7 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	local C = self.Colors
 	local data = self._lastLoaded
 	local strip = create("Frame", {
-		Name = "ActiveSessionCard",
+		Name = "CommunityPulseCard",
 		Position = UDim2.fromOffset(0, yPos),
 		Size = UDim2.fromOffset(width, 88),
 		BackgroundColor3 = C.white,
@@ -4712,6 +4728,40 @@ function Window:_buildLastLoadedCard(host, width, yPos)
 	local playBtn, pIcon = makeActionBtn("LastPlay", 82, C.coral, C.coralSoft, C.cream, self._lastPlaying and "pause" or "play", C.white, 12, self._lastPlaying and 0.5 or 0.54)
 	local reloadBtn = makeActionBtn("LastReload", 47, C.searchBg, C.cardHover:Lerp(C.cream, 0.14), C.cream, "refresh", C.cream, 12, 0.5)
 	local stopBtn = makeActionBtn("LastStop", 12, C.tagBg, Color3.fromHex("#DC2626"), C.coralSoft, "close", C.white, 11, 0.5)
+	playBtn.Visible = false
+	reloadBtn.Visible = false
+	stopBtn.Visible = false
+	local communityBtn = create("TextButton", {
+		Name = "OpenCommunityChat",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -14, 0.5, 0),
+		Size = UDim2.fromOffset(104, 30),
+		BackgroundColor3 = C.coral,
+		AutoButtonColor = false,
+		Text = "",
+		BorderSizePixel = 0,
+		ZIndex = 16,
+	}, strip)
+	corner(communityBtn, 999)
+	gradient(communityBtn, 95, {
+		ColorSequenceKeypoint.new(0, C.coralSoft),
+		ColorSequenceKeypoint.new(1, C.coralDeep),
+	})
+	Icons.create(communityBtn, "chat", 12, C.white, UDim2.new(0, 19, 0.5, 0), 17)
+	label({
+		Position = UDim2.fromOffset(31, 0),
+		Size = UDim2.new(1, -36, 1, 0),
+		Text = "Open Chat",
+		TextSize = 9.5,
+		Font = F.Bold,
+		TextColor3 = C.white,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		ZIndex = 17,
+	}, communityBtn)
+	communityBtn.MouseButton1Click:Connect(function()
+		Util.playSound("click")
+		self:OpenChat(nil, "server")
+	end)
 
 	local function syncLastVisuals(statusText)
 		local p = math.clamp(tonumber(self._lastLoaded.Progress) or 0, 0, 1)
@@ -5619,19 +5669,19 @@ function Window:SetLastLoaded(patch)
 	if patch.Playing ~= nil then
 		self._lastPlaying = patch.Playing == true
 	end
-	if self._lastTitle and patch.Title then
+	if not self._communityCard and self._lastTitle and patch.Title then
 		self._lastTitle.Text = tostring(patch.Title)
 	end
-	if self._lastTagLbl and patch.Tag then
+	if not self._communityCard and self._lastTagLbl and patch.Tag then
 		self._lastTagLbl.Text = tostring(patch.Tag)
 		self._lastTagPill.Size = UDim2.fromOffset(math.clamp(#self._lastTagLbl.Text * 5.3 + 16, 62, 118), 17)
 	end
-	if self._lastSizeLbl and (patch.SizeText ~= nil or patch.TimeText ~= nil) then
+	if not self._communityCard and self._lastSizeLbl and (patch.SizeText ~= nil or patch.TimeText ~= nil) then
 		local sz = tostring(self._lastLoaded.SizeText or "265KB / 1.2MB")
 		local tm = tostring(self._lastLoaded.TimeText or "1h 23m")
 		self._lastSizeLbl.Text = sz .. "  ·  " .. tm
 	end
-	if self._renderLastThumb and (patch.Thumb ~= nil or patch.Image ~= nil or patch.ShowCode ~= nil or patch.Code ~= nil or patch.SubCode ~= nil) then
+	if not self._communityCard and self._renderLastThumb and (patch.Thumb ~= nil or patch.Image ~= nil or patch.ShowCode ~= nil or patch.Code ~= nil or patch.SubCode ~= nil) then
 		self._renderLastThumb()
 	end
 	if self._syncLastVisuals then
