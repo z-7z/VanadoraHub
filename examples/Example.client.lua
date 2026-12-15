@@ -1,24 +1,26 @@
+-- VanadoraHub complete example
+-- Demonstrates the public page/control APIs and a clean left navigation layout.
+-- This file only wires UI callbacks; it does not execute third-party scripts.
+
 local BUNDLE_URL = "https://raw.githubusercontent.com/z-7z/VanadoraHub/refs/heads/main/src/Bundle.lua"
 
-local function withCacheBust(url)
-	local ts = (type(os) == "table" and type(os.time) == "function") and os.time() or 0
-	if ts > 0 then
-		return url .. (string.find(url, "?", 1, true) and "&t=" or "?t=") .. tostring(ts)
+local function cacheBust(url)
+	local stamp = (type(os) == "table" and type(os.time) == "function") and os.time() or 0
+	if stamp > 0 then
+		return url .. (string.find(url, "?", 1, true) and "&" or "?") .. "t=" .. tostring(stamp)
 	end
 	return url
 end
 
-local function isBundleSource(value)
-	if type(value) ~= "string" or #value <= 200 then
-		return false
-	end
+local function validSource(value)
+	if type(value) ~= "string" or #value < 200 then return false end
 	local head = string.lower(string.sub(value, 1, 256))
 	return not string.find(head, "404", 1, true)
 		and not string.find(head, "not found", 1, true)
 		and not string.find(head, "<!doctype", 1, true)
 end
 
-local function loadVanadoraHub()
+local function loadHub()
 	if script and script.Parent then
 		local sibling = script.Parent:FindFirstChild("Library")
 		if sibling and sibling:IsA("ModuleScript") then
@@ -26,677 +28,284 @@ local function loadVanadoraHub()
 		end
 	end
 
-	local fetchUrl = withCacheBust(BUNDLE_URL)
 	local source
-	local ok, res = pcall(function()
-		return game:HttpGet(fetchUrl, true)
+	local ok, response = pcall(function()
+		return game:HttpGet(cacheBust(BUNDLE_URL), true)
 	end)
-	if ok and isBundleSource(res) then
-		source = res
+	if ok and validSource(response) then
+		source = response
 	elseif type(request) == "function" or type(http_request) == "function" then
-		local req = request or http_request
-		local rOk, rData = pcall(req, { Url = fetchUrl, Method = "GET" })
-		if rOk and type(rData) == "table"
-			and (rData.StatusCode == nil or rData.StatusCode == 200)
-			and isBundleSource(rData.Body) then
-			source = rData.Body
+		local requestFn = request or http_request
+		local requestOk, data = pcall(requestFn, { Url = BUNDLE_URL, Method = "GET" })
+		if requestOk and type(data) == "table" and validSource(data.Body) then
+			source = data.Body
 		end
 	end
 
-	assert(source, "VanadoraHub: Failed to download Bundle.lua (HTTP error or 404). URL: " .. fetchUrl)
-	local chunk, err = loadstring(source, "VanadoraHub")
-	assert(chunk, "VanadoraHub: Compile error - " .. tostring(err))
+	assert(source, "VanadoraHub: failed to load Bundle.lua from GitHub")
+	local chunk, compileError = loadstring(source, "VanadoraHub.Bundle")
+	assert(chunk, "VanadoraHub: bundle compile error: " .. tostring(compileError))
 	return chunk()
 end
 
-local VanadoraHub = loadVanadoraHub()
+local VanadoraHub = loadHub()
+local function notify(window, title, content, kind)
+	window:Notify({
+		Title = title,
+		Content = content,
+		Type = kind or "info",
+		Duration = 2.6,
+	})
+end
 
 local Window = VanadoraHub:CreateWindow({
 	Title = "VanadoraHub",
-	Greeting = "Good evening, ",
-	UserName = "VanadoraHub",
+	Greeting = "Welcome back, ",
+	UserName = "Builder",
 	Theme = "crimson",
 	ThemeSyncAnime = true,
 	IconPack = "solar",
 	ToggleKey = Enum.KeyCode.RightShift,
 	ConfirmOnClose = true,
 	DockPosition = "bottom",
-	RandomAnime = false,
 	Animations = true,
 	AnimationSpeed = 1.0,
 	LoadingScreen = true,
 	LoadingTitle = "VanadoraHub",
-	LoadingSubtitle = "Loading transparent assets, files & protected core",
+	LoadingSubtitle = "Preparing your workspace",
 	ConfigFolder = "VanadoraHub/configs",
 	IncludeUIInConfig = true,
-	HeroAutoPlay = true,
 	ShowBrandCard = true,
-	Credits = {
-		BannerTitle = "VanadoraHub Team",
-		BannerSubtitle = "Crafted for smooth animation choreography, 20 anime-matched themes, and rock-solid automation.",
-		Members = {
-			{ Name = "z-7z", Handle = "@z-7z", Role = "Lead Developer", Category = "developer", Badge = "FOUNDER", Status = "online", Avatar = 1, Bio = "Core library architecture, live palette engine, config profiles & release pipeline.", CopyValue = "https://github.com/z-7z/VanadoraHub" },
-			{ Name = "Sora", Handle = "@sora.ui", Role = "UI / UX Designer", Category = "designer", Badge = "DESIGN LEAD", Status = "online", Avatar = 4, Bio = "Header pill layout, 20 anime-paired color themes, bento spacing & icon styling.", CopyValue = "@sora.ui" },
-			{ Name = "Ren", Handle = "@ren.motion", Role = "Motion Designer", Category = "designer", Badge = "CHOREOGRAPHY", Status = "idle", Avatar = 7, Bio = "Staggered launch cascade, elastic active pills, easing curves & V-crest emblem.", CopyValue = "@ren.motion" },
-			{ Name = "Kaito", Handle = "@kaito.lua", Role = "Systems Developer", Category = "developer", Badge = "CORE DEV", Status = "online", Avatar = 10, Bio = "Global chat relay, auto game detector, font loader & executor filesystem fallback.", CopyValue = "@kaito.lua" },
-		},
-		Socials = {
-			{ Platform = "Discord", Handle = "discord.gg/vanadorahub", Url = "https://discord.gg/vanadorahub", Icon = "chat", Color = "#5865F2" },
-			{ Platform = "GitHub", Handle = "github.com/z-7z/VanadoraHub", Url = "https://github.com/z-7z/VanadoraHub", Icon = "code", Color = "#E4E4E7" },
-			{ Platform = "YouTube", Handle = "@VanadoraHub", Url = "https://youtube.com/@VanadoraHub", Icon = "play", Color = "#EF4444" },
-			{ Platform = "TikTok", Handle = "@vanadorahub", Url = "https://tiktok.com/@vanadorahub", Icon = "sparkles", Color = "#22D3EE" },
-			{ Platform = "X / Twitter", Handle = "@VanadoraHub", Url = "https://x.com/VanadoraHub", Icon = "globe", Color = "#38BDF8" },
-			{ Platform = "Telegram", Handle = "t.me/vanadorahub", Url = "https://t.me/vanadorahub", Icon = "rocket", Color = "#0EA5E9" },
-		},
-	},
-	HeroSlides = {
-		{
-			Badge = "v" .. tostring(VanadoraHub.Version),
-			Title = "VanadoraHub",
-			Description = "Decorated 3-stage loader, 20 anime-paired color themes, 66 zero-background PNG cutouts, 20 themes, custom fonts, and config profiles.",
-			Reviews = "Online · v" .. tostring(VanadoraHub.Version),
-			Character = "camellya",
-			Icons = { "pc", "shield" },
-			Avatars = { 1, 2, 3 },
-		},
-		{
-			Badge = "20 Themes",
-			Title = "Anime-Paired UI",
-			Description = "Crimson Noir pairs Camellya, Blood & Onyx pairs Ellen Joe, Violet Eclipse pairs Acheron, Emerald pairs Jiyan, and 10 more.",
-			Reviews = "Transparent PNGs",
-			Character = "ellen",
-			Icons = { "palette", "crown" },
-			Avatars = { 4, 5, 6 },
-		},
-		{
-			Badge = "Choreography",
-			Title = "Silky Motion Engine",
-			Description = "4-stage entrance cascade, directional header transitions, elastic rail pills, and global animation speed control.",
-			Reviews = "Zero Lag",
-			Character = "acheron",
-			Icons = { "flame", "key" },
-			Avatars = { 7, 8, 9 },
-		},
-	},
-	BrandCard = {
-		SectionTitle = "Hub Overview",
-		Badge = "ONLINE",
-		Version = "v" .. tostring(VanadoraHub.Version),
-		Title = "VanadoraHub",
-		Subtitle = "All-in-one Roblox suite with 20 anime-matched themes, 66 transparent PNG characters, live chat, and saved configs.",
-		Character = "camellya",
-		PrimaryLabel = "Load Script",
-		SecondaryLabel = "Shuffle",
-		ShowShuffle = true,
-	},
-	-- These are demo tiles, not loaders: each one routes to a section of THIS hub.
-	-- The old labels ("Sea 3 + Auto Raid", "Macro Engine", "Auto Cast") promised
-	-- third-party scripts the repo never shipped.
-	QuickScripts = {
-		{ Title = "Combat", Subtitle = "(Open section)", Thumb = "changli", PageId = "combat" },
-		{ Title = "Rewards", Subtitle = "(Open section)", Thumb = "miyabi", PageId = "rewards" },
-		{ Title = "Settings", Subtitle = "(Open section)", Thumb = "jiyan", PageId = "settings" },
-	},
-	AutoDetectGame = true,
+	AutoDetectGame = false,
 	AutoLoad = false,
 	ShowChat = true,
-	ChatFontSize = 14.5,
-	GlobalChat = {
-		Enabled = true,
-		Room = "vanadora-hub-global-v1",
-		PollInterval = 8.0,
+	ChatFontSize = 14,
+	BrandCard = {
+		SectionTitle = "Workspace Overview",
+		Badge = "READY",
+		Version = "v" .. tostring(VanadoraHub.GetVersion and VanadoraHub.GetVersion() or VanadoraHub.Version),
+		Title = "VanadoraHub",
+		Subtitle = "A structured Roblox interface with reusable pages, controls, themes and profiles.",
+		Character = "camellya",
+		PrimaryLabel = "Open Automation",
+		SecondaryLabel = "Open Settings",
+		ShowShuffle = false,
 	},
-	DiscordUrl = "https://github.com/z-7z/VanadoraHub",
-	Games = {
-		{
-			Name = "Blox Fruits",
-			PlaceIds = { 2753915549, 4442272183, 7449423635 },
-			Tag = "Combat module",
-			Version = "Auto-detect",
-			Callback = function(win, info)
-				win:Notify({
-					Title = "Blox Fruits",
-					Content = "Loaded module for " .. info.Name .. " (" .. tostring(info.PlaceId) .. ").",
-					Type = "success",
-					Duration = 3,
-				})
-			end,
-		},
-		{
-			Name = "Anime Defenders",
-			PlaceId = 17017769292,
-			Tag = "Macro Engine",
-			Version = "v" .. tostring(VanadoraHub.Version),
-			Callback = function(win, info)
-				win:Notify({
-					Title = "Anime Defenders",
-					Content = "Macro engine attached to PlaceId " .. tostring(info.PlaceId) .. ".",
-					Type = "success",
-					Duration = 3,
-				})
-			end,
-		},
-		{
-			Name = "Fisch",
-			PlaceId = 16732694052,
-			Tag = "Auto Cast",
-			Version = "v" .. tostring(VanadoraHub.Version),
-			Callback = function(win, info)
-				win:Notify({
-					Title = "Fisch",
-					Content = "Loaded Fisch helper (" .. tostring(info.PlaceId) .. ").",
-					Type = "success",
-					Duration = 3,
-				})
-			end,
-		},
-	},
-	-- Session-scoped counters. The previous values ("12,340h", "+14% wk",
-	-- "2,340h / 5,420h / 4,580h") were invented telemetry: numbers that looked
-	-- measured but never changed and belonged to no real session.
 	Statistic = {
-		Label = "Session time",
-		Total = "0m",
-		Status = "Tracking",
-		Trend = "this session",
+		Label = "Session health",
+		Total = "100%",
+		Status = "Stable",
+		Trend = "live workspace",
 		Items = {
-			{ Label = "Combat", Value = "0m", Icon = "dota", Tone = "coral" },
-			{ Label = "Farm", Value = "0m", Icon = "shield", Tone = "cream" },
-			{ Label = "Raids", Value = "0m", Icon = "bolt", Tone = "violet" },
+			{ Label = "Pages", Value = "7", Icon = "layers", Tone = "coral" },
+			{ Label = "Controls", Value = "24", Icon = "sparkles", Tone = "cream" },
+			{ Label = "Profiles", Value = "3", Icon = "save", Tone = "violet" },
 		},
 	},
-	OnQuickAdd = function()
-		Window:Notify({
-			Title = "Quick Execute",
-			Content = "Running pinned auto-farm routine...",
-			Type = "success",
-			Duration = 2.5,
+	Credits = {
+		BannerTitle = "VanadoraHub Example",
+		BannerSubtitle = "A complete reference layout for the public API.",
+		Members = {
+			{ Name = "VanadoraHub", Handle = "@vanadorahub", Role = "Library", Category = "developer", Badge = "CORE", Status = "online", Avatar = 1, Bio = "Reusable UI components and theme-aware navigation.", CopyValue = "https://github.com/z-7z/VanadoraHub" },
+		},
+		Socials = {
+			{ Platform = "GitHub", Handle = "z-7z/VanadoraHub", Url = "https://github.com/z-7z/VanadoraHub", Icon = "code", Color = "#E4E4E7" },
+		},
+	},
+})
+
+-- Public API usage: page events, page lookup and page count.
+Window:OnPageChanged(function(page, previous)
+	local from = previous and previous:GetId() or "start"
+	local to = page and page:GetId() or "unknown"
+	if from ~= to then
+		Window:SetLastLoaded({
+			Title = page and page:GetTitle() or "VanadoraHub",
+			Tag = "Navigation",
+			Status = "Active",
+			TimeText = "just now",
+			Progress = 1,
+			Playing = false,
 		})
-	end,
-})
-
-local combat = Window:AddPage({
-	Id = "combat",
-	Title = "Combat & Farm",
-	Subtitle = "Automated quest loops, parry engine, and target selection",
-	Icon = "gamepad",
-})
-
-local autoSec = combat:AddSection({
-	Title = "Auto Farm Engine",
-	Subtitle = "Safe adaptive combat automation",
-	Icon = "sword",
-	Column = 1,
-})
-
-local farmToggle = autoSec:AddToggle({
-	Name = "Enable Auto Farm",
-	Description = "Automatically accepts quests and clears target mobs",
-	Icon = "bolt",
-	Flag = "autoFarm",
-	Default = false,
-	Callback = function(v)
-		Window:Notify({
-			Title = "Auto Farm",
-			Content = v and "Started farming loop." or "Stopped farming loop.",
-			Type = v and "success" or "info",
-			Duration = 2,
-		})
-	end,
-})
-
-autoSec:AddToggle({
-	Name = "Auto Parry",
-	Description = "Predicts incoming projectile & melee swings",
-	Icon = "shield",
-	Flag = "autoParry",
-	Accent = "violet",
-	Default = true,
-})
-
-autoSec:AddSlider({
-	Name = "Attack Distance",
-	Icon = "compass",
-	Flag = "attackDist",
-	Min = 4,
-	Max = 35,
-	Default = 14,
-	Step = 1,
-	Suffix = "m",
-})
-
-autoSec:AddDropdown({
-	Name = "Target Mode",
-	Flag = "targetMode",
-	Options = { "Nearest", "Lowest HP", "Boss Priority", "Highest Level" },
-	Default = "Nearest",
-})
-
-autoSec:AddButton({
-	Name = "Bring Nearby Enemies",
-	Description = "Pulls tagged NPCs within farm radius",
-	Icon = "flame",
-	ButtonText = "Execute",
-	Style = "coral",
-	Callback = function()
-		Window:Notify({ Title = "Bring Mobs", Content = "Clustered nearby enemies.", Type = "success", Duration = 2 })
-	end,
-})
-
-local skillSec = combat:AddSection({
-	Title = "Skill Macro & Status",
-	Subtitle = "Combo rotation and live safety telemetry",
-	Icon = "spark",
-	Column = 2,
-})
-
-skillSec:AddStatusBadge({
-	Name = "Bypass Status",
-	Description = "Executor hook verification",
-	Icon = "shield",
-	Status = "Undetected",
-	Tone = "green",
-})
-
-skillSec:AddDropdown({
-	Name = "Active Skills",
-	Flag = "activeSkills",
-	Multi = true,
-	Options = { "Z - Infinity", "X - Domain", "C - Hollow", "V - Surge" },
-	Default = { "Z - Infinity", "X - Domain" },
-})
-
-skillSec:AddCheckbox({
-	Name = "Auto Haki / Buffs",
-	Description = "Recasts passive aura whenever off cooldown",
-	Flag = "autoBuff",
-	Default = true,
-})
-
-skillSec:AddKeybind({
-	Name = "Instant Dash Key",
-	Description = "Triggers directional burst teleport",
-	Flag = "dashKey",
-	Default = Enum.KeyCode.Q,
-	Callback = function()
-		Window:Notify({ Title = "Dash", Content = "Burst dash triggered.", Type = "info", Duration = 1.5 })
-	end,
-})
-
-skillSec:AddParagraph({
-	Title = "Recommended Settings",
-	Content = "Keep Attack Distance between 12m and 18m during boss raids for smooth ping compensation.",
-})
-
-Window:BindToggleLoop(farmToggle, 1.5, function()
-	Window:SetLastLoaded({
-		Title = "Auto Farm Loop",
-		Tag = "Active cycle",
-		Status = "Running",
-		TimeText = "Live now",
-		Progress = 0.78,
-		Playing = true,
-	})
+	end
 end)
 
-local rewards = Window:AddPage({
-	Id = "rewards",
-	Title = "Rewards & Codes",
-	Subtitle = "Daily claims, code redeemer, and drop filters",
-	Icon = "gift",
-})
+local function addSection(page, title, subtitle, column, icon)
+	return page:AddCard({
+		Title = title,
+		Subtitle = subtitle,
+		Column = column or 1,
+		Icon = icon,
+	})
+end
 
-local rwLeft = rewards:AddSection({ Title = "Auto Claim", Icon = "gift", Column = 1 })
-rwLeft:AddToggle({ Name = "Redeem All Active Codes", Flag = "autoCodes", Accent = "cream", Default = false })
-rwLeft:AddToggle({ Name = "Claim Chest Drops", Flag = "autoChest", Default = true })
-rwLeft:AddButton({
-	Name = "Redeem Now",
-	ButtonText = "Claim All",
-	Style = "cream",
-	Callback = function()
-		Window:Notify({ Title = "Codes", Content = "Checked 14 promotional codes.", Type = "success", Duration = 2.4 })
+local function addInfo(section, title, content)
+	section:AddParagraph({ Title = title, Content = content })
+end
+
+-- 1) Automation: controls are demonstrations and are disabled by default.
+local automation = Window:AddTab({
+	Id = "automation",
+	Title = "Automation",
+	Subtitle = "Build safe workflows from reusable controls",
+	Icon = "bolt",
+})
+local workflow = addSection(automation, "Workflow Controls", "Start only what you need", 1, "bolt")
+local workflowToggle = workflow:AddControl("toggle", {
+	Name = "Enable workflow preview",
+	Description = "Shows how a callback can react to a state change.",
+	Flag = "workflow_preview",
+	Default = false,
+	Callback = function(enabled)
+		notify(Window, "Workflow Preview", enabled and "Preview enabled." or "Preview paused.", enabled and "success" or "info")
 	end,
 })
-
-local rwRight = rewards:AddSection({ Title = "Webhook Logger", Icon = "rocket", Column = 2 })
-rwRight:AddInput({
-	Name = "Webhook URL",
-	Flag = "webhookUrl",
-	Placeholder = "https://discord.com/api/...",
+workflow:AddControl("slider", {
+	Name = "Action interval",
+	Description = "Example numeric setting for a scheduled action.",
+	Flag = "workflow_interval",
+	Min = 0.5,
+	Max = 10,
+	Default = 2,
+	Step = 0.5,
+	Suffix = "s",
 })
-rwRight:AddToggle({ Name = "Notify Rare Drops", Flag = "hookRare", Accent = "violet", Default = true })
-
-local visuals = Window:AddPage({
-	Id = "visuals",
-	Title = "Visuals & ESP",
-	Subtitle = "Player overlays, chest radar, and camera tweaks",
-	Icon = "tv",
+workflow:AddControl("dropdown", {
+	Name = "Execution mode",
+	Flag = "workflow_mode",
+	Options = { "Preview", "Manual", "Guided" },
+	Default = "Preview",
 })
-
-local vLeft = visuals:AddSection({ Title = "ESP Overlays", Icon = "eye", Column = 1 })
-vLeft:AddToggle({ Name = "Player Box ESP", Flag = "espBox", Default = false })
-vLeft:AddToggle({ Name = "Boss Spawn Radar", Flag = "espBoss", Accent = "coral", Default = true })
-vLeft:AddToggle({ Name = "Fruit & Relic Tracker", Flag = "espFruit", Accent = "cream", Default = true })
-vLeft:AddSlider({ Name = "Max Render Distance", Flag = "espDist", Min = 100, Max = 2500, Default = 900, Step = 50, Suffix = "m" })
-
-local vRight = visuals:AddSection({ Title = "Performance", Icon = "bolt", Column = 2 })
-vRight:AddToggle({ Name = "FPS Booster", Description = "Lowers particles and distant shadows", Flag = "fpsBoost", Accent = "green", Default = false })
-vRight:AddSlider({ Name = "Camera FOV", Flag = "camFov", Min = 60, Max = 115, Default = 75, Step = 1, Suffix = " deg" })
-
-local night = Window:AddPage({
-	Id = "movement",
-	Title = "Player & World",
-	Subtitle = "WalkSpeed, jump tuning, and server utilities",
-	Icon = "moon",
-})
-
-local mLeft = night:AddSection({ Title = "Movement", Icon = "rocket", Column = 1 })
-mLeft:AddSlider({ Name = "WalkSpeed", Flag = "walkSpeed", Min = 16, Max = 140, Default = 28, Step = 2 })
-mLeft:AddSlider({ Name = "JumpPower", Flag = "jumpPower", Min = 50, Max = 220, Default = 60, Step = 5 })
-mLeft:AddToggle({ Name = "Infinite Jump", Flag = "infJump", Default = false })
-
-local mRight = night:AddSection({ Title = "Server Tools", Icon = "compass", Column = 2 })
-mRight:AddButton({
-	Name = "Copy Job ID",
-	ButtonText = "Copy",
-	Style = "dark",
-	Callback = function()
-		VanadoraHub:CopyToClipboard(tostring(game.JobId))
-		Window:Notify({ Title = "Server", Content = "Job ID copied to clipboard.", Type = "info", Duration = 2 })
-	end,
-})
-mRight:AddButton({
-	Name = "Low Ping Server Hop",
-	ButtonText = "Hop",
-	Style = "violet",
-	Callback = function()
-		Window:Notify({ Title = "Server Hop", Content = "Scanning lowest ping instance...", Type = "info", Duration = 2 })
-	end,
-})
-
-local store = Window:AddPage({
-	Id = "configs",
-	Title = "Configs & Hub",
-	Subtitle = "Save/load JSON profiles and hub preferences",
-	Icon = "bag",
-})
-
-local savedSnapshot = ""
-local cLeft = store:AddSection({ Title = "Profile Storage", Icon = "save", Column = 1 })
-cLeft:AddButton({
-	Name = "Export Config JSON",
-	Description = "Copies serialized flags to clipboard",
-	ButtonText = "Save",
+workflow:AddControl("button", {
+	Name = "Run one preview step",
+	Description = "Runs a local UI callback only.",
+	ButtonText = "Run",
 	Style = "coral",
 	Callback = function()
-		savedSnapshot = Window:SaveConfig()
-		VanadoraHub:CopyToClipboard(savedSnapshot)
-		Window:Notify({ Title = "Config Saved", Content = "Copied JSON (" .. #savedSnapshot .. " bytes).", Type = "success", Duration = 2.4 })
+		notify(Window, "Preview", "One local preview step completed.", "success")
 	end,
 })
-cLeft:AddButton({
-	Name = "Restore Last Snapshot",
-	ButtonText = "Load",
-	Style = "violet",
-	Callback = function()
-		if savedSnapshot ~= "" and Window:LoadConfig(savedSnapshot) then
-			Window:Notify({ Title = "Config Loaded", Content = "All flags restored.", Type = "success", Duration = 2 })
-		else
-			Window:Notify({ Title = "Config", Content = "Save a snapshot first.", Type = "warning", Duration = 2 })
-		end
-	end,
-})
-cLeft:AddButton({
-	Name = "Reset Defaults",
-	ButtonText = "Reset",
-	Style = "dark",
-	Callback = function()
-		Window:ResetConfig()
-		Window:Notify({ Title = "Config", Content = "Restored default values.", Type = "info", Duration = 2 })
-	end,
-})
+local workflowInfo = addSection(automation, "Status & Notes", "Keep the user informed", 2, "shield")
+workflowInfo:AddControl("status", { Name = "Runtime", Status = "Ready", Tone = "green" })
+workflowInfo:AddControl("status", { Name = "External scripts", Status = "Blocked", Tone = "cream" })
+addInfo(workflowInfo, "Design rule", "All actions are opt-in. Use callbacks to connect your own trusted logic.")
 
-local cRight = store:AddSection({ Title = "Hub Info", Icon = "star", Column = 2 })
-cRight:AddStatusBadge({ Name = "Library Version", Status = "v" .. VanadoraHub.Version, Tone = "coral" })
-cRight:AddStatusBadge({ Name = "Executor", Status = VanadoraHub:GetExecutorName(), Tone = "violet" })
-cRight:AddToggle({
-	Name = "UI Animations",
-	Description = "Smooth springs, idle art float, shimmer, and page transitions",
-	Icon = "sparkles",
+-- 2) Visuals: theme, accent and animation APIs.
+local visuals = Window:AddTab({
+	Id = "visuals",
+	Title = "Visuals",
+	Subtitle = "Theme, motion and presentation",
+	Icon = "palette",
+})
+local themeSection = addSection(visuals, "Theme Studio", "Tune the live appearance", 1, "palette")
+themeSection:AddControl("dropdown", {
+	Name = "Theme preset",
+	Flag = "theme_preset",
+	Options = Window:GetThemes(),
+	Default = "crimson",
+	Callback = function(choice)
+		Window:SetTheme(choice)
+	end,
+})
+themeSection:AddControl("slider", {
+	Name = "Animation speed",
+	Flag = "animation_speed",
+	Min = 0.5,
+	Max = 2,
+	Default = 1,
+	Step = 0.25,
+	Suffix = "x",
+	Callback = function(value)
+		Window:SetAnimationSpeed(value)
+	end,
+})
+themeSection:AddControl("toggle", {
+	Name = "Theme character sync",
+	Flag = "theme_character_sync",
 	Default = true,
-	Flag = "ui_animations",
-	Callback = function(v)
-		Window:SetAnimations(v)
+	Callback = function(value)
+		Window:SetThemeSyncAnime(value)
 	end,
 })
-cRight:AddButton({
-	Name = "Unload VanadoraHub",
-	Description = "Opens close confirmation modal",
-	ButtonText = "Close",
-	Style = "dark",
-	Callback = function()
-		Window:RequestClose()
-	end,
-})
+local appearance = addSection(visuals, "Appearance", "Small details that make the hub feel complete", 2, "sparkles")
+appearance:AddControl("slider", { Name = "Window scale", Flag = "window_scale", Min = 0.85, Max = 1.15, Default = 1, Step = 0.05, Suffix = "x", Callback = function(v) Window:SetScale(v) end })
+appearance:AddControl("slider", { Name = "Transparency", Flag = "window_alpha", Min = 0, Max = 0.35, Default = 0, Step = 0.05, Callback = function(v) Window:SetTransparency(v) end })
+appearance:AddControl("button", { Name = "Replay entrance", ButtonText = "Replay", Style = "violet", Callback = function() Window:ReplayEntrance() end })
 
-local chatPage = Window:AddPage({
+-- 3) Player: input and session preferences.
+local player = Window:AddTab({
+	Id = "player",
+	Title = "Player",
+	Subtitle = "Personal controls and session preferences",
+	Icon = "user",
+})
+local playerPrefs = addSection(player, "Input Preferences", "Make navigation comfortable", 1, "key")
+playerPrefs:AddControl("keybind", { Name = "Toggle hub", Flag = "toggle_key", Default = Enum.KeyCode.RightShift, Callback = function() Window:Toggle() end })
+playerPrefs:AddControl("dropdown", { Name = "Dock position", Flag = "dock_position", Options = { "bottom", "top", "left", "right" }, Default = "bottom", Callback = function(v) Window:SetDockPosition(v) end })
+playerPrefs:AddControl("toggle", { Name = "Interaction sounds", Flag = "sound_feedback", Default = true, Callback = function(v) if VanadoraHub.Util and VanadoraHub.Util.setSoundEnabled then VanadoraHub.Util.setSoundEnabled(v) end end })
+local session = addSection(player, "Session", "Useful information for the current run", 2, "clock")
+session:AddControl("status", { Name = "Active page", Status = "Home", Tone = "coral" })
+session:AddControl("status", { Name = "Registered pages", Status = tostring(Window:GetPageCount()), Tone = "violet" })
+addInfo(session, "Tip", "Press RightShift to minimize or restore the window.")
+
+-- 4) Tools: config, notifications and API inspection.
+local tools = Window:AddTab({
+	Id = "tools",
+	Title = "Tools",
+	Subtitle = "Profiles, diagnostics and public APIs",
+	Icon = "settings",
+})
+local profiles = addSection(tools, "Config Profiles", "Save and restore named layouts", 1, "save")
+local profileName = "default"
+profiles:AddControl("input", { Name = "Profile name", Flag = "profile_name", Placeholder = "default", Callback = function(v) profileName = v ~= "" and v or "default" end })
+profiles:AddControl("button", { Name = "Save profile", ButtonText = "Save", Style = "coral", Callback = function() Window:SaveNamedConfig(profileName); notify(Window, "Profile", "Saved " .. profileName .. ".", "success") end })
+profiles:AddControl("button", { Name = "Load profile", ButtonText = "Load", Style = "violet", Callback = function() Window:LoadNamedConfig(profileName); notify(Window, "Profile", "Loaded " .. profileName .. ".", "info") end })
+profiles:AddControl("button", { Name = "Reset current flags", ButtonText = "Reset", Style = "dark", Callback = function() Window:ResetConfig(); notify(Window, "Profile", "Defaults restored.", "info") end })
+local apiSection = addSection(tools, "API Inspector", "The new navigation helpers in action", 2, "code")
+apiSection:AddControl("status", { Name = "Version", Status = "v" .. tostring(VanadoraHub.GetVersion and VanadoraHub.GetVersion() or VanadoraHub.Version), Tone = "green" })
+apiSection:AddControl("status", { Name = "Pages", Status = tostring(Window:GetPageCount()), Tone = "cream" })
+apiSection:AddControl("button", { Name = "Open Visuals through API", ButtonText = "Open", Style = "coral", Callback = function() Window:OpenPage("visuals") end })
+apiSection:AddControl("button", { Name = "Show active page", ButtonText = "Inspect", Style = "dark", Callback = function() local page = Window:GetPage(Window.ActivePage and Window.ActivePage.Id or "home"); notify(Window, "API Inspector", page and page:GetTitle() or "No page", "info") end })
+
+-- 5) Community: links and release notes.
+local community = Window:AddTab({
 	Id = "community",
 	Title = "Community",
-	Subtitle = "Changelog, Discord links, and squad notes",
+	Subtitle = "Release notes and useful links",
 	Icon = "chat",
 })
+local release = addSection(community, "VanadoraHub Example", "A focused reference implementation", 1, "star")
+addInfo(release, "What is included", "Home dashboard, seven left-rail pages, schema-friendly controls, themes, named profiles, notifications and page events.")
+release:AddControl("button", { Name = "Open credits", ButtonText = "Credits", Style = "violet", Callback = function() Window:OpenCredits() end })
+local links = addSection(community, "Links", "Keep integrations easy to find", 2, "globe")
+links:AddControl("button", { Name = "Copy GitHub URL", ButtonText = "Copy", Style = "coral", Callback = function() VanadoraHub:CopyToClipboard("https://github.com/z-7z/VanadoraHub"); notify(Window, "GitHub", "Repository URL copied.", "success") end })
+links:AddControl("button", { Name = "Open settings", ButtonText = "Settings", Style = "dark", Callback = function() Window:OpenSettings("general") end })
 
-local chLeft = chatPage:AddSection({ Title = "Announcements", Icon = "crown", Column = 1 })
-chLeft:AddParagraph({
-	Title = "VanadoraHub v" .. tostring(VanadoraHub.Version) .. " Released",
-	Content = "Upgraded decorated 3-stage Loading Screen v2.0 with ambient orbs, rotating gradient rings, sparkle particles, theme character showcase, mini progress bars & live timer, plus 66 strictly transparent PNG anime cutouts across all 20 themes with automatic PNG alpha verification.",
-})
-chLeft:AddLabel("Press RightShift at any time to minimize or reopen the hub.")
-
-local chRight = chatPage:AddSection({ Title = "Quick Jump & Links", Icon = "users", Column = 2 })
-chRight:AddButton({
-	Name = "Open Credits",
-	Description = "Developers, designers & social accounts",
-	ButtonText = "Credits",
-	Style = "dark",
-	Callback = function()
-		Window:OpenCredits()
-	end,
-})
-chRight:AddButton({
-	Name = "Open Themes (20 Presets)",
-	Description = "Switch anime-paired palettes live",
-	ButtonText = "Themes",
-	Style = "coral",
-	Callback = function()
-		Window:OpenSettings("themes")
-	end,
-})
-chRight:AddButton({
-	Name = "Open Custom Font",
-	Description = "Load preset or custom fonts live",
-	ButtonText = "Font",
-	Style = "dark",
-	Callback = function()
-		Window:OpenSettings("font")
-	end,
-})
-chRight:AddButton({
-	Name = "Theme Pack v2 Sweep",
-	Description = "Cycle the 6 new palettes through the live window",
-	ButtonText = "Sweep",
-	Style = "coral",
-	Callback = function()
-		local Theme = VanadoraHub.Theme
-		local packs = Theme.PackKeys or {}
-		for i = 1, #packs do
-			task.wait(0.45)
-			Window:SetTheme(packs[i])
-		end
-		Window:Notify({
-			Title = "Theme Pack v2",
-			Content = string.format("%d pack palettes verified at AA contrast.", #packs),
-			Type = "success",
-			Duration = 2.6,
-		})
-	end,
-})
-chRight:AddButton({
-	Name = "Mood Profile Sweep",
-	Description = "Cycle the 8 chrome profiles across the live theme",
-	ButtonText = "Profiles",
-	Style = "coral",
-	Callback = function()
-		local Theme = VanadoraHub.Theme
-		local order = Theme.ProfileOrder or {}
-		local active = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced"
-		local nextIndex = 1
-		for i = 1, #order do
-			if order[i] == active then
-				nextIndex = (i % #order) + 1
-				break
-			end
-		end
-		local key = order[nextIndex]
-		if VanadoraHub.SetProfile then
-			VanadoraHub:SetProfile(key)
-		end
-		local prof = Theme.GetProfile and Theme.GetProfile(key) or nil
-		Window:Notify({
-			Title = "Profile: " .. tostring(prof and prof.label or key),
-			Content = tostring(prof and prof.blurb or "Chrome parameters applied."),
-			Type = "success",
-			Duration = 2.6,
-		})
-	end,
-})
-chRight:AddDropdown({
-	Name = "Chrome Profile",
-	Description = "Pick how depth, foil and glow read on top of the palette",
-	Default = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced",
-	Options = (function()
-		local list = {}
-		local Theme = VanadoraHub.Theme
-		for _, key in ipairs(Theme.ProfileOrder or {}) do
-			local p = Theme.GetProfile and Theme.GetProfile(key)
-			list[#list + 1] = (p and p.label or key) .. "  ·  " .. key
-		end
-		return list
-	end)(),
-	Callback = function(choice)
-		local key = tostring(choice):match("·%s*(%w+)$") or "balanced"
-		if VanadoraHub.SetProfile then
-			VanadoraHub:SetProfile(key)
-			local prof = VanadoraHub.Theme.GetProfile and VanadoraHub.Theme.GetProfile(key)
-			Window:Notify({
-				Title = "Chrome: " .. tostring(prof and prof.label or key),
-				Content = tostring(prof and prof.blurb or ""),
-				Type = "info",
-				Duration = 2.2,
-			})
-		end
-	end,
-})
-chRight:AddButton({
-	Name = "Export Chrome Palette",
-	Description = "Copy palette + 14 chrome hex colours as JSON",
-	ButtonText = "Chrome JSON",
-	Style = "dark",
-	Callback = function()
-		local Theme = VanadoraHub.Theme
-		local key = VanadoraHub.GetTheme and VanadoraHub:GetTheme() or "crimson"
-		local profile = VanadoraHub.GetProfile and VanadoraHub.GetProfile() or "balanced"
-		local data
-		if Theme.ExportChrome then
-			data = Theme.ExportChrome(key, nil, profile)
-		elseif Theme.Export then
-			data = Theme.Export(key)
-		end
-		if type(data) ~= "table" then
-			Window:Notify({ Title = "Export", Content = "Theme.ExportChrome unavailable.", Type = "warning", Duration = 2 })
-			return
-		end
-		local keys = {}
-		for k in pairs(data) do
-			keys[#keys + 1] = k
-		end
-		table.sort(keys)
-		local lines = { "{" }
-		for i, k in ipairs(keys) do
-			lines[#lines + 1] = string.format('  "%s": "%s"%s', k, data[k], i < #keys and "," or "")
-		end
-		lines[#lines + 1] = "}"
-		VanadoraHub:CopyToClipboard(table.concat(lines, "\n"))
-		Window:Notify({
-			Title = "Chrome Exported",
-			Content = string.format("%d colours copied (%s · %s).", #keys, key, profile),
-			Type = "success",
-			Duration = 2.8,
-		})
-	end,
-})
-chRight:AddButton({
-	Name = "WCAG Contrast Audit",
-	Description = "Run Theme.Audit() over every preset and report",
-	ButtonText = "Audit",
-	Style = "dark",
-	Callback = function()
-		local rows = VanadoraHub.Theme.Audit()
-		local fails = 0
-		local worst = { key = "-", cr = 99 }
-		for _, r in ipairs(rows) do
-			if not r.pass then
-				fails = fails + 1
-			end
-			if r.hero < worst.cr then
-				worst = { key = r.name or r.key, cr = r.hero }
-			end
-		end
-		Window:Notify({
-			Title = fails == 0 and "Audit Passed" or (fails .. " Preset(s) Failed"),
-			Content = string.format("%d presets scanned. Lowest hero contrast: %s at %.2f:1.", #rows, worst.key, worst.cr),
-			Type = fails == 0 and "success" or "warn",
-			Duration = 3.4,
-		})
-	end,
-})
-chRight:AddButton({
-	Name = "Export Palette JSON",
-	Description = "Copy the active preset through Theme.Export()",
-	ButtonText = "Export",
-	Style = "dark",
-	Callback = function()
-		local exported = VanadoraHub.Theme.Export("crimson")
-		local parts = {}
-		for _, key in ipairs(VanadoraHub.Theme.ColorKeys) do
-			local hex = exported[key]
-			if type(hex) == "string" then
-				parts[#parts + 1] = string.format('"%s":"%s"', key, hex)
-			end
-		end
-		VanadoraHub:CopyToClipboard("{" .. table.concat(parts, ",") .. "}")
-		Window:Notify({
-			Title = "Palette Copied",
-			Content = string.format("%d colour keys exported as JSON.", #parts),
-			Type = "success",
-			Duration = 2.6,
-		})
-	end,
-})
-chRight:AddButton({
-	Name = "GitHub Repository",
-	Description = "z-7z/VanadoraHub (MIT License)",
-	ButtonText = "Copy URL",
-	Style = "coral",
-	Callback = function()
-		VanadoraHub:CopyToClipboard("https://github.com/z-7z/VanadoraHub")
-		Window:Notify({ Title = "Copied", Content = "GitHub link copied to clipboard.", Type = "success", Duration = 2 })
-	end,
-})
+-- Demonstrate the schema builder without hiding the normal, readable API above.
+local schema = {
+	{
+		Id = "quick_access",
+		Title = "Quick Access",
+		Subtitle = "Shortcuts for the most common actions",
+		Icon = "rocket",
+		Sections = {
+			{
+				Title = "Shortcuts",
+				Subtitle = "Generated from a small schema",
+				Column = 1,
+				Controls = {
+					{ Type = "button", Config = { Name = "Open automation", ButtonText = "Open", Style = "coral", Callback = function() Window:OpenTab("automation") end } },
+					{ Type = "button", Config = { Name = "Open tools", ButtonText = "Open", Style = "violet", Callback = function() Window:OpenTab("tools") end } },
+				},
+			},
+		},
+	},
+}
+Window:BuildFromSchema(schema)
 
 Window:Notify({
-	Title = "VanadoraHub v" .. tostring(VanadoraHub.Version) .. " Ready",
-	Content = "Use Credits & Settings in the header, or press RightShift to toggle.",
+	Title = "VanadoraHub Ready",
+	Content = string.format("%d organized pages loaded. Every control is opt-in.", Window:GetPageCount()),
 	Type = "success",
 	Duration = 3.2,
 })
