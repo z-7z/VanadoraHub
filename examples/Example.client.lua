@@ -281,6 +281,64 @@ local links = addSection(community, "Links", "Keep integrations easy to find", 2
 links:AddControl("button", { Name = "Copy GitHub URL", ButtonText = "Copy", Style = "coral", Callback = function() VanadoraHub:CopyToClipboard("https://github.com/z-7z/VanadoraHub"); notify(Window, "GitHub", "Repository URL copied.", "success") end })
 links:AddControl("button", { Name = "Open settings", ButtonText = "Settings", Style = "dark", Callback = function() Window:OpenSettings("general") end })
 
+-- 6) Presets: apply coordinated UI states with one public API call.
+local presets = Window:AddTab({
+	Id = "presets",
+	Title = "Presets",
+	Subtitle = "One-click workspace arrangements",
+	Icon = "layers",
+})
+local presetCards = addSection(presets, "Workspace Presets", "Apply theme, motion and flags together", 1, "layers")
+local calmPreset = {
+	Theme = "crimson",
+	AnimationSpeed = 0.75,
+	Scale = 0.96,
+	Animations = true,
+	Flags = { workflow_preview = false },
+}
+local focusPreset = {
+	Theme = "violet",
+	AnimationSpeed = 1.25,
+	Scale = 1,
+	Animations = true,
+	Flags = { workflow_preview = true },
+}
+presetCards:AddControl("button", { Name = "Calm workspace", ButtonText = "Apply", Style = "dark", Callback = function() Window:ApplyPreset(calmPreset); notify(Window, "Preset", "Calm workspace applied.", "success") end })
+presetCards:AddControl("button", { Name = "Focus workspace", ButtonText = "Apply", Style = "violet", Callback = function() Window:ApplyPreset(focusPreset); notify(Window, "Preset", "Focus workspace applied.", "success") end })
+presetCards:AddControl("button", { Name = "Reset workspace", ButtonText = "Reset", Style = "coral", Callback = function() Window:ResetConfig(); Window:SetTheme("crimson"); Window:SetScale(1); Window:SetAnimationSpeed(1); notify(Window, "Preset", "Workspace defaults restored.", "info") end })
+local presetNotes = addSection(presets, "How presets work", "Keep related preferences together", 2, "info")
+addInfo(presetNotes, "Portable", "Presets are ordinary Luau tables. Store them in your own config system or build them from a user profile.")
+presetNotes:AddControl("status", { Name = "Current theme", Status = tostring(Window.ThemeName), Tone = "coral" })
+presetNotes:AddControl("status", { Name = "Current speed", Status = "1.0x", Tone = "cream" })
+
+-- 7) Diagnostics: expose useful health information without opening the console.
+local diagnostics = Window:AddTab({
+	Id = "diagnostics",
+	Title = "Diagnostics",
+	Subtitle = "Session health and quick checks",
+	Icon = "shield",
+})
+local health = addSection(diagnostics, "Session Health", "Inspect the current workspace", 1, "shield")
+local initialDiag = Window:GetDiagnostics()
+health:AddControl("status", { Name = "Library", Status = "v" .. tostring(initialDiag.version), Tone = "green" })
+health:AddControl("status", { Name = "Pages", Status = tostring(initialDiag.pageCount), Tone = "coral" })
+health:AddControl("status", { Name = "Registered controls", Status = tostring(initialDiag.flagCount), Tone = "violet" })
+health:AddControl("button", { Name = "Run health check", ButtonText = "Inspect", Style = "coral", Callback = function()
+	local d = Window:GetDiagnostics()
+	notify(Window, "Health Check", string.format("%d pages · %d controls · %d active toggles", d.pageCount, d.flagCount, d.activeToggles), "success")
+end })
+local diagnosticsActions = addSection(diagnostics, "Notification Center", "Send several related notices together", 2, "chat")
+diagnosticsActions:AddControl("button", { Name = "Show session summary", ButtonText = "Show", Style = "violet", Callback = function()
+	Window:NotifyBatch({
+		{ Title = "Session", Content = "All systems are ready.", Type = "success", Duration = 2.2 },
+		{ Title = "Navigation", Content = tostring(Window:GetPageCount()) .. " pages are available.", Type = "info", Duration = 2.8 },
+	})
+end })
+diagnosticsActions:AddControl("button", { Name = "Open quick access", ButtonText = "Open", Style = "dark", Callback = function() Window:OpenPage("quick_access") end })
+Window:OnFlagChanged("workflow_preview", function(value)
+	if value == true then notify(Window, "Workflow", "Preview is now enabled.", "info") end
+end)
+
 -- Demonstrate the schema builder without hiding the normal, readable API above.
 local schema = {
 	{
